@@ -146,7 +146,6 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/products_live.ex:80
 #: lib/edenflowers_web/features/admin/products_live.ex:111
 #: lib/edenflowers_web/features/admin/promotions_live.ex:97
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:66
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr "All"
@@ -672,7 +671,7 @@ msgstr "Currency"
 #: lib/edenflowers_web/features/admin/orders_live.ex:108
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:248
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:84
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:67
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:62
 #, elixir-autogen, elixir-format
 msgid "Customer"
 msgstr "Customer"
@@ -911,7 +910,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/order_form_live.ex:430
 #: lib/edenflowers_web/features/admin/order_log.ex:219
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:93
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:75
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:70
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "Email"
@@ -1295,7 +1294,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:103
 #: lib/edenflowers_web/features/admin/subscription_log.ex:87
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:81
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:76
 #, elixir-autogen, elixir-format
 msgid "Interval"
 msgstr ""
@@ -1562,7 +1561,7 @@ msgstr ""
 
 #: lib/edenflowers/orders/shop_notice.ex:41
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:46
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:45
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:41
 #, elixir-autogen, elixir-format
 msgid "New subscription"
 msgstr ""
@@ -1576,7 +1575,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:106
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:141
 #: lib/edenflowers_web/features/admin/subscription_log.ex:88
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:84
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:79
 #, elixir-autogen, elixir-format
 msgid "Next delivery"
 msgstr ""
@@ -2482,7 +2481,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/promotions_live.ex:83
 #: lib/edenflowers_web/features/admin/search_live.ex:54
 #: lib/edenflowers_web/features/admin/search_live.ex:76
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:56
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:52
 #, elixir-autogen, elixir-format
 msgid "Search"
 msgstr "Search"
@@ -2498,7 +2497,7 @@ msgid "Search name or code…"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/customers_live.ex:46
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:57
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:53
 #, elixir-autogen, elixir-format
 msgid "Search name or email…"
 msgstr "Search name or email…"
@@ -2679,8 +2678,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/products_live.ex:110
 #: lib/edenflowers_web/features/admin/products_live.ex:114
 #: lib/edenflowers_web/features/admin/promotion_form_live.ex:90
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:66
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:97
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:92
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr ""
@@ -2762,8 +2760,8 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/search_live.ex:379
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:66
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:64
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:28
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:42
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:24
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:38
 #, elixir-autogen, elixir-format
 msgid "Subscriptions"
 msgstr ""
@@ -3149,7 +3147,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/search_live.ex:150
 #: lib/edenflowers_web/features/admin/search_live.ex:199
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:65
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:72
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:67
 #, elixir-autogen, elixir-format
 msgid "Unnamed customer"
 msgstr ""
@@ -6212,14 +6210,9 @@ msgstr ""
 msgid "Only orders of the same customer can be invoiced together."
 msgstr ""
 
-#: lib/edenflowers/orders/subscription/validations/subscribable_variant.ex:19
-#, elixir-autogen, elixir-format
-msgid "Choose a subscribable product."
-msgstr ""
-
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:98
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:109
-#: lib/edenflowers_web/features/admin/subscriptions_live.ex:78
+#: lib/edenflowers_web/features/admin/subscriptions_live.ex:73
 #, elixir-autogen, elixir-format
 msgid "Bouquet"
 msgstr ""
@@ -6259,11 +6252,6 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Subscription created."
-msgstr ""
-
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:119
-#, elixir-autogen, elixir-format
-msgid "A hidden product made for a business, at its agreed price. The store never shows it."
 msgstr ""
 
 #: lib/edenflowers/catalog/validations/photo_before_publishing.ex:13
@@ -6406,4 +6394,9 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/order_log.ex:138
 #, elixir-autogen, elixir-format
 msgid "Placed, to be invoiced"
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:119
+#, elixir-autogen, elixir-format
+msgid "Any product, or a new one made for a business at its agreed price, which the store never shows."
 msgstr ""

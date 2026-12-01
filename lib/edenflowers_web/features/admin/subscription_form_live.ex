@@ -116,7 +116,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
               class="select w-full"
             />
             <p class="text-base-content/75 mt-2 text-sm">
-              {~t"A hidden product made for a business, at its agreed price. The store never shows it."}
+              {~t"Any product, or a new one made for a business at its agreed price, which the store never shows."}
             </p>
             <div :if={@form[:product_variant_id].value in [nil, ""]} class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <.input field={@form[:bouquet_name]} type="text" label={~t"Name"} required class="input w-full" />

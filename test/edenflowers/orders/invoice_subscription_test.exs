@@ -105,9 +105,10 @@ defmodule Edenflowers.Orders.InvoiceSubscriptionTest do
     assert Exception.message(error) =~ "delivery_address"
   end
 
-  test "its bouquet must be subscribable", ctx do
-    plain = generate(product_variant(product_id: generate(product()).id))
-    assert {:error, _} = create(ctx, %{product_variant_id: plain.id})
+  test "its bouquet can be any product, published and not subscribable", ctx do
+    plain = generate(product_variant(product_id: generate(product(draft: false)).id))
+    assert {:ok, subscription} = create(ctx, %{product_variant_id: plain.id})
+    assert subscription.product_variant_id == plain.id
   end
 
   test "its draft bouquet never shows in the store", ctx do

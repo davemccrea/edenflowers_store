@@ -159,10 +159,10 @@ defmodule Edenflowers.Catalog.ProductVariant do
     end
 
     read :invoice_subscription_bouquets do
-      description "The sizes Jennie can make an invoice Subscription's bouquet: those of draft subscribable " <>
-                    "products, which she makes per business and the store never shows."
+      description "The sizes Jennie can make an invoice Subscription's bouquet: any product's, published or " <>
+                    "draft, except cards."
 
-      filter expr(product.subscribable == true and product.draft == true)
+      filter expr(product.product_category.slug != "cards")
       prepare build(load: [:product])
 
       prepare fn query, _context ->

@@ -684,7 +684,6 @@ defmodule Edenflowers.Orders.Subscription do
       validate present(:bouquet_name), where: [absent(:product_variant_id)]
       validate present(:bouquet_price), where: [absent(:product_variant_id)]
       validate present(:tax_rate_id), where: [absent(:product_variant_id)]
-      validate Validations.SubscribableVariant
       validate Validations.DeliveryAddress
       change set_attribute(:payment_method, :invoice)
       change Changes.CreateBouquet
