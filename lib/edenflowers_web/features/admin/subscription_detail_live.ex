@@ -171,27 +171,6 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
                 </div>
               </div>
 
-              <div :if={@subscription.projected_deliveries != []} id="subscription-coming" class="mt-5">
-                <h3 class="eyebrow text-base-content/75 pb-1">{~t"Coming deliveries"}</h3>
-                <ul class="divide-base-content/12 divide-y text-sm">
-                  <li
-                    :for={delivery <- @subscription.projected_deliveries}
-                    id={"subscription-coming-#{delivery.date}"}
-                    class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2"
-                  >
-                    <span class={["tabular-nums", is_nil(delivery.on) && "text-base-content/65 line-through"]}>
-                      {Format.weekday_day_month(delivery.on || delivery.date, @locale)}
-                    </span>
-                    <DeliveryChanges.controls
-                      id={"subscription-coming-#{delivery.date}-controls"}
-                      subscription_id={@subscription.id}
-                      delivery={delivery}
-                      locale={@locale}
-                    />
-                  </li>
-                </ul>
-              </div>
-
               <div
                 :if={@subscription.delivery_instructions}
                 class="bg-warning/15 border-base-content/12 mt-5 flex gap-2.5 border px-3 py-2.5"
@@ -204,6 +183,30 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
                   </p>
                 </div>
               </div>
+            </.widget>
+
+            <.widget
+              :if={@subscription.projected_deliveries != []}
+              id="subscription-coming"
+              title={~t"Coming deliveries"}
+            >
+              <ul class="divide-base-content/12 divide-y text-sm">
+                <li
+                  :for={delivery <- @subscription.projected_deliveries}
+                  id={"subscription-coming-#{delivery.date}"}
+                  class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2"
+                >
+                  <span class={["tabular-nums", is_nil(delivery.on) && "text-base-content/65 line-through"]}>
+                    {Format.weekday_day_month(delivery.on || delivery.date, @locale)}
+                  </span>
+                  <DeliveryChanges.controls
+                    id={"subscription-coming-#{delivery.date}-controls"}
+                    subscription_id={@subscription.id}
+                    delivery={delivery}
+                    locale={@locale}
+                  />
+                </li>
+              </ul>
             </.widget>
 
             <section>

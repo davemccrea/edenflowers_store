@@ -20,6 +20,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   alias Edenflowers.Fulfillment.Availability
   alias Edenflowers.Minimossen
   alias Edenflowers.Orders
+  alias Edenflowers.Orders.Subscription
   alias Edenflowers.Translations
   alias EdenflowersWeb.Admin.BankConnection
   alias EdenflowersWeb.Admin.DeliveryChanges
@@ -1056,7 +1057,9 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
 
   defp day_section(assigns) do
     {label, empty} = assigns.texts
-    assigns = assign(assigns, label: label, empty: empty, groups: by_method(assigns.orders))
+    # A skipped subscription delivery is listed but makes nothing.
+    to_make? = assigns.orders != [] or Enum.any?(assigns.projected, & &1.delivery.on)
+    assigns = assign(assigns, label: label, empty: empty, groups: by_method(assigns.orders), to_make?: to_make?)
 
     ~H"""
     <section id={@id} aria-labelledby={"#{@id}-title"} class={@class}>
@@ -1094,17 +1097,15 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         </div>
       </div>
 
-      <div :if={@orders != [] && @booking} class="pt-4">
-        <.day_booking_controls id={@id} date={@date} booking={@booking} />
-      </div>
-
       <div :if={@projected != []} id={"#{@id}-projected"} class="pt-4">
         <h4 class="eyebrow text-base-content/75 flex items-center gap-1.5 pb-2">
           <.icon name="hero-arrow-path" class="text-base-content/50 h-4 w-4 shrink-0" />
           {~t"Subscriptions, not yet ordered"}
           <.count_badge count={Enum.count(@projected, & &1.delivery.on)} active={false} />
         </h4>
-        <p class="text-base-content/65 pb-2 text-sm">{~t"Each becomes an order 2 days before."}</p>
+        <p class="text-base-content/65 pb-2 text-sm">
+          {~t"Each becomes an order #{count = Subscription.lead_days()} day(s) before."N}
+        </p>
         <ul class="divide-base-content/12 border-base-content/20 -mx-4 divide-y border-y border-dashed sm:-mx-5">
           <li
             :for={%{subscription: subscription, delivery: delivery} <- @projected}
@@ -1131,7 +1132,11 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         </ul>
       </div>
 
-      <div :if={@orders == []} class="flex flex-wrap items-center justify-between gap-3 py-5">
+      <div :if={@to_make? && @booking} class="pt-4">
+        <.day_booking_controls id={@id} date={@date} booking={@booking} />
+      </div>
+
+      <div :if={!@to_make?} class="flex flex-wrap items-center justify-between gap-3 py-5">
         <p class="text-base-content/75 flex items-center gap-2 text-sm">
           <.icon name="hero-check-circle" class="h-5 w-5 shrink-0" />
           {@empty}

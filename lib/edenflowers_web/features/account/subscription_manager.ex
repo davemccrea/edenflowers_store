@@ -214,11 +214,12 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
     socket
   end
 
-  # The cutoff's own message says why; anything else means the page was stale.
+  # The cutoff's and the address check's own messages say why; anything else means the page was stale.
   defp subscription_error_message(%Ash.Error.Invalid{errors: errors}) do
     Enum.find_value(errors, ~t"Your subscription couldn't be changed.", fn
       %Ash.Error.Changes.InvalidAttribute{field: :next_fulfillment_date, message: message} -> message
       %Ash.Error.Changes.InvalidArgument{field: :date, message: message} -> message
+      %Ash.Error.Changes.InvalidAttribute{field: :delivery_address, message: message} -> message
       _ -> nil
     end)
   end

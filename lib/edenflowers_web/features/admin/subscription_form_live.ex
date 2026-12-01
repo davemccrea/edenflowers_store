@@ -62,7 +62,9 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
     <Layouts.admin flash={@flash} current_path={@current_path} current_user={@current_user}>
       <.admin_page>
         <.admin_page_header title={@page_title} back={{~t"Subscriptions", ~p"/admin/subscriptions"}} sticky>
-          <:subtitle>{~t"Paid by invoice: each order is placed two days ahead, for you to invoice."}</:subtitle>
+          <:subtitle>
+            {~t"Paid by invoice: each order is placed #{count = Subscription.lead_days()} day(s) ahead, for you to invoice."N}
+          </:subtitle>
           <:actions>
             <.button navigate={~p"/admin/subscriptions"} variant="secondary" size="sm">{~t"Cancel"}</.button>
             <.button type="submit" form="subscription-form" variant="primary" size="sm">

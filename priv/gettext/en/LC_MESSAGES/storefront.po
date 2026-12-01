@@ -49,7 +49,7 @@ msgid_plural "%{count} place(s) left"
 msgstr[0] "%{count} place left"
 msgstr[1] "%{count} places left"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:608
+#: lib/edenflowers_web/features/account/subscription_manager.ex:609
 #, elixir-autogen, elixir-format
 msgid "%{price} per delivery"
 msgstr ""
@@ -92,7 +92,7 @@ msgstr ""
 msgid "A lot depends on the flowers, but typically around 7–10 days."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:339
+#: lib/edenflowers_web/features/account/subscription_manager.ex:340
 #, elixir-autogen, elixir-format
 msgid "A new card doesn't pay for this delivery, so pay for it separately."
 msgstr ""
@@ -161,14 +161,14 @@ msgid "Add-ons are sold with flowers. Add a bouquet to check out."
 msgstr ""
 
 #: lib/edenflowers_web/components/layouts.ex:989
-#: lib/edenflowers_web/features/account/subscription_manager.ex:725
+#: lib/edenflowers_web/features/account/subscription_manager.ex:726
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:1114
 #: lib/edenflowers_web/features/marketing/contact_live.ex:76
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:440
+#: lib/edenflowers_web/features/account/subscription_manager.ex:441
 #, elixir-autogen, elixir-format
 msgid "After %{date}"
 msgstr ""
@@ -459,7 +459,7 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:560
+#: lib/edenflowers_web/features/account/subscription_manager.ex:561
 #, elixir-autogen, elixir-format
 msgid "Cancel subscription"
 msgstr ""
@@ -480,7 +480,7 @@ msgid "Cancelled"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/subscription_card_live.ex:70
-#: lib/edenflowers_web/features/account/subscription_manager.ex:744
+#: lib/edenflowers_web/features/account/subscription_manager.ex:745
 #, elixir-autogen, elixir-format
 msgid "Card"
 msgstr ""
@@ -525,8 +525,8 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:623
-#: lib/edenflowers_web/features/account/subscription_manager.ex:711
+#: lib/edenflowers_web/features/account/subscription_manager.ex:624
+#: lib/edenflowers_web/features/account/subscription_manager.ex:712
 #: lib/edenflowers_web/features/store/gift_voucher_live.ex:322
 #, elixir-autogen, elixir-format
 msgid "Change"
@@ -561,12 +561,12 @@ msgid "Changing or stopping a subscription"
 msgstr "Changing or stopping a subscription"
 
 #: lib/edenflowers_web/features/account/account_live.ex:487
-#: lib/edenflowers_web/features/account/subscription_manager.ex:477
+#: lib/edenflowers_web/features/account/subscription_manager.ex:478
 #, elixir-autogen, elixir-format
 msgid "Charged %{date}"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:817
+#: lib/edenflowers_web/features/account/subscription_manager.ex:818
 #, elixir-autogen, elixir-format
 msgid "Charged to your card on %{date}."
 msgstr ""
@@ -625,7 +625,7 @@ msgid "Christening"
 msgstr ""
 
 #: lib/edenflowers_web/components/card_drawer.ex:40
-#: lib/edenflowers_web/features/account/subscription_manager.ex:511
+#: lib/edenflowers_web/features/account/subscription_manager.ex:512
 #: lib/edenflowers_web/features/marketing/components/contact_drawer.ex:30
 #: lib/edenflowers_web/features/marketing/weddings_live.ex:241
 #, elixir-autogen, elixir-format
@@ -801,7 +801,7 @@ msgstr ""
 msgid "Delivered"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:538
+#: lib/edenflowers_web/features/account/subscription_manager.ex:539
 #, elixir-autogen, elixir-format
 msgid "Deliveries"
 msgstr ""
@@ -811,7 +811,7 @@ msgstr ""
 msgid "Delivering to %{address}"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:693
+#: lib/edenflowers_web/features/account/subscription_manager.ex:694
 #, elixir-autogen, elixir-format
 msgid "Delivers to"
 msgstr ""
@@ -842,12 +842,12 @@ msgstr "Delivery area and timing"
 msgid "Delivery date *"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:663
+#: lib/edenflowers_web/features/account/subscription_manager.ex:664
 #, elixir-autogen, elixir-format
 msgid "Delivery day"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:733
+#: lib/edenflowers_web/features/account/subscription_manager.ex:734
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:321
 #, elixir-autogen, elixir-format
 msgid "Delivery instructions"
@@ -1365,7 +1365,7 @@ msgstr ""
 msgid "How long will my flowers last, and how should I care for them?"
 msgstr "How long will my flowers last, and how should I care for them?"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:654
+#: lib/edenflowers_web/features/account/subscription_manager.ex:655
 #: lib/edenflowers_web/features/store/product_live.ex:384
 #, elixir-autogen, elixir-format
 msgid "How often"
@@ -1590,7 +1590,7 @@ msgid "Jennie, owner of Eden Flowers"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/account_live.ex:411
-#: lib/edenflowers_web/features/account/subscription_manager.ex:292
+#: lib/edenflowers_web/features/account/subscription_manager.ex:293
 #, elixir-autogen, elixir-format
 msgid "Keep it"
 msgstr ""
@@ -1627,12 +1627,12 @@ msgstr ""
 msgid "Let me know"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:398
+#: lib/edenflowers_web/features/account/subscription_manager.ex:399
 #, elixir-autogen, elixir-format
 msgid "Manage"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:395
+#: lib/edenflowers_web/features/account/subscription_manager.ex:396
 #, elixir-autogen, elixir-format
 msgid "Manage %{name}"
 msgstr ""
@@ -1728,7 +1728,7 @@ msgstr ""
 msgid "Need flowers before then? Get in touch and I'll gladly help."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:530
+#: lib/edenflowers_web/features/account/subscription_manager.ex:531
 #, elixir-autogen, elixir-format
 msgid "Need to change this one? Contact us."
 msgstr ""
@@ -1757,7 +1757,7 @@ msgid "Next"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/subscription_manager.ex:62
-#: lib/edenflowers_web/features/account/subscription_manager.ex:522
+#: lib/edenflowers_web/features/account/subscription_manager.ex:523
 #: lib/edenflowers_web/features/checkout/order_live.ex:118
 #, elixir-autogen, elixir-format
 msgid "Next delivery"
@@ -1769,12 +1769,12 @@ msgstr ""
 msgid "Next slide"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:442
+#: lib/edenflowers_web/features/account/subscription_manager.ex:443
 #, elixir-autogen, elixir-format
 msgid "No deliveries or charges"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:838
+#: lib/edenflowers_web/features/account/subscription_manager.ex:839
 #, elixir-autogen, elixir-format
 msgid "No deliveries until the unpaid one is paid or your card is updated."
 msgstr ""
@@ -1809,7 +1809,7 @@ msgstr ""
 msgid "Office of the Data Protection Ombudsman"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:837
+#: lib/edenflowers_web/features/account/subscription_manager.ex:838
 #, elixir-autogen, elixir-format
 msgid "On hold"
 msgstr ""
@@ -1824,8 +1824,8 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:451
-#: lib/edenflowers_web/features/account/subscription_manager.ex:844
+#: lib/edenflowers_web/features/account/subscription_manager.ex:452
+#: lib/edenflowers_web/features/account/subscription_manager.ex:845
 #, elixir-autogen, elixir-format
 msgid "One final delivery remains"
 msgstr ""
@@ -1965,12 +1965,12 @@ msgstr ""
 msgid "Past"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:550
+#: lib/edenflowers_web/features/account/subscription_manager.ex:551
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:287
+#: lib/edenflowers_web/features/account/subscription_manager.ex:288
 #, elixir-autogen, elixir-format
 msgid "Pause it"
 msgstr ""
@@ -1980,8 +1980,8 @@ msgstr ""
 msgid "Pause or cancel anytime."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:438
-#: lib/edenflowers_web/features/account/subscription_manager.ex:825
+#: lib/edenflowers_web/features/account/subscription_manager.ex:439
+#: lib/edenflowers_web/features/account/subscription_manager.ex:826
 #: lib/edenflowers_web/features/checkout/order_live.ex:316
 #, elixir-autogen, elixir-format
 msgid "Paused"
@@ -1995,8 +1995,8 @@ msgstr ""
 msgid "Pay"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:357
-#: lib/edenflowers_web/features/account/subscription_manager.ex:419
+#: lib/edenflowers_web/features/account/subscription_manager.ex:358
+#: lib/edenflowers_web/features/account/subscription_manager.ex:420
 #, elixir-autogen, elixir-format
 msgid "Pay %{amount} now"
 msgstr ""
@@ -2032,7 +2032,7 @@ msgstr ""
 #: lib/edenflowers_web/features/account/account_live.ex:461
 #: lib/edenflowers_web/features/account/account_live.ex:595
 #: lib/edenflowers_web/features/account/subscription_card_live.ex:66
-#: lib/edenflowers_web/features/account/subscription_manager.ex:473
+#: lib/edenflowers_web/features/account/subscription_manager.ex:474
 #, elixir-autogen, elixir-format
 msgid "Pay now"
 msgstr ""
@@ -2053,7 +2053,7 @@ msgstr ""
 msgid "Payment"
 msgstr "Payment"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:411
+#: lib/edenflowers_web/features/account/subscription_manager.ex:412
 #: lib/edenflowers_web/features/checkout/order_live.ex:319
 #, elixir-autogen, elixir-format
 msgid "Payment failed"
@@ -2142,7 +2142,7 @@ msgstr ""
 msgid "Places"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:603
+#: lib/edenflowers_web/features/account/subscription_manager.ex:604
 #, elixir-autogen, elixir-format
 msgid "Plan"
 msgstr ""
@@ -2323,12 +2323,12 @@ msgstr ""
 msgid "Resend code in %{seconds}s"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:550
+#: lib/edenflowers_web/features/account/subscription_manager.ex:551
 #, elixir-autogen, elixir-format
 msgid "Resume"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:830
+#: lib/edenflowers_web/features/account/subscription_manager.ex:831
 #, elixir-autogen, elixir-format
 msgid "Resume now for a delivery on %{date}."
 msgstr ""
@@ -2389,8 +2389,8 @@ msgstr ""
 msgid "Save card"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:687
-#: lib/edenflowers_web/features/account/subscription_manager.ex:737
+#: lib/edenflowers_web/features/account/subscription_manager.ex:688
+#: lib/edenflowers_web/features/account/subscription_manager.ex:738
 #, elixir-autogen, elixir-format
 msgid "Save changes"
 msgstr ""
@@ -2401,7 +2401,7 @@ msgstr ""
 msgid "Saved"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:749
+#: lib/edenflowers_web/features/account/subscription_manager.ex:750
 #, elixir-autogen, elixir-format
 msgid "Saved card"
 msgstr ""
@@ -2579,7 +2579,7 @@ msgstr ""
 msgid "Silk flower garland, to rent"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:645
+#: lib/edenflowers_web/features/account/subscription_manager.ex:646
 #: lib/edenflowers_web/features/store/product_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Size"
@@ -2670,7 +2670,7 @@ msgid "Starts %{time}"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/subscription_manager.ex:62
-#: lib/edenflowers_web/features/account/subscription_manager.ex:522
+#: lib/edenflowers_web/features/account/subscription_manager.ex:523
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr ""
@@ -2680,12 +2680,12 @@ msgstr ""
 msgid "Stay signed in"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:295
+#: lib/edenflowers_web/features/account/subscription_manager.ex:296
 #, elixir-autogen, elixir-format
 msgid "Stop subscription"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:272
+#: lib/edenflowers_web/features/account/subscription_manager.ex:273
 #, elixir-autogen, elixir-format
 msgid "Stop your subscription?"
 msgstr ""
@@ -2835,7 +2835,7 @@ msgstr ""
 msgid "The first instalment is a booking fee and is not refunded if you cancel later than four weeks before the wedding."
 msgstr "The first instalment is a booking fee and is not refunded if you cancel later than four weeks before the wedding."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:812
+#: lib/edenflowers_web/features/account/subscription_manager.ex:813
 #, elixir-autogen, elixir-format
 msgid "The one after: %{date}, charged on %{charge_date}."
 msgstr ""
@@ -2880,7 +2880,7 @@ msgstr ""
 msgid "There was an error subscribing to the newsletter."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:278
+#: lib/edenflowers_web/features/account/subscription_manager.ex:279
 #, elixir-autogen, elixir-format
 msgid "There will be no more deliveries or charges."
 msgstr ""
@@ -3020,7 +3020,7 @@ msgid "Two urn arrangements of coral roses and delphiniums"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/account_live.ex:592
-#: lib/edenflowers_web/features/account/subscription_manager.ex:470
+#: lib/edenflowers_web/features/account/subscription_manager.ex:471
 #, elixir-autogen, elixir-format
 msgid "Unpaid"
 msgstr ""
@@ -3035,9 +3035,9 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:349
-#: lib/edenflowers_web/features/account/subscription_manager.ex:427
-#: lib/edenflowers_web/features/account/subscription_manager.ex:755
+#: lib/edenflowers_web/features/account/subscription_manager.ex:350
+#: lib/edenflowers_web/features/account/subscription_manager.ex:428
+#: lib/edenflowers_web/features/account/subscription_manager.ex:756
 #, elixir-autogen, elixir-format
 msgid "Update card"
 msgstr ""
@@ -3054,7 +3054,7 @@ msgstr ""
 msgid "Update your card"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:338
+#: lib/edenflowers_web/features/account/subscription_manager.ex:339
 #, elixir-autogen, elixir-format
 msgid "Update your card to restart your subscription."
 msgstr ""
@@ -3099,7 +3099,7 @@ msgstr ""
 msgid "Visit the shop"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:281
+#: lib/edenflowers_web/features/account/subscription_manager.ex:282
 #, elixir-autogen, elixir-format
 msgid "Want a break instead?"
 msgstr ""
@@ -3109,7 +3109,7 @@ msgstr ""
 msgid "We cannot fulfil purchases without necessary contact and delivery details. Newsletter signup is optional."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:330
+#: lib/edenflowers_web/features/account/subscription_manager.ex:331
 #, elixir-autogen, elixir-format
 msgid "We couldn't charge your card for %{date} (%{amount})."
 msgstr ""
@@ -3469,12 +3469,12 @@ msgstr ""
 msgid "Your deliveries are charged to %{card} at the moment."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:334
+#: lib/edenflowers_web/features/account/subscription_manager.ex:335
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} (%{amount}) is still unpaid."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:275
+#: lib/edenflowers_web/features/account/subscription_manager.ex:276
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} is already being prepared and will be your final delivery. There will be no deliveries or charges after that."
 msgstr ""
@@ -3484,12 +3484,12 @@ msgstr ""
 msgid "Your delivery on %{date} is still unpaid, and a new card doesn't pay it."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:846
+#: lib/edenflowers_web/features/account/subscription_manager.ex:847
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} was already being prepared when you cancelled. There will be no deliveries or charges after that."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:828
+#: lib/edenflowers_web/features/account/subscription_manager.ex:829
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} will still arrive."
 msgstr ""
@@ -3526,7 +3526,7 @@ msgstr ""
 msgid "Your newsletter preference couldn't be saved."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:528
+#: lib/edenflowers_web/features/account/subscription_manager.ex:529
 #, elixir-autogen, elixir-format
 msgid "Your next delivery is already being prepared. You can make changes again from %{date}."
 msgstr ""
@@ -3562,7 +3562,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/account/subscription_card_live.ex:41
 #: lib/edenflowers_web/features/account/subscription_manager.ex:219
-#: lib/edenflowers_web/features/account/subscription_manager.ex:226
+#: lib/edenflowers_web/features/account/subscription_manager.ex:227
 #, elixir-autogen, elixir-format
 msgid "Your subscription couldn't be changed."
 msgstr ""
@@ -3572,7 +3572,7 @@ msgstr ""
 msgid "Your subscription is covered by our"
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:332
+#: lib/edenflowers_web/features/account/subscription_manager.ex:333
 #, elixir-autogen, elixir-format
 msgid "Your subscription is on hold because a payment didn't go through."
 msgstr ""
@@ -3885,7 +3885,7 @@ msgstr ""
 msgid "Tell me your date, your venue and roughly how many guests you're expecting. If there are photos here you love, mention those too."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:382
+#: lib/edenflowers_web/features/account/subscription_manager.ex:383
 #, elixir-autogen, elixir-format
 msgid "%{count} bouquet(s) so far"
 msgid_plural "%{count} bouquet(s) so far"
@@ -4478,22 +4478,22 @@ msgstr ""
 msgid "Our session cookie keeps your cart, language and sign-in for up to %{days} days."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:246
+#: lib/edenflowers_web/features/account/subscription_manager.ex:247
 #, elixir-autogen, elixir-format
 msgid "Changes saved. Your subscription is still paused. If you resume now, your updated plan starts with the delivery on %{date}."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:248
+#: lib/edenflowers_web/features/account/subscription_manager.ex:249
 #, elixir-autogen, elixir-format
 msgid "Changes saved. Your updated plan starts with the delivery on %{date}."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:676
+#: lib/edenflowers_web/features/account/subscription_manager.ex:677
 #, elixir-autogen, elixir-format
 msgid "If you resume now, your updated plan starts with the delivery on %{date}."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:678
+#: lib/edenflowers_web/features/account/subscription_manager.ex:679
 #, elixir-autogen, elixir-format
 msgid "Your updated plan starts with the delivery on %{date}."
 msgstr ""
@@ -4590,12 +4590,12 @@ msgstr ""
 msgid "Delivery details saved."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:809
+#: lib/edenflowers_web/features/account/subscription_manager.ex:810
 #, elixir-autogen, elixir-format
 msgid "The one after: %{date}."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:584
+#: lib/edenflowers_web/features/account/subscription_manager.ex:585
 #, elixir-autogen, elixir-format
 msgid "(moved)"
 msgstr ""
@@ -4605,7 +4605,7 @@ msgstr ""
 msgid "Choose another day within 6 days of the delivery."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:574
+#: lib/edenflowers_web/features/account/subscription_manager.ex:575
 #, elixir-autogen, elixir-format
 msgid "Coming deliveries"
 msgstr ""
@@ -4630,7 +4630,7 @@ msgstr ""
 msgid "It's too late to change this delivery."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:596
+#: lib/edenflowers_web/features/account/subscription_manager.ex:597
 #, elixir-autogen, elixir-format
 msgid "Skip"
 msgstr ""
@@ -4640,7 +4640,7 @@ msgstr ""
 msgid "That day is too soon."
 msgstr ""
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:596
+#: lib/edenflowers_web/features/account/subscription_manager.ex:597
 #, elixir-autogen, elixir-format
 msgid "Undo"
 msgstr ""

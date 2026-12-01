@@ -47,16 +47,24 @@ defmodule EdenflowersWeb.Admin.SubscriptionLog do
   defp title(version), do: event(version)
 
   defp event(%{version_action_name: :activate}), do: ~t"Started"
+  defp event(%{version_action_name: :create_invoiced}), do: ~t"Set up, paid by invoice"
   defp event(%{version_action_name: :send_setup_email}), do: ~t"Confirmation emailed"
+  defp event(%{version_action_name: :send_heads_up_email}), do: ~t"Reminder emailed"
   defp event(%{version_action_name: :send_cancelled_email}), do: ~t"Cancellation emailed"
+  defp event(%{version_action_name: :send_cancellation_confirmed_email}), do: ~t"Cancellation emailed"
   defp event(%{version_action_name: :create_occurrence}), do: ~t"Card refused, held until the payment link is paid"
   defp event(%{version_action_name: :reactivate}), do: ~t"Payment received, deliveries restarted"
   defp event(%{version_action_name: :pause}), do: ~t"Paused"
   defp event(%{version_action_name: :resume}), do: ~t"Resumed"
   defp event(%{version_action_name: :change}), do: ~t"Changed"
+  defp event(%{version_action_name: :change_delivery_details}), do: ~t"Delivery details changed"
+  defp event(%{version_action_name: :skip_delivery}), do: ~t"Delivery skipped"
+  defp event(%{version_action_name: :move_delivery}), do: ~t"Delivery moved"
+  defp event(%{version_action_name: :undo_delivery_change}), do: ~t"Delivery put back on its day"
   defp event(%{version_action_name: :replace_card}), do: ~t"Card replaced"
   defp event(%{version_action_name: :cancel}), do: dpgettext("admin", "subscription", "Cancelled")
-  defp event(%{version_action_name: other}), do: to_string(other)
+  # Never show Jennie an action's code name.
+  defp event(_version), do: ~t"Changed"
 
   # Omit creation details because they repeat the subscription fields already shown on the page.
   defp details(%{version_action_type: :create}, _sizes, _locale), do: []

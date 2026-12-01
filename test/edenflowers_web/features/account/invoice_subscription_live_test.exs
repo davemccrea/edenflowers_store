@@ -72,13 +72,17 @@ defmodule EdenflowersWeb.Account.InvoiceSubscriptionLiveTest do
     assert has_element?(view, "[data-testid=subscription-notice]", "Delivery details saved.")
   end
 
-  test "it can't move to an address the shop can't find", %{user: user, subscription: subscription} do
+  test "it can't move to an address the shop can't find, and is told why", %{conn: conn, subscription: subscription} do
     stub(HereAPI.Mock, :geocode, fn _query -> {:error, :not_found} end)
+    {:ok, view, _html} = live(conn, ~p"/account")
 
-    assert {:error, _} =
-             Orders.change_subscription_delivery_details(subscription, %{delivery_address: "Nowhere 99"}, actor: user)
+    view
+    |> form("#change-delivery-#{subscription.id}", %{"delivery_address" => "Nowhere 99"})
+    |> render_submit()
 
     assert Ash.reload!(subscription, authorize?: false).delivery_address == "Hovrättsesplanaden 1, Vasa"
+    assert has_element?(view, "[data-testid=subscription-notice]")
+    refute has_element?(view, "[data-testid=subscription-notice]", "Your subscription couldn't be changed.")
   end
 
   test "the card page and card replacement refuse it", %{conn: conn, user: user, subscription: subscription} do

@@ -6,6 +6,8 @@ defmodule EdenflowersWeb.Admin.DeliveryChanges do
   """
   use EdenflowersWeb, {:html, gettext_domain: "admin"}
 
+  import EdenflowersWeb.Admin.Components, only: [badge: 1]
+
   alias Edenflowers.Format
   alias Edenflowers.Orders
 
@@ -19,10 +21,10 @@ defmodule EdenflowersWeb.Admin.DeliveryChanges do
   def controls(assigns) do
     ~H"""
     <div id={@id} class="flex flex-wrap items-center gap-2">
-      <span :if={is_nil(@delivery.on)} class="badge badge-sm badge-warning rounded-full">{~t"Skipped"}</span>
-      <span :if={@delivery.on && @delivery.on != @delivery.date} class="badge badge-sm badge-info rounded-full">
+      <.badge :if={is_nil(@delivery.on)} tone={:warning}>{~t"Skipped"}</.badge>
+      <.badge :if={@delivery.on && @delivery.on != @delivery.date} tone={:tag}>
         {~t"Moved from #{date = Format.weekday_day_month(@delivery.date, @locale)}"}
-      </span>
+      </.badge>
 
       <.button
         :if={@delivery.on != @delivery.date}
@@ -48,21 +50,28 @@ defmodule EdenflowersWeb.Admin.DeliveryChanges do
         {~t"Skip"}
       </.button>
 
-      <form :if={@delivery.on == @delivery.date} phx-submit="move_delivery" class="flex items-center gap-1">
+      <.form
+        :if={@delivery.on == @delivery.date}
+        for={%{}}
+        id={"#{@id}-move"}
+        phx-submit="move_delivery"
+        class="flex items-center gap-1"
+      >
         <input type="hidden" name="subscription" value={@subscription_id} />
         <input type="hidden" name="date" value={Date.to_iso8601(@delivery.date)} />
-        <label for={"#{@id}-to"} class="sr-only">{~t"Move to"}</label>
-        <input
+        <%!-- Labelled for screen readers only, so the row stays one line. --%>
+        <.input
           id={"#{@id}-to"}
           type="date"
           name="to"
-          required
+          value={nil}
+          aria-label={~t"Move to"}
           min={Date.to_iso8601(Enum.max([Date.add(@delivery.date, -6), Edenflowers.ShopTime.today()], Date))}
           max={Date.to_iso8601(Date.add(@delivery.date, 6))}
           class="input input-sm w-36"
         />
         <.button type="submit" variant="ghost" size="sm">{~t"Move"}</.button>
-      </form>
+      </.form>
     </div>
     """
   end
