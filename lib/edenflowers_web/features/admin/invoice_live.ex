@@ -504,7 +504,19 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   label={payment_label(payment, @locale)}
                   amount={Decimal.negate(payment.amount)}
                   locale={@locale}
-                />
+                >
+                  <.button
+                    :if={@invoice.status != :cancelled && payment.undoable?}
+                    type="button"
+                    phx-click="undo_payment"
+                    phx-value-id={payment.id}
+                    size="sm"
+                    class="ml-1"
+                    data-confirm={
+                      ~t"Undo the #{amount = Format.currency(payment.amount, @locale)} payment by #{how = OrderLog.payment_method_label(payment.method)}? This records the opposite amount."
+                    }
+                  >{~t"Undo"}</.button>
+                </.money_row>
                 <.money_row
                   :if={@invoice.status in [:open, :paid]}
                   strong
@@ -556,39 +568,6 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   <.icon name="hero-banknotes" class="h-4 w-4" /> {~t"Record payment"}
                 </.button>
               </.form>
-              <div
-                :if={@invoice.status != :cancelled && Enum.any?(@invoice.payments, & &1.undoable?)}
-                class="mt-8 text-sm"
-              >
-                <p class="text-base-content/75 mb-2">{~t"Entered a transfer by mistake?"}</p>
-                <ul class="space-y-2">
-                  <li
-                    :for={payment <- Enum.filter(@invoice.payments, & &1.undoable?)}
-                    class="flex items-center justify-between gap-3"
-                  >
-                    <span class="tabular-nums">
-                      {payment_label(payment, @locale)} · {Format.currency(payment.amount, @locale)}
-                    </span>
-                    <.button
-                      type="button"
-                      phx-click="undo_payment"
-                      phx-value-id={payment.id}
-                      variant="secondary"
-                      size="sm"
-                      data-confirm={
-                        ~t"Undo the #{amount = Format.currency(payment.amount, @locale)} payment by #{how = OrderLog.payment_method_label(payment.method)}? This records the opposite amount."
-                      }
-                    >{~t"Undo"}</.button>
-                  </li>
-                </ul>
-              </div>
-              <p
-                :if={@invoice.status in [:open, :paid] && !@invoice.cancellable?}
-                id="accountant-correction"
-                class="text-base-content/75 mt-4 text-sm"
-              >
-                {~t"For corrections to a paid or partly paid invoice, contact the accountant."}
-              </p>
             </.widget>
             <details
               :if={@invoice.cancellable?}

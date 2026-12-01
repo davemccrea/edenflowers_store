@@ -175,7 +175,6 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
     {:ok, view, _} = live(conn, ~p"/admin/invoices/#{invoice.id}")
     view |> form("#invoice-payment-form", payment: %{amount: "5", paid_on: "2026-11-02"}) |> render_submit()
     assert has_element?(view, "#invoice-log", "Bank transfer")
-    assert has_element?(view, "#accountant-correction", "contact the accountant")
     refute has_element?(view, "#invoice-credit-form")
     view |> element("button[phx-click=undo_payment]", "Undo") |> render_click()
     assert has_element?(view, "#invoice-log", "Undid")
@@ -209,7 +208,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
     )
     |> render_submit()
 
-    assert has_element?(view, "#accountant-correction")
+    refute has_element?(view, "#invoice-corrections")
     invoice = Ash.get!(Invoice, invoice.id, actor: admin, load: [:amount_paid, :amount_unpaid, :payments])
     assert Decimal.equal?(invoice.amount_paid, "10.00")
     assert Decimal.equal?(invoice.amount_unpaid, "5.02")
@@ -342,7 +341,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
     refute has_element?(view, "[aria-invalid=true]")
     refute has_element?(view, "#invoice-error")
     view |> form("#invoice-payment-form") |> render_submit()
-    assert has_element?(view, "#accountant-correction")
+    refute has_element?(view, "#invoice-corrections")
   end
 
   test "register links to drafts and issued invoices", %{conn: conn, admin: admin} do
@@ -637,7 +636,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
     )
     |> render_submit()
 
-    assert has_element?(view, "#accountant-correction")
+    refute has_element?(view, "#invoice-corrections")
     refute has_element?(view, "#invoice-payment-form")
     refute has_element?(view, "#email-form")
     assert Ash.get!(Invoice, invoice.id, actor: admin, load: :status).status == :paid

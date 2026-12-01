@@ -1054,6 +1054,7 @@ defmodule EdenflowersWeb.Admin.Components do
   attr :strong, :boolean, default: false
   attr :muted, :boolean, default: false, doc: "for figures already counted in the total, like included VAT"
   attr :ruled, :boolean, default: false, doc: "starts a new group under the rows above"
+  slot :inner_block, doc: "shown after the label, such as an action on the row"
 
   @doc "A label and an amount in a list of money, as the order page's Payment section shows them."
   def money_row(assigns) do
@@ -1061,6 +1062,7 @@ defmodule EdenflowersWeb.Admin.Components do
     <div class={["flex items-center justify-between gap-4 py-0.5", @ruled && "border-base-content/12 mt-1.5 border-t pt-2", @strong && "border-base-content/12 text-base-content mt-1.5 border-t pt-3 font-semibold first:mt-0 first:border-t-0 first:pt-0.5", @muted && "text-base-content/75"]}>
       <dt class={money_row_tone(@strong, @muted, "text-base-content/75")}>
         {@label}
+        {render_slot(@inner_block)}
       </dt>
       <dd class={["tabular-nums", money_row_tone(@strong, @muted, "text-base-content/90")]}>
         {Edenflowers.Format.currency(@amount, @locale)}

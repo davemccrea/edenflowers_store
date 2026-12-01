@@ -178,7 +178,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/drawers.ex:557
 #: lib/edenflowers_web/features/admin/gift_voucher_sale_live.ex:56
-#: lib/edenflowers_web/features/admin/invoice_live.ex:539
+#: lib/edenflowers_web/features/admin/invoice_live.ex:551
 #, elixir-autogen, elixir-format
 msgid "Amount (€)"
 msgstr ""
@@ -590,7 +590,7 @@ msgstr ""
 msgid "Could not translate. Try again in a moment."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:917
+#: lib/edenflowers_web/features/admin/invoice_live.ex:896
 #: lib/edenflowers_web/features/admin/payment_actions.ex:207
 #, elixir-autogen, elixir-format
 msgid "Could not undo the payment."
@@ -1244,7 +1244,7 @@ msgid "Hide photo %{n} from the store's gallery"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:175
-#: lib/edenflowers_web/features/admin/invoice_live.ex:669
+#: lib/edenflowers_web/features/admin/invoice_live.ex:648
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:584
 #: lib/edenflowers_web/features/admin/promotion_form_live.ex:195
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:289
@@ -1734,7 +1734,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:893
+#: lib/edenflowers_web/features/admin/invoice_live.ex:872
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:53
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:919
 #, elixir-autogen, elixir-format
@@ -2248,7 +2248,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/components/components.ex:649
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:47
 #: lib/edenflowers_web/features/admin/drawers.ex:475
-#: lib/edenflowers_web/features/admin/invoice_live.ex:556
+#: lib/edenflowers_web/features/admin/invoice_live.ex:568
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:225
 #, elixir-autogen, elixir-format
 msgid "Record payment"
@@ -2582,7 +2582,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/email_drawer.ex:118
 #: lib/edenflowers_web/features/admin/email_drawer.ex:144
 #: lib/edenflowers_web/features/admin/email_drawer.ex:162
-#: lib/edenflowers_web/features/admin/invoice_live.ex:883
+#: lib/edenflowers_web/features/admin/invoice_live.ex:862
 #, elixir-autogen, elixir-format
 msgid "Send reminder"
 msgstr ""
@@ -3081,7 +3081,7 @@ msgid "Undid %{amount} · %{how}"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/delivery_changes.ex:38
-#: lib/edenflowers_web/features/admin/invoice_live.ex:581
+#: lib/edenflowers_web/features/admin/invoice_live.ex:518
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:733
 #: lib/edenflowers_web/features/admin/overview_live.ex:133
 #, elixir-autogen, elixir-format
@@ -3099,7 +3099,7 @@ msgid "Undo %{amount} refund"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/drawers.ex:522
-#: lib/edenflowers_web/features/admin/invoice_live.ex:579
+#: lib/edenflowers_web/features/admin/invoice_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Undo the %{amount} payment by %{how}? This records the opposite amount."
 msgstr ""
@@ -3676,7 +3676,7 @@ msgid "Needs review"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:58
-#: lib/edenflowers_web/features/admin/invoice_live.ex:888
+#: lib/edenflowers_web/features/admin/invoice_live.ex:867
 #, elixir-autogen, elixir-format
 msgid "Paid %{date}"
 msgstr ""
@@ -3840,14 +3840,14 @@ msgstr ""
 msgid "Business details changed"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:956
+#: lib/edenflowers_web/features/admin/invoice_live.ex:935
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:468
 #, elixir-autogen, elixir-format
 msgid "Invoice %{number}"
 msgstr ""
 
 #: lib/edenflowers_web/components/layouts.ex:280
-#: lib/edenflowers_web/features/admin/invoice_live.ex:895
+#: lib/edenflowers_web/features/admin/invoice_live.ex:874
 #: lib/edenflowers_web/features/admin/invoices_live.ex:17
 #: lib/edenflowers_web/features/admin/invoices_live.ex:29
 #: lib/edenflowers_web/features/admin/search_live.ex:380
@@ -3856,7 +3856,7 @@ msgid "Invoices"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/email_drawer.ex:163
-#: lib/edenflowers_web/features/admin/invoice_live.ex:884
+#: lib/edenflowers_web/features/admin/invoice_live.ex:863
 #, elixir-autogen, elixir-format
 msgid "Send invoice"
 msgstr ""
@@ -3866,13 +3866,13 @@ msgstr ""
 msgid "Credit note %{number} already cancels this invoice."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:822
+#: lib/edenflowers_web/features/admin/invoice_live.ex:801
 #, elixir-autogen, elixir-format
 msgid "Could not email the credit note. Try again in a moment."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/email_drawer.ex:106
-#: lib/edenflowers_web/features/admin/invoice_live.ex:652
+#: lib/edenflowers_web/features/admin/invoice_live.ex:631
 #, elixir-autogen, elixir-format
 msgid "Send credit note"
 msgstr ""
@@ -3927,7 +3927,7 @@ msgstr ""
 msgid "Cancellation charge"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:615
+#: lib/edenflowers_web/features/admin/invoice_live.ex:594
 #, elixir-autogen, elixir-format
 msgid "A full credit note reverses this unpaid invoice and its VAT."
 msgstr ""
@@ -3937,33 +3937,33 @@ msgstr ""
 msgid "Ask the accountant to correct a paid invoice."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:844
+#: lib/edenflowers_web/features/admin/invoice_live.ex:823
 #, elixir-autogen, elixir-format
 msgid "Bank transfer recorded."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:821
+#: lib/edenflowers_web/features/admin/invoice_live.ex:800
 #, elixir-autogen, elixir-format
 msgid "Could not email the invoice. It remains issued; try sending again."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:631
-#: lib/edenflowers_web/features/admin/invoice_live.ex:634
+#: lib/edenflowers_web/features/admin/invoice_live.ex:610
+#: lib/edenflowers_web/features/admin/invoice_live.ex:613
 #, elixir-autogen, elixir-format
 msgid "Credit note"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:815
+#: lib/edenflowers_web/features/admin/invoice_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Credit note emailed."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:861
+#: lib/edenflowers_web/features/admin/invoice_live.ex:840
 #, elixir-autogen, elixir-format
 msgid "Credit note issued."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:627
+#: lib/edenflowers_web/features/admin/invoice_live.ex:606
 #, elixir-autogen, elixir-format
 msgid "Credit the entire unpaid invoice? This cannot be undone."
 msgstr ""
@@ -3985,12 +3985,12 @@ msgstr ""
 msgid "Download PDF"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:642
+#: lib/edenflowers_web/features/admin/invoice_live.ex:621
 #, elixir-autogen, elixir-format
 msgid "Download credit note"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:787
+#: lib/edenflowers_web/features/admin/invoice_live.ex:766
 #, elixir-autogen, elixir-format
 msgid "Draft saved."
 msgstr ""
@@ -4000,40 +4000,35 @@ msgstr ""
 msgid "Email invoice"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:590
-#, elixir-autogen, elixir-format
-msgid "For corrections to a paid or partly paid invoice, contact the accountant."
-msgstr ""
-
 #: lib/edenflowers_web/features/admin/invoice_live.ex:438
 #, elixir-autogen, elixir-format
 msgid "Invoice date"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:806
-#: lib/edenflowers_web/features/admin/invoice_live.ex:956
+#: lib/edenflowers_web/features/admin/invoice_live.ex:785
+#: lib/edenflowers_web/features/admin/invoice_live.ex:935
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:468
 #, elixir-autogen, elixir-format
 msgid "Invoice draft"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:815
+#: lib/edenflowers_web/features/admin/invoice_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Invoice emailed."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:787
+#: lib/edenflowers_web/features/admin/invoice_live.ex:766
 #, elixir-autogen, elixir-format
 msgid "Invoice issued. It is ready to email."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:69
-#: lib/edenflowers_web/features/admin/invoice_live.ex:943
+#: lib/edenflowers_web/features/admin/invoice_live.ex:922
 #, elixir-autogen, elixir-format
 msgid "Invoice not found."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:628
+#: lib/edenflowers_web/features/admin/invoice_live.ex:607
 #, elixir-autogen, elixir-format
 msgid "Issue full credit note"
 msgstr ""
@@ -4053,7 +4048,7 @@ msgstr ""
 msgid "Issue this invoice? Its number, buyer details and amounts will be frozen."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:523
+#: lib/edenflowers_web/features/admin/invoice_live.ex:535
 #, elixir-autogen, elixir-format
 msgid "Last sent"
 msgstr ""
@@ -4064,12 +4059,12 @@ msgstr ""
 msgid "New invoice"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:546
+#: lib/edenflowers_web/features/admin/invoice_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "Payment date"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:856
+#: lib/edenflowers_web/features/admin/invoice_live.ex:835
 #, elixir-autogen, elixir-format
 msgid "Payment reversed."
 msgstr ""
@@ -4079,13 +4074,13 @@ msgstr ""
 msgid "Payments are recorded against this invoice. Ask the accountant about this correction."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:534
+#: lib/edenflowers_web/features/admin/invoice_live.ex:546
 #, elixir-autogen, elixir-format
 msgid "Record bank transfer"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/email_drawer.ex:164
-#: lib/edenflowers_web/features/admin/invoice_live.ex:885
+#: lib/edenflowers_web/features/admin/invoice_live.ex:864
 #, elixir-autogen, elixir-format
 msgid "Resend invoice"
 msgstr ""
@@ -4096,7 +4091,7 @@ msgstr ""
 msgid "Save draft"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:698
+#: lib/edenflowers_web/features/admin/invoice_live.ex:677
 #, elixir-autogen, elixir-format
 msgid "Total incl. VAT"
 msgstr ""
@@ -4112,9 +4107,9 @@ msgstr ""
 msgid "Bank transfer"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:796
-#: lib/edenflowers_web/features/admin/invoice_live.ex:847
-#: lib/edenflowers_web/features/admin/invoice_live.ex:903
+#: lib/edenflowers_web/features/admin/invoice_live.ex:775
+#: lib/edenflowers_web/features/admin/invoice_live.ex:826
+#: lib/edenflowers_web/features/admin/invoice_live.ex:882
 #, elixir-autogen, elixir-format
 msgid "Check the fields marked below and try again."
 msgstr ""
@@ -4172,7 +4167,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:116
 #: lib/edenflowers_web/features/admin/course_log.ex:58
-#: lib/edenflowers_web/features/admin/invoice_live.ex:620
+#: lib/edenflowers_web/features/admin/invoice_live.ex:599
 #: lib/edenflowers_web/features/admin/invoice_log.ex:48
 #: lib/edenflowers_web/features/admin/order_log.ex:191
 #, elixir-autogen, elixir-format
@@ -4182,17 +4177,17 @@ msgstr ""
 #: lib/edenflowers/payments/invoice_financials.ex:38
 #: lib/edenflowers/payments/invoice_financials.ex:42
 #: lib/edenflowers_web/features/admin/invoice_live.ex:405
-#: lib/edenflowers_web/features/admin/invoice_live.ex:987
+#: lib/edenflowers_web/features/admin/invoice_live.ex:966
 #, elixir-autogen, elixir-format
 msgid "Complete the items to see the total."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:600
+#: lib/edenflowers_web/features/admin/invoice_live.ex:579
 #, elixir-autogen, elixir-format
 msgid "Correct this invoice"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:520
+#: lib/edenflowers_web/features/admin/invoice_live.ex:532
 #: lib/edenflowers_web/features/admin/invoices_live.ex:61
 #: lib/edenflowers_web/features/admin/overview_live.ex:492
 #: lib/edenflowers_web/features/admin/search_live.ex:431
@@ -4235,12 +4230,12 @@ msgstr ""
 msgid "Date of supply or advance payment"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:1018
+#: lib/edenflowers_web/features/admin/invoice_live.ex:997
 #, elixir-autogen, elixir-format
 msgid "Dated the day it is issued."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:1016
+#: lib/edenflowers_web/features/admin/invoice_live.ex:995
 #, elixir-autogen, elixir-format
 msgid "Dated the day it is issued. Issued today, it is due %{date}."
 msgstr ""
@@ -4293,7 +4288,7 @@ msgstr ""
 msgid "Credit the invoice first: this edit changes what it bills for each VAT rate."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:511
+#: lib/edenflowers_web/features/admin/invoice_live.ex:523
 #, elixir-autogen, elixir-format
 msgid "Balance due"
 msgstr ""
@@ -4302,11 +4297,6 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/invoice_live.ex:421
 #, elixir-autogen, elixir-format
 msgid "Bill to"
-msgstr ""
-
-#: lib/edenflowers_web/features/admin/invoice_live.ex:563
-#, elixir-autogen, elixir-format
-msgid "Entered a transfer by mistake?"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:437
@@ -4330,12 +4320,12 @@ msgstr ""
 msgid "Reference number"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:691
+#: lib/edenflowers_web/features/admin/invoice_live.ex:670
 #, elixir-autogen, elixir-format
 msgid "Total excl. VAT"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:694
+#: lib/edenflowers_web/features/admin/invoice_live.ex:673
 #, elixir-autogen, elixir-format
 msgid "VAT %{rate}%"
 msgstr ""
@@ -4345,7 +4335,7 @@ msgstr ""
 msgid "Search customer or reference…"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:890
+#: lib/edenflowers_web/features/admin/invoice_live.ex:869
 #, elixir-autogen, elixir-format
 msgid "Undone %{date}"
 msgstr ""
@@ -4498,12 +4488,12 @@ msgstr ""
 msgid "Delete this draft? This cannot be undone."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:834
+#: lib/edenflowers_web/features/admin/invoice_live.ex:813
 #, elixir-autogen, elixir-format
 msgid "Draft deleted."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:837
+#: lib/edenflowers_web/features/admin/invoice_live.ex:816
 #, elixir-autogen, elixir-format
 msgid "This invoice is no longer a draft, so it can't be deleted."
 msgstr ""
