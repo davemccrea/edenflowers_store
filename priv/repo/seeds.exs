@@ -73,6 +73,22 @@ end
 Code.eval_file("seeds/production.exs", __DIR__)
 Code.eval_file("seeds/cards.exs", __DIR__)
 
+# Every date below is relative to today in the shop's time zone, so a fresh seed
+# always looks like the shop's recent past and near future.
+now = DateTime.now!("Europe/Helsinki")
+today = DateTime.to_date(now)
+
+# The latest `month`/`day` before today, and the next one after it.
+last_on = fn month, day ->
+  date = Date.new!(today.year, month, day)
+  if Date.before?(date, today), do: date, else: Date.new!(today.year - 1, month, day)
+end
+
+next_on = fn month, day ->
+  date = Date.new!(today.year, month, day)
+  if Date.after?(date, today), do: date, else: Date.new!(today.year + 1, month, day)
+end
+
 # Ash.Seed skips the actions, so draw from the same sequence they use.
 next_reference = fn ->
   %{rows: [[reference]]} = Repo.query!("SELECT nextval('reference_seq')::text")
@@ -242,28 +258,28 @@ create_product.(
 # started yet, and used up. The overdue order below uses the last promotion's only redemption.
 for attrs <- [
       %{
-        name: "Summer offer, 15% off",
-        code: "SUMMER15",
+        name: "Welcome offer, 15% off",
+        code: "WELCOME15",
         discount_rate: "0.15",
         minimum_cart_total: "30.00",
         start_date: nil,
-        expiration_date: ~D[2099-07-01]
+        expiration_date: Date.add(today, 60)
       },
       %{
         name: "Valentine's, 20% off",
         code: "LOVE20",
         discount_rate: "0.20",
         minimum_cart_total: "40.00",
-        start_date: Date.add(Date.utc_today(), -240),
-        expiration_date: Date.add(Date.utc_today(), -225)
+        start_date: Date.add(last_on.(2, 14), -13),
+        expiration_date: last_on.(2, 14)
       },
       %{
         name: "Christmas, 10% off",
         code: "JUL10",
         discount_rate: "0.10",
         minimum_cart_total: "0.00",
-        start_date: Date.add(Date.utc_today(), 50),
-        expiration_date: Date.add(Date.utc_today(), 80)
+        start_date: next_on.(12, 10),
+        expiration_date: Date.new!(next_on.(12, 10).year, 12, 24)
       },
       %{
         name: "Mother's Day, one customer",
@@ -297,7 +313,7 @@ seeded_at = fn date, days_before, key ->
   date |> DateTime.new!(time, "Europe/Helsinki") |> DateTime.shift_zone!("Etc/UTC")
 end
 
-this_month = Date.beginning_of_month(Date.utc_today())
+this_month = Date.beginning_of_month(today)
 
 # These expenses cover sure and unsure extractions and the unpaid, overdue
 # and paid states. The pizza is from a vendor without a VAT number. The last
@@ -305,12 +321,12 @@ this_month = Date.beginning_of_month(Date.utc_today())
 # paid this month and this month's report.
 for {document_id, vendor, vat, date, total, vat_amount, currency, category, description, sure, paid_on, due_on} <-
       [
-        {"doc-001", "Pohjanmaan Kukkutukku", "FI89012345", ~D[2026-04-03], "875.00", "178.65", :eur,
-         :flowers_and_plants, "Bulk flower stock, spring delivery", true, nil, Date.add(Date.utc_today(), 14)},
-        {"doc-002", "Ravintola Faros", "FI34567890", ~D[2026-01-22], "68.40", "13.96", :eur, :entertainment,
-         "Lunch with wedding client", false, nil, ~D[2026-02-05]},
-        {"doc-003", "Kotipizza", nil, ~D[2026-03-19], "31.50", "6.43", :eur, :entertainment,
-         "Lunch with venue coordinator", false, ~D[2026-03-19], nil},
+        {"doc-001", "Pohjanmaan Kukkutukku", "FI89012345", Date.add(today, -10), "875.00", "178.65", :eur,
+         :flowers_and_plants, "Bulk flower stock", true, nil, Date.add(today, 4)},
+        {"doc-002", "Ravintola Faros", "FI34567890", Date.add(today, -45), "68.40", "13.96", :eur, :entertainment,
+         "Lunch with wedding client", false, nil, Date.add(today, -31)},
+        {"doc-003", "Kotipizza", nil, Date.add(today, -60), "31.50", "6.43", :eur, :entertainment,
+         "Lunch with venue coordinator", false, Date.add(today, -60), nil},
         {"doc-004", "Pohjanmaan Kukkutukku", "FI89012345", this_month, "412.00", "84.12", :eur, :flowers_and_plants,
          "Chrysanthemums and greenery", true, this_month, nil},
         {"doc-005", "Blomsterlandet Umeå", "SE556123456701", this_month, "1250.00", "250.00", :sek, :florist_supplies,
@@ -344,10 +360,10 @@ end
 # bank fee is dismissed; and the pizza and this month's flowers are linked to
 # their receipts, so the report shows their archive IDs.
 for {bank_id, payee, booked_on, amount, message} <- [
-      {"seed-tx-1", "Pohjanmaan Kukkutukku", ~D[2026-04-07], "875.00", "Lasku 1043"},
-      {"seed-tx-2", "Neste Vaasa", Date.add(Date.utc_today(), -9), "54.20", nil},
-      {"seed-tx-3", "S-Pankki", Date.add(Date.utc_today(), -20), "6.00", "Palvelumaksu"},
-      {"seed-tx-4", "Kotipizza", ~D[2026-03-20], "31.50", nil},
+      {"seed-tx-1", "Pohjanmaan Kukkutukku", Date.add(today, -6), "875.00", "Lasku 1043"},
+      {"seed-tx-2", "Neste Vaasa", Date.add(today, -9), "54.20", nil},
+      {"seed-tx-3", "S-Pankki", Date.add(today, -20), "6.00", "Palvelumaksu"},
+      {"seed-tx-4", "Kotipizza", Date.add(today, -59), "31.50", nil},
       {"seed-tx-5", "Pohjanmaan Kukkutukku", this_month, "412.00", "Lasku 1187"}
     ] do
   Ash.Seed.seed!(Edenflowers.Bank.Transaction, %{
@@ -368,30 +384,28 @@ for {document_id, bank_id} <- [{"doc-003", "seed-tx-4"}, {"doc-004", "seed-tx-5"
   |> Ash.Seed.update!(%{bank_transaction_id: bank_id})
 end
 
-# Dates are relative to today so a fresh seed always has one course filled by
-# the bookings below, one open, one already held, and a draft.
-now = DateTime.now!("Europe/Helsinki")
-today = DateTime.to_date(now)
+# One course is filled by the bookings below, one is open, one already held,
+# and one a draft. Their names name no season, as their dates follow today.
 
-[autumn_wreath, table_arrangement, midsummer_crown, _spring_bulbs] =
+[wreath_workshop, table_arrangement, flower_crown, _bulb_planters] =
   [
     %{
-      name: "Autumn Wreath Workshop",
+      name: "Wreath Workshop",
       description:
-        "Make a wreath for your front door from heather, rose hips, dried hydrangea and whatever the season " <>
-          "has left in the forest. I provide the base, the materials and the tools; you take home a finished " <>
+        "Make a wreath for your front door from the season's greenery, dried flowers and whatever the forest " <>
+          "has to offer. I provide the base, the materials and the tools; you take home a finished " <>
           "wreath. Coffee and something sweet included.",
       translations: %{
         "sv-FI": %{
-          name: "Höstkranskurs",
+          name: "Kranskurs",
           description:
-            "Gör en krans till ytterdörren av ljung, nypon, torkad hortensia och det som finns kvar i skogen. " <>
+            "Gör en krans till ytterdörren av säsongens grönt, torkade blommor och det skogen har att erbjuda. " <>
               "Jag står för stomme, material och verktyg, du tar hem en färdig krans. Kaffe och något sött ingår."
         },
         fi: %{
-          name: "Syyskranssikurssi",
+          name: "Kranssikurssi",
           description:
-            "Tee ulko-oveen kranssi kanervasta, ruusunmarjoista, kuivatusta hortensiasta ja metsän antimista. " <>
+            "Tee ulko-oveen kranssi kauden vihreästä, kuivatuista kukista ja metsän antimista. " <>
               "Minä tuon pohjan, materiaalit ja työkalut, sinä viet kotiin valmiin kranssin. Kahvi ja jotain makeaa kuuluu hintaan."
         }
       },
@@ -403,10 +417,10 @@ today = DateTime.to_date(now)
       price: "75.00"
     },
     %{
-      name: "Christmas Table Arrangement",
+      name: "Table Arrangement Workshop",
       description:
-        "A low arrangement for the Christmas table in a bowl of your choosing, with amaryllis, hyacinth, moss " <>
-          "and evergreens. I'll show you how to keep it fresh through the holidays.",
+        "A low arrangement for the table in a bowl of your choosing, with the season's flowers, moss " <>
+          "and greenery. I'll show you how to keep it fresh for longer.",
       date: Date.add(today, 78),
       start_time: ~T[17:30:00],
       end_time: ~T[20:00:00],
@@ -417,9 +431,9 @@ today = DateTime.to_date(now)
       cancellation_fee_percent: 50
     },
     %{
-      name: "Midsummer Flower Crown",
+      name: "Flower Crown Workshop",
       description:
-        "Bind a crown from meadow flowers and garden greenery, in time for midsummer eve. Suitable for " <>
+        "Bind a crown from fresh flowers and garden greenery. Suitable for " <>
           "beginners and children from ten years old with an adult.",
       date: Date.add(today, -90),
       start_time: ~T[13:00:00],
@@ -429,8 +443,8 @@ today = DateTime.to_date(now)
       price: "45.00"
     },
     %{
-      name: "Spring Bulb Planters",
-      description: "Plant a pot of tulips, crocus and grape hyacinth to flower on your windowsill in spring.",
+      name: "Bulb Planters",
+      description: "Plant a pot of tulips, crocus and grape hyacinth to flower on your windowsill.",
       date: Date.add(today, 150),
       start_time: ~T[17:30:00],
       end_time: ~T[19:30:00],
@@ -462,12 +476,12 @@ jennie = Ash.get!(User, %{email: "info@edenflowers.fi"}, authorize?: false)
 # PaymentIntent is stored on the payment, not the booking. Elin's booking is
 # cancelled and refunded, and the past course has a confirmed booking in its history.
 [
-  {autumn_wreath, "Anna Svensson", "anna.svensson@example.com", 3, :confirmed, "sv-FI"},
-  {autumn_wreath, "Elin Sjöberg", "elin.sjoberg@example.com", 1, :cancelled, "sv-FI"},
+  {wreath_workshop, "Anna Svensson", "anna.svensson@example.com", 3, :confirmed, "sv-FI"},
+  {wreath_workshop, "Elin Sjöberg", "elin.sjoberg@example.com", 1, :cancelled, "sv-FI"},
   # Leave the PaymentIntent unset so this remains an abandoned checkout.
   # A fake PaymentIntent would make the ReconcilePayment job fail against Stripe.
-  {autumn_wreath, "Pekka Mäkinen", "pekka.makinen@example.com", 1, :pending, "fi"},
-  {midsummer_crown, "Ida Westerlund", "ida.westerlund@example.com", 2, :confirmed, "sv-FI"}
+  {wreath_workshop, "Pekka Mäkinen", "pekka.makinen@example.com", 1, :pending, "fi"},
+  {flower_crown, "Ida Westerlund", "ida.westerlund@example.com", 2, :confirmed, "sv-FI"}
 ]
 |> Enum.each(fn {course, name, email, seats, status, locale} ->
   registration =
@@ -517,12 +531,12 @@ CourseRegistration
 for {name, email, seats, attrs} <- [
       {"Emma Nyström", "emma.nystrom@example.com", 1, %{payment_terms: :on_fulfillment}},
       {"Kristina Ahlroos", "kristina.ahlroos@example.com", 2,
-       %{payment_terms: :on_fulfillment, amount: Decimal.mult(autumn_wreath.price, 2), payment_method: :cash}},
+       %{payment_terms: :on_fulfillment, amount: Decimal.mult(wreath_workshop.price, 2), payment_method: :cash}},
       {"Maria Nyberg", "maria.nyberg@example.com", 2, %{payment_terms: :payment_link}}
     ] do
   attrs
   |> Map.merge(%{
-    course_id: autumn_wreath.id,
+    course_id: wreath_workshop.id,
     name: name,
     email: email,
     seats: seats,
@@ -722,7 +736,7 @@ orders = [
     recipient_name: "Liisa Mäkinen",
     customer_phone_number: "041 5550099",
     locale: "fi",
-    promotion: promotion_by_code.("SUMMER15"),
+    promotion: promotion_by_code.("WELCOME15"),
     items: [line_item.("Bouquet 2", :large, 2), line_item.("Plant", :medium, 1)]
   }),
   # This order was placed a few days ago and is already delivered, so it appears
@@ -950,7 +964,8 @@ for {recipient, attrs} <- [
   |> Ash.Seed.update!(attrs)
 end
 
-# These subscriptions cover each state shown in the admin list and account page.
+# These card subscriptions cover each state shown in the admin list and account
+# page. The active ones' upcoming dates show on the Overview as not yet ordered.
 # Each has its initial order, and some have later delivery orders (Occurrences).
 # They use Ash.Seed to bypass checkout, as the placed orders above do.
 # Delivery dates advance by whole subscription intervals from the first order's
@@ -1033,21 +1048,21 @@ subscriptions = [
     state: :paused,
     size: :small,
     interval_weeks: 4,
-    first_days_out: -28,
+    first_days_out: -20,
     recipient_name: "Ingrid Mäkinen",
     card_message: "Lots of love from Otto",
     locale: "fi",
     occurrences: []
   },
-  # The card was refused for the latest delivery, which is placed unpaid with a
-  # payment link; the subscription waits until it is paid.
+  # The card was refused today for the coming delivery, which is placed unpaid
+  # with a payment link; the subscription waits until it is paid.
   %{
     email: "sara.holm@example.fi",
     name: "Sara Holm",
     state: :payment_failed,
     size: :medium,
     interval_weeks: 1,
-    first_days_out: -10,
+    first_days_out: -12,
     recipient_name: "Sara Holm",
     locale: "en",
     occurrences: [%{fulfillment_status: :fulfilled}, %{paid?: false}]
@@ -1436,13 +1451,15 @@ issue_and_send = fn attrs ->
 end
 
 # This wedding invoice is still being priced and is a consumer draft, which needs no address.
+wedding_day = fulfillment_date_for.(30)
+
 Payments.create_invoice!(
   %{
     buyer_name: "Anna Nyman",
     buyer_email: "anna.nyman@example.fi",
     locale: "sv-FI",
-    supply_date: fulfillment_date_for.(30),
-    supply_description: "Bröllop 12.12",
+    supply_date: wedding_day,
+    supply_description: "Bröllop #{wedding_day.day}.#{wedding_day.month}.",
     lines: [
       invoice_line.("Brudbukett", "180.00", "25.5"),
       invoice_line.("Bordsdekorationer, 10 st", "450.00", "25.5"),
@@ -1452,12 +1469,12 @@ Payments.create_invoice!(
   actor: jennie
 )
 
-# Kukka Oy Ab has weekly lobby flowers on invoice terms. Jennie entered the
-# first four weeks' by hand, one order a week, and billed them together: one
-# line per order and VAT rate, and their dates as the period of supply. The invoice
-# is overdue and partly paid by bank transfer, and its sent email makes the
-# next send a reminder. Orders are created today and backdated, because
-# Jennie can't place one in the past.
+# Kukka Oy Ab has weekly lobby flowers on invoice terms. Jennie entered them by
+# hand, one order a week, and billed the first four together: one line per
+# order and VAT rate, and their dates as the period of supply. The invoice is
+# overdue and partly paid by bank transfer, and its sent email makes the next
+# send a reminder. Last week's is delivered and not yet invoiced. Orders are
+# created today and backdated, because Jennie can't place one in the past.
 kukka = %{
   customer_name: "Mikael Lindqvist",
   customer_email: "office@kukka.fi",
@@ -1479,11 +1496,13 @@ delivered_days_ago = fn attrs, days_ago ->
   })
 end
 
-last_month =
-  for days_ago <- [47, 40, 33, 26], do: delivered_days_ago.(Map.put(kukka, :line_items, lobby_flowers), days_ago)
+{invoiced_weeks, [_last_week]} =
+  [33, 26, 19, 12, 5]
+  |> Enum.map(&delivered_days_ago.(Map.put(kukka, :line_items, lobby_flowers), &1))
+  |> Enum.split(4)
 
 overdue =
-  last_month
+  invoiced_weeks
   |> Enum.map(& &1.id)
   |> Payments.create_invoice_for_orders!(actor: jennie)
   |> Payments.update_invoice_draft!(
@@ -1499,9 +1518,37 @@ overdue =
   |> Payments.issue_invoice!(actor: jennie)
   |> Payments.send_invoice!(actor: jennie)
 
-overdue = Ash.Seed.update!(overdue, %{invoice_date: Date.add(today, -24), due_date: Date.add(today, -10)})
+overdue = Ash.Seed.update!(overdue, %{invoice_date: Date.add(today, -10), due_date: Date.add(today, -3)})
 
-Payments.record_invoice_payment!(overdue, "120.00", %{paid_on: Date.add(today, -5)}, actor: jennie)
+Payments.record_invoice_payment!(overdue, "120.00", %{paid_on: Date.add(today, -2)}, actor: jennie)
+
+# From this week the lobby flowers are a subscription paid by invoice, a week
+# after the last one, with its own hidden bouquet made inline. Each order is
+# placed 2 days ahead for Jennie to invoice; until then the Overview shows its
+# deliveries as not yet ordered. The office is closed the week after next, so
+# Jennie skipped that delivery, and moved next week's a day earlier.
+lobby_subscription =
+  Orders.create_invoiced_subscription!(
+    %{
+      customer_name: kukka.customer_name,
+      customer_email: kukka.customer_email,
+      locale: kukka.locale,
+      bouquet_name: "Aulan kukat",
+      bouquet_price: "80.00",
+      tax_rate_id: tax_rate.id,
+      interval_weeks: 1,
+      next_fulfillment_date: Date.add(fulfillment_date_for.(-5), 7),
+      fulfillment_option_id: home_delivery.id,
+      fulfillment_fee_override: "0",
+      delivery_address: nearby_address.delivery_address,
+      delivery_instructions: "Reception, ground floor"
+    },
+    actor: jennie
+  )
+
+next_week = Date.add(lobby_subscription.next_fulfillment_date, 7)
+Orders.move_subscription_delivery!(lobby_subscription, next_week, Date.add(next_week, -1), actor: jennie)
+Orders.skip_subscription_delivery!(lobby_subscription, Date.add(next_week, 7), actor: jennie)
 
 # This invoice is paid in full by bank transfer.
 paid =
@@ -1544,19 +1591,16 @@ Payments.create_invoice_for_orders!([invoiced_order.id], actor: jennie)
 |> Payments.issue_invoice!(actor: jennie)
 |> Payments.send_invoice!(actor: jennie)
 
-# The next two weeks' lobby flowers. With next week's party flowers, Create
-# invoice on any of them offers the others, ticking those in its month; the New
-# Year reception falls in another month, so it starts unticked.
-for days_out <- [1, 8], do: place_custom.(Map.merge(kukka, %{days_out: days_out, line_items: lobby_flowers}))
-
+# Next week's party flowers and next month's customer event. Create invoice on
+# either offers the other and last week's lobby flowers, ticking those in its month.
 place_custom.(
   Map.merge(kukka, %{
     days_out: 7,
-    line_items: [custom_line.("Joulujuhlan pöytäkukat", "380.00"), catalogue_line.("Bouquet 1", :large, 2)]
+    line_items: [custom_line.("Juhlan pöytäkukat", "380.00"), catalogue_line.("Bouquet 1", :large, 2)]
   })
 )
 
-place_custom.(Map.merge(kukka, %{days_out: 40, line_items: [custom_line.("Uudenvuoden vastaanoton kukat", "260.00")]}))
+place_custom.(Map.merge(kukka, %{days_out: 40, line_items: [custom_line.("Asiakastilaisuuden kukat", "260.00")]}))
 
 # This café gave only a phone number, so it has no account. Its invoice needs
 # its company details, and can be printed but not emailed.

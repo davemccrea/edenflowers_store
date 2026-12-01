@@ -55,6 +55,42 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       eventually(fn -> assert has_element?(view, mark) end)
     end
 
+    test "shows a subscription's coming deliveries beside the orders, marked as not yet ordered", %{conn: conn} do
+      {:ok, customer} = Edenflowers.Accounts.upsert_user("ada@example.com", "Ada Lovelace", authorize?: false)
+      date = Date.add(Edenflowers.ShopTime.today(), 5)
+      subscription = generate(subscription(user_id: customer.id, next_fulfillment_date: date, interval_weeks: 1))
+      generate(subscription(state: :paused, next_fulfillment_date: date))
+
+      {:ok, view, _html} = live(conn, ~p"/admin?day=#{Date.to_iso8601(date)}")
+
+      assert has_element?(view, "#day-#{date} a[aria-label*='1 subscription delivery not yet ordered']")
+      assert has_element?(view, "#day-orders-projected #day-projected-#{subscription.id}", "Ada Lovelace")
+      # The paused one projects nothing.
+      assert view |> element("#day-orders-projected ul") |> render() |> String.split("<li") |> length() == 2
+    end
+
+    test "Jennie skips a subscription delivery, moves the next one and undoes it", %{conn: conn} do
+      date = Date.add(Edenflowers.ShopTime.today(), 1)
+      subscription = generate(subscription(next_fulfillment_date: date, interval_weeks: 1))
+      moved_to = Date.add(date, 6)
+
+      {:ok, view, _html} = live(conn, ~p"/admin?day=#{Date.to_iso8601(date)}")
+      controls = "#day-projected-#{subscription.id}-controls"
+
+      view |> element("#{controls} button", "Skip") |> render_click()
+      assert has_element?(view, controls, "Skipped")
+      refute has_element?(view, "#day-#{date} a[aria-label*='not yet ordered']")
+
+      {:ok, view, _html} = live(conn, ~p"/admin?day=#{Date.to_iso8601(Date.add(date, 7))}")
+      view |> form("#{controls} form", %{to: Date.to_iso8601(moved_to)}) |> render_submit()
+      assert has_element?(view, "#day-#{moved_to} a[aria-label*='1 subscription delivery not yet ordered']")
+
+      {:ok, view, _html} = live(conn, ~p"/admin?day=#{Date.to_iso8601(moved_to)}")
+      assert has_element?(view, controls, "Moved from")
+      view |> element("#{controls} button", "Undo") |> render_click()
+      refute has_element?(view, "#day-#{moved_to} a[aria-label*='not yet ordered']")
+    end
+
     test "says where a delivery goes", %{conn: conn} do
       order =
         generate(
@@ -426,7 +462,7 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       calendar = Edenflowers.Fulfillment.toggle_date!(calendar, date, actor: admin)
 
       eventually(fn ->
-        assert has_element?(view, ~s|#day-#{date} a[aria-label$=", Closed"]|)
+        assert has_element?(view, ~s|#day-#{date} a[aria-label*=", Closed"]|)
         assert has_element?(view, ~s|#attention-closed-day-subscriptions a[href="/admin/subscriptions/#{closing.id}"]|)
         assert has_element?(view, ~s|#attention-failed-subscriptions a[href="/admin/subscriptions/#{failed.id}"]|)
       end)
@@ -434,7 +470,7 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       Edenflowers.Fulfillment.toggle_date!(calendar, date, actor: admin)
 
       eventually(fn ->
-        refute has_element?(view, ~s|#day-#{date} a[aria-label$=", Closed"]|)
+        refute has_element?(view, ~s|#day-#{date} a[aria-label*=", Closed"]|)
         refute has_element?(view, "#attention-closed-day-subscriptions")
       end)
     end

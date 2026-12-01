@@ -49,11 +49,11 @@ defmodule Edenflowers.SeedsTest do
     assert {combined.order_count, combined.overdue?, combined.partly_paid?} == {4, true, true}
     assert Date.before?(combined.supply_period_start, combined.supply_date)
 
-    # The week after's lobby flowers, next week's party and the New Year reception, but none already invoiced.
-    assert length(Orders.list_orders_invoiceable_with!(next_lobby_flowers().id, authorize?: false)) == 3
+    # Last week's lobby flowers and the customer event, but none already invoiced.
+    assert length(Orders.list_orders_invoiceable_with!(party_flowers().id, authorize?: false)) == 2
   end
 
-  defp next_lobby_flowers do
+  defp party_flowers do
     Order
     |> Ash.Query.filter(customer_name == "Mikael Lindqvist" and fulfillment_date >= ^Edenflowers.ShopTime.today())
     |> Ash.Query.sort(fulfillment_date: :asc)

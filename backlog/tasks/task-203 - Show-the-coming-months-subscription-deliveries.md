@@ -1,10 +1,10 @@
 ---
 id: TASK-203
 title: Show the coming month's subscription deliveries
-status: ready-for-agent
+status: done
 assignee: []
 created_date: '2026-12-01 12:23'
-updated_date: '2026-12-01 12:29'
+updated_date: '2026-12-01 16:15'
 labels:
   - spec
   - admin
@@ -32,14 +32,13 @@ Jennie sees every subscription delivery for the next four weeks, projected from 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Subscriptions page lists every projected delivery of active subscriptions for the next 4 weeks, grouped by date, with customer, item and delivery or pickup
-- [ ] #2 The Overview shows projected subscription deliveries for the coming weeks, distinct from placed orders
-- [ ] #3 A paused subscription projects nothing until it resumes, and a delivery whose Occurrence is placed shows as the order, not twice
-- [ ] #4 Changing a subscription's day, interval or item changes its projected deliveries
+- [x] #1 The Overview's day strip shows each day's projected subscription deliveries beside its orders, visibly distinct (dashed count, a 'Subscriptions, not yet ordered' list)
+- [x] #2 A paused subscription projects nothing until it resumes, and a delivery whose Occurrence is placed shows as the order, not twice
+- [x] #3 Changing a subscription's day, interval or item changes its projected deliveries
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Build the Subscriptions page's Coming up first; the Overview half (projected next to placed orders) is the expensive part. Check with Jennie that she still wants it once the page exists.
+David chose the Overview over a separate Coming up card on the Subscriptions page (tried first, removed). `Subscription.projected_delivery_dates` (calculation, next 4 weeks, active only) and `read :projected` (`Orders.list_projected_subscriptions`) feed the Overview's days card: a dashed count in each day cell and a 'Subscriptions, not yet ordered' list under the day's orders, each linked to its subscription. Placed occurrences already show as orders, and placing one moves next_fulfillment_date on, so nothing shows twice. The strip still covers 9 days; lengthening it to see further ahead is open. Editing a single projected delivery (move or skip one date) belongs to TASK-204.
 <!-- SECTION:NOTES:END -->

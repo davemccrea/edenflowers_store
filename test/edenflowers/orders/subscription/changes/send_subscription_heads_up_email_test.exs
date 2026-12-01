@@ -53,6 +53,20 @@ defmodule Edenflowers.Orders.Subscription.Changes.SendSubscriptionHeadsUpEmailTe
     assert scheduled_heads_ups() == []
   end
 
+  test "a delivery Jennie moved earlier gets its heads-up before it is charged" do
+    subscription = generate(subscription(next_fulfillment_date: days_from_today(8)))
+    moved_to = days_from_today(4)
+    admin = generate(admin_user())
+
+    {:ok, _} =
+      Orders.move_subscription_delivery(subscription, subscription.next_fulfillment_date, moved_to, actor: admin)
+
+    assert scheduled_heads_ups() == [subscription.id]
+
+    assert Ash.load!(subscription, :change_deadline, authorize?: false).change_deadline ==
+             Date.add(moved_to, -Subscription.change_deadline_days())
+  end
+
   test "resuming into the window doesn't send one" do
     subscription = generate(subscription(state: :paused, next_fulfillment_date: days_from_today(3)))
 

@@ -391,4 +391,18 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLiveTest do
   end
 
   defp reload(subscription), do: Ash.reload!(subscription, authorize?: false)
+
+  test "lists the coming deliveries, where Jennie moves one", %{conn: conn} do
+    conn = log_in(conn, generate(admin_user()) |> with_token())
+    date = Date.add(Edenflowers.ShopTime.today(), 5)
+    subscription = generate(subscription(next_fulfillment_date: date, interval_weeks: 1))
+    controls = "#subscription-coming-#{date}-controls"
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{subscription.id}")
+    assert has_element?(view, "#subscription-coming-#{Date.add(date, 7)}")
+
+    view |> form("#{controls} form", %{to: Date.to_iso8601(Date.add(date, -1))}) |> render_submit()
+    assert has_element?(view, controls, "Moved from")
+    assert has_element?(view, "#flash-success", "Delivery moved.")
+  end
 end

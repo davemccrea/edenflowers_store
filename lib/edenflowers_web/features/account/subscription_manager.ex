@@ -155,6 +155,26 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
      )}
   end
 
+  def handle_event("skip_delivery", %{"date" => date}, socket) do
+    {:noreply,
+     change_subscription(
+       socket,
+       :coming,
+       &Orders.skip_subscription_delivery(&1, Date.from_iso8601!(date), &2),
+       fn _ -> ~t"Delivery skipped." end
+     )}
+  end
+
+  def handle_event("undo_delivery_change", %{"date" => date}, socket) do
+    {:noreply,
+     change_subscription(
+       socket,
+       :coming,
+       &Orders.undo_subscription_delivery_change(&1, Date.from_iso8601!(date), &2),
+       fn _ -> ~t"Delivery back on its day." end
+     )}
+  end
+
   def subscription_name(subscription), do: Translations.translate(subscription.product_variant.product).name
 
   defp plan_values(subscription) do
@@ -198,6 +218,7 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
   defp subscription_error_message(%Ash.Error.Invalid{errors: errors}) do
     Enum.find_value(errors, ~t"Your subscription couldn't be changed.", fn
       %Ash.Error.Changes.InvalidAttribute{field: :next_fulfillment_date, message: message} -> message
+      %Ash.Error.Changes.InvalidArgument{field: :date, message: message} -> message
       _ -> nil
     end)
   end
@@ -548,6 +569,35 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
               locale={@locale}
               target={@target}
             />
+          </.detail_row>
+
+          <.detail_row :if={@subscription.projected_deliveries != []} label={~t"Coming deliveries"}>
+            <ul class="divide-base-content/12 -mt-1 divide-y" data-testid="subscription-coming">
+              <li
+                :for={delivery <- @subscription.projected_deliveries}
+                id={"subscription-#{@id}-coming-#{delivery.date}"}
+                class="min-h-11 flex items-center justify-between gap-4 py-1"
+              >
+                <span class={["tabular-nums", is_nil(delivery.on) && "text-base-content/60 line-through"]}>
+                  {Format.weekday_day_month(delivery.on || delivery.date, @locale)}
+                  <span :if={delivery.on && delivery.on != delivery.date} class="text-base-content/70 text-sm">
+                    {~t"(moved)"}
+                  </span>
+                </span>
+                <.button
+                  :if={delivery.customer_can_change?}
+                  type="button"
+                  variant="text"
+                  class="min-h-11 shrink-0"
+                  phx-click={if delivery.on == delivery.date, do: "skip_delivery", else: "undo_delivery_change"}
+                  phx-value-date={Date.to_iso8601(delivery.date)}
+                  phx-target={@target}
+                >
+                  {if delivery.on == delivery.date, do: ~t"Skip", else: ~t"Undo"}
+                </.button>
+              </li>
+            </ul>
+            <.notice notice={@notice} row={:coming} />
           </.detail_row>
 
           <.detail_row :if={@subscription.state != :cancelled} label={~t"Plan"}>

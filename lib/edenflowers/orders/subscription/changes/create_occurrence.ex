@@ -20,6 +20,10 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
   rather than made again. So when HERE or Stripe fails, the action fails, the
   job retries, and the date stays where it is.
 
+  A one-off change to the date is followed: a skipped delivery places no order
+  (unless an earlier attempt already made one) and just moves on; a moved one's order goes on the day it was moved to,
+  keeping the scheduled date as its subscription date.
+
   Money that moved but couldn't be recorded is logged as an error (ADR 0002);
   the retry, the webhook or `reconcile_payment` records it later.
   """
@@ -45,7 +49,7 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
   # new date. AshOban reads the stale update as the trigger no longer
   # applying. The Occurrence stays, as one past the change cutoff does.
   defp occur(changeset) do
-    subscription = changeset.data
+    subscription = Ash.load!(changeset.data, [:next_skipped?, :next_moved_to], actor: system_actor())
     date = subscription.next_fulfillment_date
     changeset = Ash.Changeset.filter(changeset, expr(state == :active))
 
@@ -73,6 +77,8 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
     )
   end
 
+  # An order an earlier attempt made, maybe already charged, is finished even
+  # if the delivery was skipped since: the skip only stops a new one.
   defp deliver(subscription, date) do
     case find_occurrence(subscription, date) do
       # An invoice Occurrence is placed unpaid on purpose.
@@ -80,13 +86,14 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
       {:ok, %Order{state: :placed, unpaid?: true}} -> :payment_failed
       {:ok, %Order{state: :placed}} -> :ok
       {:ok, %Order{} = order} -> pay(order, subscription)
+      {:ok, nil} when subscription.next_skipped? -> :ok
       {:ok, nil} -> occur_unless_missed(subscription, date)
       {:error, error} -> {:error, error}
     end
   end
 
   defp occur_unless_missed(subscription, date) do
-    if Date.before?(date, Edenflowers.ShopTime.today()) do
+    if Date.before?(subscription.next_moved_to || date, Edenflowers.ShopTime.today()) do
       Logger.error(
         "Subscription #{subscription.id} missed its delivery on #{date}: the date had passed when its " <>
           "occurrence job ran. No order was made or charged."
@@ -124,7 +131,7 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
         delivery_address: subscription.delivery_address,
         delivery_instructions: subscription.delivery_instructions,
         fulfillment_option_id: subscription.fulfillment_option_id,
-        fulfillment_date: date,
+        fulfillment_date: subscription.next_moved_to || date,
         gift_voucher_id: subscription.gift_voucher_id,
         fulfillment_fee_override: subscription.fulfillment_fee_override,
         payment_terms: if(subscription.payment_method == :invoice, do: :invoice)

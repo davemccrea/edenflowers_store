@@ -22,6 +22,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   alias Edenflowers.Orders
   alias Edenflowers.Translations
   alias EdenflowersWeb.Admin.BankConnection
+  alias EdenflowersWeb.Admin.DeliveryChanges
   alias EdenflowersWeb.Admin.MinimossenCard
   alias EdenflowersWeb.Admin.OrderDetailComponents
   alias EdenflowersWeb.Admin.PubSub
@@ -91,6 +92,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
               days={@days}
               day={selected_day(@day, @days)}
               orders_by_date={@orders_by_date}
+              projected_by_date={@projected_by_date}
               calendar={@calendar}
               today={@today}
               locale={@locale}
@@ -214,6 +216,13 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   end
 
   def handle_event("connect_bank", _params, socket), do: BankConnection.connect(socket)
+
+  def handle_event(event, params, socket) when event in ["skip_delivery", "move_delivery", "undo_delivery_change"] do
+    case DeliveryChanges.handle_event(event, params, socket.assigns.current_user) do
+      {:ok, message} -> {:noreply, socket |> refresh() |> put_flash(:success, message)}
+      {:error, message} -> {:noreply, put_flash(socket, :error, message)}
+    end
+  end
 
   def handle_event("open_route", %{"date" => date}, socket) do
     date = Date.from_iso8601!(date)
@@ -392,6 +401,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
     |> assign(:report_month, previous_month())
     |> assign(:days, Enum.to_list(Date.range(today, Date.add(today, 8))))
     |> assign(:orders_by_date, Enum.group_by(due, & &1.fulfillment_date))
+    |> assign(:projected_by_date, projected_by_date(actor))
     |> assign(:attention, attention)
     |> assign(
       :recent_bookings,
@@ -1035,6 +1045,11 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   attr :texts, :any, required: true, doc: "`{label, empty}` from `day_texts/2`"
   attr :date, Date, required: true
   attr :orders, :list, required: true
+
+  attr :projected, :list,
+    required: true,
+    doc: "`%{subscription, delivery}` for that day's subscription deliveries with no order yet"
+
   attr :booking, :atom, required: true, doc: "`:open`, `:closed` or nil, see `booking/2`"
   attr :locale, :any, required: true
   attr :class, :any, default: nil
@@ -1083,6 +1098,39 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         <.day_booking_controls id={@id} date={@date} booking={@booking} />
       </div>
 
+      <div :if={@projected != []} id={"#{@id}-projected"} class="pt-4">
+        <h4 class="eyebrow text-base-content/75 flex items-center gap-1.5 pb-2">
+          <.icon name="hero-arrow-path" class="text-base-content/50 h-4 w-4 shrink-0" />
+          {~t"Subscriptions, not yet ordered"}
+          <.count_badge count={Enum.count(@projected, & &1.delivery.on)} active={false} />
+        </h4>
+        <p class="text-base-content/65 pb-2 text-sm">{~t"Each becomes an order 2 days before."}</p>
+        <ul class="divide-base-content/12 border-base-content/20 -mx-4 divide-y border-y border-dashed sm:-mx-5">
+          <li
+            :for={%{subscription: subscription, delivery: delivery} <- @projected}
+            id={"day-projected-#{subscription.id}"}
+            class="text-base-content/75 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 text-sm sm:px-5"
+          >
+            <div class={["flex flex-wrap items-center gap-x-3 gap-y-1", is_nil(delivery.on) && "line-through"]}>
+              <.link
+                navigate={~p"/admin/subscriptions/#{subscription.id}"}
+                class="text-base-content font-semibold hover:underline"
+              >
+                {subscription.user.name || ~t"Unnamed customer"}
+              </.link>
+              <span>{projected_item(subscription)}</span>
+              <span>{Translations.translate(subscription.fulfillment_option).name}</span>
+            </div>
+            <DeliveryChanges.controls
+              id={"day-projected-#{subscription.id}-controls"}
+              subscription_id={subscription.id}
+              delivery={delivery}
+              locale={@locale}
+            />
+          </li>
+        </ul>
+      </div>
+
       <div :if={@orders == []} class="flex flex-wrap items-center justify-between gap-3 py-5">
         <p class="text-base-content/75 flex items-center gap-2 text-sm">
           <.icon name="hero-check-circle" class="h-5 w-5 shrink-0" />
@@ -1125,6 +1173,11 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   attr :days, :list, required: true, doc: "today and the 8 days after it"
   attr :day, Date, required: true, doc: "the day whose orders are listed"
   attr :orders_by_date, :map, required: true
+
+  attr :projected_by_date, :map,
+    required: true,
+    doc: "`%{subscription, delivery}` by the day each goes, or its scheduled day when skipped"
+
   attr :calendar, :map, required: true
   attr :today, Date, required: true
   attr :locale, :any, required: true
@@ -1153,6 +1206,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
           <.day_cell
             date={date}
             count={length(Map.get(@orders_by_date, date, []))}
+            projected={Enum.count(Map.get(@projected_by_date, date, []), & &1.delivery.on)}
             closed?={Availability.customer_cell_state(@calendar, date) == :closed}
             selected?={date == @day}
             today?={date == @today}
@@ -1166,6 +1220,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         texts={day_texts(@day, @today)}
         date={@day}
         orders={Map.get(@orders_by_date, @day, [])}
+        projected={Map.get(@projected_by_date, @day, [])}
         booking={if @day == @today, do: Availability.today_toggle_state(@calendar)}
         locale={@locale}
         class="mt-4 pt-4"
@@ -1229,6 +1284,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
 
   attr :date, Date, required: true
   attr :count, :integer, required: true
+  attr :projected, :integer, required: true
   attr :closed?, :boolean, required: true
   attr :selected?, :boolean, required: true
   attr :today?, :boolean, required: true
@@ -1241,7 +1297,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
     <.link
       patch={if @today?, do: ~p"/admin", else: ~p"/admin?#{[day: Date.to_iso8601(@date)]}"}
       aria-current={@selected? && "true"}
-      aria-label={day_cell_label(@date, @count, @closed?, @locale)}
+      aria-label={day_cell_label(@date, @count, @projected, @closed?, @locale)}
       class={["flex flex-col items-center gap-0.5 border py-2 transition-colors", day_cell_class(@selected?, @closed?)]}
     >
       <span class={["text-xs", !@selected? && !@closed? && "text-base-content/75"]}>
@@ -1257,7 +1313,14 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         >
           {@count}
         </span>
-        <.icon :if={@count == 0 and @closed?} name="hero-no-symbol" class="h-4 w-4" />
+        <%!-- Dashed, as the deliveries aren't orders yet. --%>
+        <span
+          :if={@projected > 0}
+          class="badge badge-sm border-base-content/35 text-base-content/75 rounded-full border-dashed bg-transparent font-semibold tabular-nums"
+        >
+          {@projected}
+        </span>
+        <.icon :if={@count == 0 and @projected == 0 and @closed?} name="hero-no-symbol" class="h-4 w-4" />
       </span>
     </.link>
     """
@@ -1267,11 +1330,12 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   defp day_cell_class(false, true), do: "border-transparent bg-base-200/70 text-base-content/60 hover:bg-base-200"
   defp day_cell_class(false, false), do: "border-transparent hover:bg-base-200/60"
 
-  defp day_cell_label(date, count, closed?, locale) do
+  defp day_cell_label(date, count, projected, closed?, locale) do
     [
       Format.weekday_day_month(date, locale),
       closed? && ~t"Closed",
-      count > 0 && ~t"#{count = count} order(s)"N
+      count > 0 && ~t"#{count = count} order(s)"N,
+      projected > 0 && ~t"#{count = projected} subscription delivery(ies) not yet ordered"N
     ]
     |> Enum.filter(& &1)
     |> Enum.join(", ")
@@ -1422,6 +1486,25 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
     |> assign(:ready_undo_id, nil)
     |> refresh()
     |> put_flash(:error, ~t"The order has changed. Check its status and try again.")
+  end
+
+  # A skipped delivery stays on its scheduled day, so Jennie can put it back there.
+  defp projected_by_date(actor) do
+    for subscription <- Orders.list_projected_subscriptions!(actor: actor),
+        delivery <- subscription.projected_deliveries,
+        entry = %{subscription: subscription, delivery: delivery},
+        reduce: %{} do
+      by_date -> Map.update(by_date, delivery.on || delivery.date, [entry], &(&1 ++ [entry]))
+    end
+  end
+
+  # An invoice subscription's bouquet has one size, so its product says more.
+  defp projected_item(%{paid_by_invoice?: true} = subscription),
+    do: Translations.translate(subscription.product_variant.product).name
+
+  defp projected_item(subscription) do
+    "#{Translations.translate(subscription.product_variant.product).name} · " <>
+      variant_size_label(subscription.product_variant.size)
   end
 
   # Deliveries go out on a run, so they come first; the read already sorts each by time and distance.

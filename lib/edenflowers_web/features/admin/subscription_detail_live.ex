@@ -18,6 +18,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
   alias Edenflowers.Orders.Order
   alias Edenflowers.Orders.Subscription
   alias Edenflowers.Translations
+  alias EdenflowersWeb.Admin.DeliveryChanges
   alias EdenflowersWeb.Admin.Drawers
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Admin.SubscriptionLog
@@ -165,9 +166,30 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
                 <div>
                   <p class="text-warning-content text-sm font-semibold">{~t"Delivers on a closed day"}</p>
                   <p class="text-base-content mt-0.5">
-                    {~t"You've closed #{dates = closed_dates(@subscription, @locale)}, but this subscription delivers then. Deliver anyway, or change the order's delivery date once it's booked, two days before."}
+                    {~t"You've closed #{dates = closed_dates(@subscription, @locale)}, but this subscription delivers then. Deliver anyway, or move that delivery to another day below."}
                   </p>
                 </div>
+              </div>
+
+              <div :if={@subscription.projected_deliveries != []} id="subscription-coming" class="mt-5">
+                <h3 class="eyebrow text-base-content/75 pb-1">{~t"Coming deliveries"}</h3>
+                <ul class="divide-base-content/12 divide-y text-sm">
+                  <li
+                    :for={delivery <- @subscription.projected_deliveries}
+                    id={"subscription-coming-#{delivery.date}"}
+                    class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2"
+                  >
+                    <span class={["tabular-nums", is_nil(delivery.on) && "text-base-content/65 line-through"]}>
+                      {Format.weekday_day_month(delivery.on || delivery.date, @locale)}
+                    </span>
+                    <DeliveryChanges.controls
+                      id={"subscription-coming-#{delivery.date}-controls"}
+                      subscription_id={@subscription.id}
+                      delivery={delivery}
+                      locale={@locale}
+                    />
+                  </li>
+                </ul>
               </div>
 
               <div
@@ -384,6 +406,16 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
   def handle_event("reload_editor", _params, socket),
     do: {:noreply, push_navigate(socket, to: ~p"/admin/subscriptions/#{socket.assigns.subscription.id}")}
 
+  def handle_event(event, params, socket) when event in ["skip_delivery", "move_delivery", "undo_delivery_change"] do
+    case DeliveryChanges.handle_event(event, params, socket.assigns.current_user) do
+      {:ok, message} ->
+        {:noreply, socket |> refresh_subscription() |> assign(:stale, false) |> put_flash(:success, message)}
+
+      {:error, message} ->
+        {:noreply, put_flash(socket, :error, message)}
+    end
+  end
+
   def handle_event("pause", _params, socket) do
     {:noreply, change_subscription(socket, &Orders.pause_subscription/2, ~t"Subscription paused.")}
   end
@@ -523,6 +555,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
         :fulfillment_option,
         :next_delivery_date,
         :closed_delivery_dates,
+        :projected_deliveries,
         :paid_by_invoice?,
         :fee_per_order,
         :plan_changeable?,

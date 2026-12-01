@@ -135,16 +135,21 @@ defmodule Edenflowers.Orders do
       define :list_my_running_subscriptions, action: :mine_running
       define :search_subscriptions, action: :search, args: [:term]
       define :list_failed_subscriptions, action: :payment_failed
+      define :list_projected_subscriptions, action: :projected
       define :list_subscriptions_on_closed_days, action: :delivering_on_closed_days
       define :pause_subscription, action: :pause
       define :resume_subscription, action: :resume
       define :cancel_subscription, action: :cancel
       define :change_subscription, action: :change
       define :change_subscription_delivery_details, action: :change_delivery_details
+      define :skip_subscription_delivery, action: :skip_delivery, args: [:date]
+      define :move_subscription_delivery, action: :move_delivery, args: [:date, :to]
+      define :undo_subscription_delivery_change, action: :undo_delivery_change, args: [:date]
       define :replace_subscription_card, action: :replace_card, args: [:stripe_payment_method_id]
     end
 
     resource Edenflowers.Orders.Subscription.Version
+    resource Edenflowers.Orders.DeliveryChange
 
     resource Edenflowers.Orders.LineItem do
       define :add_line_item, action: :add_to_cart, args: [:order_id, :product_variant_id, :quantity]

@@ -94,4 +94,20 @@ defmodule EdenflowersWeb.Account.InvoiceSubscriptionLiveTest do
     assert {:error, _} =
              Orders.change_subscription_delivery_details(card, %{delivery_address: "Elsewhere 1"}, actor: user)
   end
+
+  test "it skips one coming delivery and puts it back", %{conn: conn, subscription: subscription} do
+    date = subscription.next_fulfillment_date
+    row = "#subscription-#{subscription.id}-coming-#{date}"
+    {:ok, view, _html} = live(conn, ~p"/account")
+
+    view |> element("#{row} button", "Skip") |> render_click()
+
+    assert [%{date: ^date, moved_to: nil}] =
+             Ash.load!(subscription, :delivery_changes, authorize?: false).delivery_changes
+
+    assert has_element?(view, "#{row} button", "Undo")
+
+    view |> element("#{row} button", "Undo") |> render_click()
+    assert Ash.load!(subscription, :delivery_changes, authorize?: false).delivery_changes == []
+  end
 end

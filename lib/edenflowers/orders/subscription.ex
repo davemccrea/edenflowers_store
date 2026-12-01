@@ -208,6 +208,11 @@ defmodule Edenflowers.Orders.Subscription do
       sort fulfillment_date: :asc
     end
 
+    has_many :delivery_changes, Edenflowers.Orders.DeliveryChange do
+      description "Its one-off changes to single scheduled deliveries: each skipped or moved to another day."
+      sort date: :asc
+    end
+
     has_one :booked_occurrence, Edenflowers.Orders.Order do
       description "The next placed order still awaiting fulfillment from today on (Helsinki time). The " <>
                     "occurrence job books each delivery ahead of its date, after which next_fulfillment_date " <>
@@ -252,9 +257,68 @@ defmodule Edenflowers.Orders.Subscription do
       argument :term, :ci_string, allow_nil?: false
     end
 
-    calculate :next_delivery_date, :date, expr(if(state == :active, do: next_fulfillment_date, else: nil)) do
+    calculate :next_skipped?,
+              :boolean,
+              expr(exists(delivery_changes, date == parent(next_fulfillment_date) and is_nil(moved_to))) do
+      description "Whether the next scheduled delivery is skipped, so its job places no order."
+    end
+
+    calculate :next_moved_to,
+              :date,
+              expr(
+                first(delivery_changes,
+                  field: :moved_to,
+                  query: [filter: expr(date == parent(next_fulfillment_date))]
+                )
+              ) do
+      description "The day the next scheduled delivery is moved to, or nil when it isn't moved."
+    end
+
+    calculate :next_placing_date,
+              :date,
+              expr(
+                if not is_nil(next_moved_to) and next_moved_to < next_fulfillment_date do
+                  next_moved_to
+                else
+                  next_fulfillment_date
+                end
+              ) do
+      description "The date the occurrence job places the next delivery's order by, counting back its lead " <>
+                    "days: the scheduled date, or the day it's moved to when that is earlier."
+    end
+
+    # Bounded so the series ends; a skip can't be recorded that far ahead of a delivery that comes.
+    calculate :next_unskipped_date,
+              :date,
+              expr(
+                fragment(
+                  "(SELECT min(d)::date FROM generate_series(?::timestamp, ?::timestamp + interval '2 years', make_interval(weeks => ?::int)) AS d WHERE NOT EXISTS (SELECT 1 FROM delivery_changes c WHERE c.subscription_id = ? AND c.date = d::date AND c.moved_to IS NULL))",
+                  next_fulfillment_date,
+                  next_fulfillment_date,
+                  interval_weeks,
+                  id
+                )
+              ) do
+      description "The first scheduled delivery from next_fulfillment_date on that isn't skipped, so several " <>
+                    "skips in a row are passed over."
+    end
+
+    calculate :next_unskipped_moved_to,
+              :date,
+              expr(
+                first(delivery_changes,
+                  field: :moved_to,
+                  query: [filter: expr(date == parent(next_unskipped_date))]
+                )
+              ) do
+      description "The day next_unskipped_date is moved to, or nil when it isn't moved."
+    end
+
+    calculate :next_delivery_date,
+              :date,
+              expr(if state == :active, do: next_unskipped_moved_to || next_unskipped_date, else: nil) do
       description "The next Occurrence's delivery or pickup date, or nil unless active: only an active " <>
-                    "subscription has an Occurrence coming."
+                    "subscription has an Occurrence coming. Passes over skipped deliveries and follows a move."
     end
 
     calculate :next_pending_delivery_date,
@@ -269,14 +333,23 @@ defmodule Edenflowers.Orders.Subscription do
                     "date it would resume on if paused. Orders already booked keep their original plan."
     end
 
-    calculate :charged_on, :date, expr(date_add(next_fulfillment_date, ^(-@lead_days), :day)) do
+    calculate :charged_on,
+              :date,
+              expr(
+                if not is_nil(next_unskipped_moved_to) and next_unskipped_moved_to < next_unskipped_date do
+                  date_add(next_unskipped_moved_to, ^(-@lead_days), :day)
+                else
+                  date_add(next_unskipped_date, ^(-@lead_days), :day)
+                end
+              ) do
       description "The Charge day for the next delivery, 2 days before it: when the occurrence job creates its " <>
-                    "order and charges the saved card."
+                    "order and charges the saved card. Before the day it's moved to when that is earlier, and " <>
+                    "passes over skipped deliveries."
     end
 
-    calculate :change_deadline, :date, expr(date_add(next_fulfillment_date, ^(-@change_deadline_days), :day)) do
-      description "The Change deadline for the next delivery, 3 days before it: the last day the customer can " <>
-                    "pause, change or cancel it."
+    calculate :change_deadline, :date, expr(date_add(next_placing_date, ^(-@change_deadline_days), :day)) do
+      description "The Change deadline for the next delivery, 3 days before it, or before the day it's moved to " <>
+                    "when that is earlier: the last day the customer can pause, change or cancel it."
     end
 
     calculate :changes_reopen_on, :date, expr(charged_on) do
@@ -304,6 +377,14 @@ defmodule Edenflowers.Orders.Subscription do
               Edenflowers.Orders.Subscription.Calculations.ClosedDeliveryDates do
       description "Its scheduled delivery dates in the next 8 weeks that the shop calendar closes. Each is " <>
                     "delivered on its date all the same unless Jennie moves its order to another day once it's booked."
+    end
+
+    calculate :projected_deliveries,
+              {:array, :map},
+              Edenflowers.Orders.Subscription.Calculations.ProjectedDeliveries do
+      description "Its scheduled deliveries in the next 4 weeks that have no Occurrence yet, for Jennie to plan " <>
+                    "ahead: each as `%{date: scheduled, on: the day it goes, or nil when skipped, customer_can_change?}`. A paused or " <>
+                    "held subscription has none until it's active again."
     end
 
     calculate :fee_per_order,
@@ -345,8 +426,9 @@ defmodule Edenflowers.Orders.Subscription do
 
     calculate :changes_closed?,
               :boolean,
-              expr(state == :active and next_fulfillment_date <= date_add(helsinki_today(), ^@cutoff_days, :day)) do
-      description "Whether the next delivery is past its Change deadline, from the day after it in Helsinki time. " <>
+              expr(state == :active and next_placing_date <= date_add(helsinki_today(), ^@cutoff_days, :day)) do
+      description "Whether the next delivery is past its Change deadline (see change_deadline), from the day " <>
+                    "after it in Helsinki time. " <>
                     "Only an active subscription has an Occurrence coming, so otherwise false."
     end
 
@@ -454,6 +536,23 @@ defmodule Edenflowers.Orders.Subscription do
               end)
     end
 
+    read :projected do
+      description "Active subscriptions with their projected delivery dates and what each delivers, for the " <>
+                    "admin Overview to show beside placed orders."
+
+      filter expr(state == :active)
+
+      prepare build(
+                load: [
+                  :projected_deliveries,
+                  :paid_by_invoice?,
+                  :user,
+                  :fulfillment_option,
+                  product_variant: :product
+                ]
+              )
+    end
+
     # Held until Jennie sorts out the card: no Occurrence is made meanwhile.
     read :payment_failed do
       description "Subscriptions held after a refused card, soonest next delivery first, for Jennie to follow up."
@@ -492,6 +591,7 @@ defmodule Edenflowers.Orders.Subscription do
                   :price_per_order,
                   :fee_per_order,
                   :delivery_days,
+                  :projected_deliveries,
                   :booked_occurrence,
                   unpaid_occurrence: [:grand_total],
                   product_variant: :product
@@ -716,6 +816,39 @@ defmodule Edenflowers.Orders.Subscription do
       validate Validations.SubscriptionDeliveryDay
       validate Validations.SubscriptionChangesOpen
       change Changes.Reschedule
+      change Changes.DropUnscheduledDeliveryChanges
+      require_atomic? false
+    end
+
+    update :skip_delivery do
+      description "Skips one scheduled delivery, placing no order for it; the next is unaffected. A customer " <>
+                    "can until its Change deadline; Jennie can until its order is placed."
+
+      argument :date, :date, allow_nil?: false, description: "The scheduled delivery date to skip."
+      accept []
+      validate Validations.DeliveryChangeOpen
+      change {Changes.ChangeDelivery, kind: :skip}
+      require_atomic? false
+    end
+
+    update :move_delivery do
+      description "Jennie moves one scheduled delivery to another day within 6 days of it, from today on, until " <>
+                    "its order is placed; the schedule is unaffected. Customers can't: no calendar check guards it."
+
+      argument :date, :date, allow_nil?: false, description: "The scheduled delivery date to move."
+      argument :to, :date, allow_nil?: false, description: "The day it goes instead."
+      accept []
+      validate Validations.DeliveryChangeOpen
+      change {Changes.ChangeDelivery, kind: :move}
+      require_atomic? false
+    end
+
+    update :undo_delivery_change do
+      description "Puts a skipped or moved delivery back on its scheduled day, on the same terms as changing it."
+      argument :date, :date, allow_nil?: false, description: "The scheduled delivery date to put back."
+      accept []
+      validate Validations.DeliveryChangeOpen
+      change {Changes.ChangeDelivery, kind: :undo}
       require_atomic? false
     end
 
@@ -802,7 +935,18 @@ defmodule Edenflowers.Orders.Subscription do
 
     bypass actor_attribute_equals(:admin, true) do
       authorize_if action_type(:read)
-      authorize_if action([:create_invoiced, :pause, :resume, :cancel, :change, :change_delivery_details])
+
+      authorize_if action([
+                     :create_invoiced,
+                     :pause,
+                     :resume,
+                     :cancel,
+                     :change,
+                     :change_delivery_details,
+                     :skip_delivery,
+                     :move_delivery,
+                     :undo_delivery_change
+                   ])
     end
 
     policy action([
@@ -814,6 +958,8 @@ defmodule Edenflowers.Orders.Subscription do
              :cancel,
              :change,
              :change_delivery_details,
+             :skip_delivery,
+             :undo_delivery_change,
              :replace_card
            ]) do
       authorize_if expr(user_id == ^actor(:id))
@@ -859,7 +1005,7 @@ defmodule Edenflowers.Orders.Subscription do
         worker_module_name Edenflowers.Orders.Workers.CreateOccurrence
         scheduler_module_name Edenflowers.Orders.Schedulers.CreateOccurrence
         default_actor system_actor()
-        where expr(state == :active and next_fulfillment_date <= date_add(helsinki_today(), ^@lead_days, :day))
+        where expr(state == :active and next_placing_date <= date_add(helsinki_today(), ^@lead_days, :day))
       end
 
       # Only two- and four-week card subscriptions get a heads-up; weekly deliveries need no extra reminder.
@@ -875,9 +1021,9 @@ defmodule Edenflowers.Orders.Subscription do
         default_actor system_actor()
 
         where expr(
-                state == :active and payment_method == :card and interval_weeks in [2, 4] and
-                  next_fulfillment_date > date_add(helsinki_today(), ^@cutoff_days, :day) and
-                  next_fulfillment_date <= date_add(helsinki_today(), ^@heads_up_days, :day) and
+                state == :active and payment_method == :card and interval_weeks in [2, 4] and not next_skipped? and
+                  next_placing_date > date_add(helsinki_today(), ^@cutoff_days, :day) and
+                  next_placing_date <= date_add(helsinki_today(), ^@heads_up_days, :day) and
                   (is_nil(heads_up_emailed_for) or heads_up_emailed_for != next_fulfillment_date)
               )
       end

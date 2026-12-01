@@ -22,6 +22,7 @@ defmodule Edenflowers.Orders.Subscription.Changes.SendSubscriptionHeadsUpEmail d
             :price_per_order,
             :change_deadline,
             :charged_on,
+            :next_delivery_date,
             :fulfillment_option,
             :user,
             gift_voucher: [:spendable?],

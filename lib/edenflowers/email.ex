@@ -402,11 +402,11 @@ defmodule Edenflowers.Email do
   when, the last day to change it, the total price and when payment is taken,
   mentioning the Gift voucher only when one can pay towards it. Matter-of-fact,
   from the shop. Loads as `subscription_set_up/1`, without the user or first
-  delivery, and with `:change_deadline`, `:charged_on` and
-  `gift_voucher: [:spendable?]`.
+  delivery, and with `:change_deadline`, `:charged_on`, `:next_delivery_date`,
+  which follows a move, and `gift_voucher: [:spendable?]`.
   """
   def subscription_heads_up(subscription) do
-    delivery_on = subscription.next_fulfillment_date
+    delivery_on = subscription.next_delivery_date
     pickup? = subscription.fulfillment_option.fulfillment_method == :pickup
     day = Localize.Date.to_string!(delivery_on, locale: subscription.locale, format: "EEEE d.M.")
 
