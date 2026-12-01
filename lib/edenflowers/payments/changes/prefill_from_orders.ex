@@ -7,10 +7,10 @@ defmodule Edenflowers.Payments.Changes.PrefillFromOrders do
   name, email and language.
 
   One order gives one line per order line at its own price and VAT rate, plus
-  the fulfillment fee. Several orders, such as a month of a Repeating order,
+  the fulfillment fee. Several orders, such as a month of weekly deliveries,
   give one line per order and VAT rate, dated and numbered, and their first
   to last date as the period of supply. They must share the first order's
-  account or, when it has none, its Repeating order. A cancelled order bills
+  account. A cancelled order bills
   its cancellation charge, split per VAT rate in proportion to the order's
   VAT breakdown.
 
@@ -63,7 +63,7 @@ defmodule Edenflowers.Payments.Changes.PrefillFromOrders do
     first ++ rest
   end
 
-  # The same rule that offers Jennie the other orders: same account or, without one, same Repeating order.
+  # The same rule that offers Jennie the other orders: same account.
   defp invoiceable_together?(_first_id, []), do: true
 
   defp invoiceable_together?(first_id, other_ids) do
@@ -90,7 +90,7 @@ defmodule Edenflowers.Payments.Changes.PrefillFromOrders do
     do: ~t"Only an order on invoice terms with nothing paid and a balance to collect can be invoiced."
 
   defp not_same_buyer,
-    do: ~t"Only orders of the same customer, or of the same Repeating order, can be invoiced together."
+    do: ~t"Only orders of the same customer can be invoiced together."
 
   defp prefill([order]) do
     EdenflowersWeb.Gettext.with_app_locale(order.locale, fn ->

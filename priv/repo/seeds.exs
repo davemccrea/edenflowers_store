@@ -1544,22 +1544,10 @@ Payments.create_invoice_for_orders!([invoiced_order.id], actor: jennie)
 |> Payments.issue_invoice!(actor: jennie)
 |> Payments.send_invoice!(actor: jennie)
 
-# The daily job places a Repeating order's next order 14 days ahead. This runs
-# it now for every date already due.
-place_due_repeats = fn order ->
-  Ash.load!(order, :order_repeat, authorize?: false).order_repeat
-  |> Stream.iterate(&Ash.update!(&1, %{}, action: :place_next, actor: Actors.system_actor()))
-  |> Enum.find(&(Date.diff(&1.next_on, today) > 14))
-end
-
-# From this month the lobby flowers repeat weekly, so the next two weeks'
-# orders are placed. With next week's party flowers, Create invoice on any of
-# them offers the others, ticking those in its month; the New Year reception
-# falls in another month, so it starts unticked.
-kukka
-|> Map.merge(%{days_out: 1, repeat_every_weeks: 1, line_items: lobby_flowers})
-|> place_custom.()
-|> place_due_repeats.()
+# The next two weeks' lobby flowers. With next week's party flowers, Create
+# invoice on any of them offers the others, ticking those in its month; the New
+# Year reception falls in another month, so it starts unticked.
+for days_out <- [1, 8], do: place_custom.(Map.merge(kukka, %{days_out: days_out, line_items: lobby_flowers}))
 
 place_custom.(
   Map.merge(kukka, %{
@@ -1570,20 +1558,16 @@ place_custom.(
 
 place_custom.(Map.merge(kukka, %{days_out: 40, line_items: [custom_line.("Uudenvuoden vastaanoton kukat", "260.00")]}))
 
-# This café gave only a phone number, so it has no account. Its weekly table
-# flowers can still share an invoice, because they belong to one Repeating
-# order. The invoice needs its company details, and can be printed but not emailed.
-%{
+# This café gave only a phone number, so it has no account. Its invoice needs
+# its company details, and can be printed but not emailed.
+place_custom.(%{
   customer_name: "Café Ruusu",
   customer_phone_number: "06 3177 200",
   locale: "sv-FI",
   payment_terms: :invoice,
   days_out: 2,
-  repeat_every_weeks: 1,
   line_items: [custom_line.("Bordsblommor, 6 vaser", "54.00")]
-}
-|> place_custom.()
-|> place_due_repeats.()
+})
 
 # These tags represent links Jennie has shared, giving the share drawer chips
 # to pick and remove. Production starts with none.

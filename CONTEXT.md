@@ -42,10 +42,6 @@ _Avoid_: Web order, cart order
 An order Jennie enters in the admin on a customer's behalf, however the request reached her (phone, in the shop, email, message). It may contain catalogue items, items she describes and prices herself, or both. A sale over the counter is a Custom Order too; occasional weddings and bespoke work can instead be billed through a standalone Invoice.
 _Avoid_: Phone order, manual order, bespoke order, walk-in sale, till sale
 
-**Repeating order**:
-A Custom Order Jennie sets to repeat every one, two or four weeks, such as weekly flowers for a business paying by invoice. Its own schedule holds the next date: 14 days before it, a copy of the latest order is placed for it, with the same lines, details and payment terms but no email to the customer (Jennie sends its Order details from its page if they need them), so editing the latest order changes the ones after it, but moving one order's date moves only that order. Cancelling one order skips it unless Jennie also stops repeating; Stop repeating on any of its orders ends it, keeping the orders already placed. If a copy can't be placed, Jennie is told, and it is tried again the next day. Unlike a Subscription, it holds no card and creates Custom Orders, not Occurrences.
-_Avoid_: Subscription (for these), standing order
-
 **Florist Note**:
 Jennie's private working note on any order — what was agreed, constraints like "deliver by 10:30, service at 11:00". Never shown to the Customer or Recipient.
 _Avoid_: Comment, internal note, order notes (and distinct from the Card Message and Delivery Instructions, which come from the Customer)
@@ -105,7 +101,7 @@ Money that moved for exactly one order, Course booking or Invoice; a refund or U
 _Avoid_: Transaction, charge, in-person payment, offline payment, manual payment
 
 **Invoice**:
-A bill owning its buyer details, billed lines and VAT, for weddings, bespoke work and private courses, or for Custom Orders on invoice terms with nothing paid: one, or several of the same customer (or, with no account, of the same Repeating order), such as a month of weekly deliveries, billed a line per order and VAT rate over a period of supply. A draft is editable and unnumbered and bills a fixed set of orders; issuing freezes the document and assigns its number, and only its own bank-transfer Payments settle it. Issued and not credited, an Invoice covers each of its orders' Balances and, until it is credited, those orders can't be cancelled or edited in a way that changes their amount per VAT rate, date or terms.
+A bill owning its buyer details, billed lines and VAT, for weddings, bespoke work and private courses, or for Custom Orders on invoice terms with nothing paid: one, or several of the same customer account, such as a month of weekly deliveries, billed a line per order and VAT rate over a period of supply. A draft is editable and unnumbered and bills a fixed set of orders; issuing freezes the document and assigns its number, and only its own bank-transfer Payments settle it. Issued and not credited, an Invoice covers each of its orders' Balances and, until it is credited, those orders can't be cancelled or edited in a way that changes their amount per VAT rate, date or terms.
 _Avoid_: Bill, Zervant invoice, payment request (a Payment Link is not an Invoice)
 
 **Credit note**:

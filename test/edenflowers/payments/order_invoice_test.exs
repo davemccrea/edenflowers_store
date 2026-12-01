@@ -286,7 +286,6 @@ defmodule Edenflowers.Payments.OrderInvoiceTest do
 
   describe "several orders on one invoice" do
     alias Edenflowers.Format
-    alias Edenflowers.Orders.Workers.PlaceNextRepeat
 
     defp on(ctx, days, overrides \\ %{}),
       do: place(ctx, Map.put(overrides, :fulfillment_date, Date.add(Edenflowers.ShopTime.today(), days)))
@@ -370,7 +369,7 @@ defmodule Edenflowers.Payments.OrderInvoiceTest do
       assert Exception.message(error) =~ "#{first.order_reference} can't be invoiced now"
     end
 
-    test "two orders without an account or a Repeating order can't share an invoice", ctx do
+    test "two orders without an account can't share an invoice", ctx do
       anna = on(ctx, 3, %{customer_email: nil, customer_name: "Anna", customer_phone_number: "040 111 2222"})
       bertil = on(ctx, 4, %{customer_email: nil, customer_name: "Bertil", customer_phone_number: "040 333 4444"})
 
@@ -413,17 +412,6 @@ defmodule Edenflowers.Payments.OrderInvoiceTest do
       assert charge =~ "#{cancelled.order_reference}"
       assert {:ok, invoice} = Payments.issue_invoice(draft, actor: ctx.admin)
       assert Decimal.equal?(invoice.amount, "162.00")
-    end
-
-    test "orders without an account share an invoice only within their Repeating order", ctx do
-      first = on(ctx, 0, %{customer_email: nil, customer_phone_number: "040 123 4567", repeat_every_weeks: 1})
-      _stranger = on(ctx, 1, %{customer_email: nil, customer_phone_number: "040 765 4321"})
-      repeat_id = Ash.load!(first, :order_repeat_id, authorize?: false).order_repeat_id
-
-      assert {:ok, _} = perform_job(PlaceNextRepeat, %{"primary_key" => %{"id" => repeat_id}})
-
-      assert [next_id] = candidates(first, ctx.admin)
-      assert {:ok, _draft} = Payments.create_invoice_for_orders([first.id, next_id], actor: ctx.admin)
     end
   end
 end

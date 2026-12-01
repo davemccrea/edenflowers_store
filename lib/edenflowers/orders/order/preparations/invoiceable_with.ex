@@ -1,8 +1,8 @@
 defmodule Edenflowers.Orders.Order.Preparations.InvoiceableWith do
   @moduledoc """
   Narrows a read to the other `invoiceable?` orders that may share an invoice
-  with the order `order_id` names: those of its account or, when it has none,
-  of its Repeating order. An order with neither has none.
+  with the order `order_id` names: those of its account. An order without one
+  has none.
   """
   use Ash.Resource.Preparation
 
@@ -29,10 +29,7 @@ defmodule Edenflowers.Orders.Order.Preparations.InvoiceableWith do
          do: {:ok, Enum.filter(orders, & &1.invoiceable?)}
   end
 
-  defp same_buyer(query, %{user_id: nil, order_repeat_id: nil}), do: Ash.Query.filter(query, false)
-
-  defp same_buyer(query, %{user_id: nil, order_repeat_id: repeat_id}),
-    do: Ash.Query.filter(query, order_repeat_id == ^repeat_id)
+  defp same_buyer(query, %{user_id: nil}), do: Ash.Query.filter(query, false)
 
   defp same_buyer(query, %{user_id: user_id}), do: Ash.Query.filter(query, user_id == ^user_id)
 end

@@ -49,18 +49,16 @@ defmodule Edenflowers.SeedsTest do
     assert {combined.order_count, combined.overdue?, combined.partly_paid?} == {4, true, true}
     assert Date.before?(combined.supply_period_start, combined.supply_date)
 
-    # Kukka's weekly order's copy, next week's party and the New Year reception, but none already invoiced.
-    assert length(Orders.list_orders_invoiceable_with!(first_repeat("Mikael Lindqvist").id, authorize?: false)) == 3
-
-    assert [_copy] = Orders.list_orders_invoiceable_with!(first_repeat("Café Ruusu").id, authorize?: false)
+    # The week after's lobby flowers, next week's party and the New Year reception, but none already invoiced.
+    assert length(Orders.list_orders_invoiceable_with!(next_lobby_flowers().id, authorize?: false)) == 3
   end
 
-  defp first_repeat(name) do
+  defp next_lobby_flowers do
     Order
-    |> Ash.Query.filter(customer_name == ^name and not is_nil(order_repeat_id))
+    |> Ash.Query.filter(customer_name == "Mikael Lindqvist" and fulfillment_date >= ^Edenflowers.ShopTime.today())
     |> Ash.Query.sort(fulfillment_date: :asc)
-    |> Ash.Query.limit(1)
-    |> Ash.read_one!(authorize?: false)
+    |> Ash.read!(authorize?: false, load: :invoiceable?)
+    |> Enum.find(& &1.invoiceable?)
   end
 
   defp preview_order(name) do

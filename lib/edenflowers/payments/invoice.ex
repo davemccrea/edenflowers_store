@@ -516,9 +516,8 @@ defmodule Edenflowers.Payments.Invoice do
     create :create_for_orders do
       description "Starts a draft invoice for invoiceable? orders, prefilled from the first: its buyer and " <>
                     "language. One order gives its lines, a Delivery or Pickup fee line, the fulfillment date as " <>
-                    "the date of supply and the order number in its place. Several, all of the first's account " <>
-                    "(or Repeating order, without one), give one line per order and VAT rate and their dates as " <>
-                    "the period of supply. A cancelled order bills its cancellation charge instead, split per VAT " <>
+                    "the date of supply and the order number in its place. Several, all of the first's account, " <>
+                    "give one line per order and VAT rate and their dates as the period of supply. A cancelled order bills its cancellation charge instead, split per VAT " <>
                     "rate. Jennie adds the company details and edits the rest before issuing it. The orders it " <>
                     "bills are fixed: to change them she deletes the draft."
 

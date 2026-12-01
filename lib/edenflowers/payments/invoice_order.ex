@@ -1,7 +1,7 @@
 defmodule Edenflowers.Payments.InvoiceOrder do
   @moduledoc """
   One order an Invoice bills. An invoice may bill several orders of one
-  customer, such as a month of a Repeating order's deliveries, and an order
+  customer, such as a month of weekly deliveries, and an order
   may be billed again after a Credit note cancels its invoice, so the link is
   its own row rather than a column on either.
   """
