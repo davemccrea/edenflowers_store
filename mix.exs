@@ -108,8 +108,8 @@ defmodule Edenflowers.MixProject do
       # Internationalisation
       {:gettext, "~> 1.0"},
       {:gettext_sigils, "~> 0.5"},
-      {:localize, "~> 1.7.1"},
-      {:localize_web, "~> 1.3"},
+      {:localize, "~> 1.11"},
+      {:localize_web, "~> 1.6"},
       # Telemetry
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
@@ -127,7 +127,7 @@ defmodule Edenflowers.MixProject do
       {:req, "~> 0.5"},
       {:tz, "~> 0.28"},
       # Dev & build tooling
-      {:igniter, "~> 0.4", only: [:dev, :test]},
+      {:igniter, "~> 0.9", only: [:dev, :test]},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:tailwind_formatter, "~> 0.4.2", only: [:dev, :test], runtime: false},
       {:tidewave, "~> 0.9", only: [:dev]},
