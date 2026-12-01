@@ -53,23 +53,6 @@ seed_payment_intent = fn amount, card_brand, metadata ->
   end
 end
 
-# This helper refunds a seeded Stripe payment in full and records it as the webhook would.
-seed_refund = fn payment, fake_id ->
-  cents = StripeAPI.to_stripe_amount(payment.amount)
-
-  refund =
-    if seed_stripe? do
-      {:ok, refund} = StripeAPI.create_refund(payment.payment_intent_id, cents, "seed-#{Ecto.UUID.generate()}")
-      refund
-    else
-      %{id: fake_id, payment_intent: payment.payment_intent_id, amount: cents, status: "succeeded"}
-    end
-
-  # The refund.created webhook can record it first.
-  {:ok, outcome} = Edenflowers.Payments.record_stripe_refund(refund)
-  true = outcome in [:recorded, :already_recorded]
-end
-
 Code.eval_file("seeds/production.exs", __DIR__)
 Code.eval_file("seeds/cards.exs", __DIR__)
 
@@ -77,17 +60,6 @@ Code.eval_file("seeds/cards.exs", __DIR__)
 # always looks like the shop's recent past and near future.
 now = DateTime.now!("Europe/Helsinki")
 today = DateTime.to_date(now)
-
-# The latest `month`/`day` before today, and the next one after it.
-last_on = fn month, day ->
-  date = Date.new!(today.year, month, day)
-  if Date.before?(date, today), do: date, else: Date.new!(today.year - 1, month, day)
-end
-
-next_on = fn month, day ->
-  date = Date.new!(today.year, month, day)
-  if Date.after?(date, today), do: date, else: Date.new!(today.year + 1, month, day)
-end
 
 # Ash.Seed skips the actions, so draw from the same sequence they use.
 next_reference = fn ->
@@ -146,13 +118,6 @@ create_product.(
   bouquet_details
 )
 
-# One size has only a height because the florist sometimes leaves the stem count blank.
-create_product.(
-  %{product_category_id: bouquets_category.id, name: "Bouquet 2", featured: true},
-  bouquet_prices,
-  %{bouquet_details | large: %{height_cm: "50–60"}}
-)
-
 create_product.(
   %{product_category_id: category.("plants").id, name: "Plant"},
   [small: "18", medium: "32", large: "55"],
@@ -162,19 +127,6 @@ create_product.(
     large: %{height_cm: "80–90", pot_cm: "24"}
   }
 )
-
-# Each variant is one of a kind, and the small one has sold, so the Overview flags it as sold out.
-pre_loved =
-  create_product.(
-    %{product_category_id: category.("pre-loved").id, name: "Pre-Loved Item"},
-    [small: "15", medium: "25"],
-    %{}
-  )
-
-ProductVariant
-|> Ash.Query.filter(product_id == ^pre_loved.id)
-|> Ash.read!(authorize?: false)
-|> Enum.each(&Ash.Seed.update!(&1, %{stock_quantity: if(&1.size == :small, do: 0, else: 1)}))
 
 # Chocolate is an add-on: it shows in the store but can only be checked out
 # alongside flowers.
@@ -205,28 +157,6 @@ create_product.(
   %{nil => %{weight_g: "120", pieces: "9"}}
 )
 
-# Its one product is a draft, so the store shows an empty collection and the
-# admin a draft product.
-wreaths_category =
-  Ash.Changeset.for_create(ProductCategory, :create, %{
-    name: "Wreaths",
-    slug: "wreaths",
-    visibility: :public,
-    product_type: :wreath,
-    description: "Seasonal wreaths for doors and tables.",
-    translations: %{
-      "sv-FI": %{name: "Kransar", description: "Säsongens kransar för dörrar och bord."},
-      fi: %{name: "Seppeleet", description: "Kauden seppeleitä oviin ja pöydille."}
-    }
-  })
-  |> Ash.create!(authorize?: false)
-
-create_product.(
-  %{product_category_id: wreaths_category.id, name: "Advent Wreath", draft: true},
-  [medium: "65"],
-  %{medium: %{diameter_cm: "35"}}
-)
-
 create_product.(
   %{
     product_category_id: bouquets_category.id,
@@ -254,8 +184,7 @@ create_product.(
   bouquet_details
 )
 
-# These promotions cover each state in the admin list: running, ended, not
-# started yet, and used up. The overdue order below uses the last promotion's only redemption.
+# A running promotion to try at checkout.
 for attrs <- [
       %{
         name: "Welcome offer, 15% off",
@@ -264,29 +193,6 @@ for attrs <- [
         minimum_cart_total: "30.00",
         start_date: nil,
         expiration_date: Date.add(today, 60)
-      },
-      %{
-        name: "Valentine's, 20% off",
-        code: "LOVE20",
-        discount_rate: "0.20",
-        minimum_cart_total: "40.00",
-        start_date: Date.add(last_on.(2, 14), -13),
-        expiration_date: last_on.(2, 14)
-      },
-      %{
-        name: "Christmas, 10% off",
-        code: "JUL10",
-        discount_rate: "0.10",
-        minimum_cart_total: "0.00",
-        start_date: next_on.(12, 10),
-        expiration_date: Date.new!(next_on.(12, 10).year, 12, 24)
-      },
-      %{
-        name: "Mother's Day, one customer",
-        code: "MOR10",
-        discount_rate: "0.10",
-        minimum_cart_total: "0.00",
-        usage_limit: 1
       }
     ] do
   Promotion
@@ -294,11 +200,9 @@ for attrs <- [
   |> Ash.create!(authorize?: false)
 end
 
-# Hanna's gift leads to Karin's order, then to Elin's order and to Olle's, which
-# was cancelled and so isn't listed. Olle's cancelled gift leads to Nils's order. Sanna's source order was never
-# linked to her card. Mikael's card is unopened, and one card is spare to scan.
-[linked_card_code, used_card_code, karin_card_code, cancelled_card_code, unlinked_card_code, _spare_card_code] =
-  Edenflowers.Pricing.create_pass_it_on_batch!("Skicka vidare 2026-11", 6, actor: Edenflowers.Actors.system_actor())
+# Hanna's gift card led to Karin's order. Mikael's card is unopened, and one card is spare to scan.
+[linked_card_code, used_card_code, _spare_card_code] =
+  Edenflowers.Pricing.create_pass_it_on_batch!("Skicka vidare 2026-11", 3, actor: Edenflowers.Actors.system_actor())
 
 Edenflowers.Pricing.create_newsletter_promotion!(authorize?: false)
 
@@ -315,22 +219,13 @@ end
 
 this_month = Date.beginning_of_month(today)
 
-# These expenses cover sure and unsure extractions and the unpaid, overdue
-# and paid states. The pizza is from a vendor without a VAT number. The last
-# two were paid this month, in euros and kronor, for the Overview's expenses
-# paid this month and this month's report.
+# An unpaid expense and one paid this month, linked to its bank payment.
 for {document_id, vendor, vat, date, total, vat_amount, currency, category, description, sure, paid_on, due_on} <-
       [
         {"doc-001", "Pohjanmaan Kukkutukku", "FI89012345", Date.add(today, -10), "875.00", "178.65", :eur,
          :flowers_and_plants, "Bulk flower stock", true, nil, Date.add(today, 4)},
-        {"doc-002", "Ravintola Faros", "FI34567890", Date.add(today, -45), "68.40", "13.96", :eur, :entertainment,
-         "Lunch with wedding client", false, nil, Date.add(today, -31)},
-        {"doc-003", "Kotipizza", nil, Date.add(today, -60), "31.50", "6.43", :eur, :entertainment,
-         "Lunch with venue coordinator", false, Date.add(today, -60), nil},
         {"doc-004", "Pohjanmaan Kukkutukku", "FI89012345", this_month, "412.00", "84.12", :eur, :flowers_and_plants,
-         "Chrysanthemums and greenery", true, this_month, nil},
-        {"doc-005", "Blomsterlandet Umeå", "SE556123456701", this_month, "1250.00", "250.00", :sek, :florist_supplies,
-         "Vases and floral foam", true, this_month, nil}
+         "Chrysanthemums and greenery", true, this_month, nil}
       ] do
   Expense
   |> Ash.Changeset.for_create(:ingest, %{
@@ -356,14 +251,9 @@ for {document_id, vendor, vat, date, total, vat_amount, currency, category, desc
 end
 
 # Bank payments the sync would have kept. The supplier payment misses its
-# invoice, which the picker offers; the fuel one has no expense near it; the
-# bank fee is dismissed; and the pizza and this month's flowers are linked to
-# their receipts, so the report shows their archive IDs.
+# invoice, which the picker offers; this month's is linked to its receipt.
 for {bank_id, payee, booked_on, amount, message} <- [
       {"seed-tx-1", "Pohjanmaan Kukkutukku", Date.add(today, -6), "875.00", "Lasku 1043"},
-      {"seed-tx-2", "Neste Vaasa", Date.add(today, -9), "54.20", nil},
-      {"seed-tx-3", "S-Pankki", Date.add(today, -20), "6.00", "Palvelumaksu"},
-      {"seed-tx-4", "Kotipizza", Date.add(today, -59), "31.50", nil},
       {"seed-tx-5", "Pohjanmaan Kukkutukku", this_month, "412.00", "Lasku 1187"}
     ] do
   Ash.Seed.seed!(Edenflowers.Bank.Transaction, %{
@@ -372,22 +262,19 @@ for {bank_id, payee, booked_on, amount, message} <- [
     booked_on: booked_on,
     amount: Decimal.new(amount),
     currency: "eur",
-    message: message,
-    dismissed_at: if(payee == "S-Pankki", do: DateTime.utc_now(:second))
+    message: message
   })
 end
 
-for {document_id, bank_id} <- [{"doc-003", "seed-tx-4"}, {"doc-004", "seed-tx-5"}] do
+for {document_id, bank_id} <- [{"doc-004", "seed-tx-5"}] do
   Expense
   |> Ash.Query.filter(document_id == ^document_id)
   |> Ash.read_one!(authorize?: false)
   |> Ash.Seed.update!(%{bank_transaction_id: bank_id})
 end
 
-# One course is filled by the bookings below, one is open, one already held,
-# and one a draft. Their names name no season, as their dates follow today.
-
-[wreath_workshop, table_arrangement, flower_crown, _bulb_planters] =
+# Its name names no season, as its date follows today.
+[wreath_workshop] =
   [
     %{
       name: "Wreath Workshop",
@@ -415,43 +302,6 @@ end
       register_before: Date.add(today, 11),
       total_places: 7,
       price: "75.00"
-    },
-    %{
-      name: "Table Arrangement Workshop",
-      description:
-        "A low arrangement for the table in a bowl of your choosing, with the season's flowers, moss " <>
-          "and greenery. I'll show you how to keep it fresh for longer.",
-      date: Date.add(today, 78),
-      start_time: ~T[17:30:00],
-      end_time: ~T[20:00:00],
-      register_before: Date.add(today, 71),
-      total_places: 10,
-      price: "80.00",
-      language: :fi,
-      cancellation_fee_percent: 50
-    },
-    %{
-      name: "Flower Crown Workshop",
-      description:
-        "Bind a crown from fresh flowers and garden greenery. Suitable for " <>
-          "beginners and children from ten years old with an adult.",
-      date: Date.add(today, -90),
-      start_time: ~T[13:00:00],
-      end_time: ~T[15:00:00],
-      register_before: Date.add(today, -97),
-      total_places: 12,
-      price: "45.00"
-    },
-    %{
-      name: "Bulb Planters",
-      description: "Plant a pot of tulips, crocus and grape hyacinth to flower on your windowsill.",
-      date: Date.add(today, 150),
-      start_time: ~T[17:30:00],
-      end_time: ~T[19:30:00],
-      register_before: Date.add(today, 143),
-      total_places: 8,
-      price: "55.00",
-      draft: true
     }
   ]
   |> Enum.map(fn attrs ->
@@ -473,15 +323,9 @@ jennie = Ash.get!(User, %{email: "info@edenflowers.fi"}, authorize?: false)
 
 # These online course bookings use Ash.Seed because checkout only confirms a
 # booking after Stripe has taken payment. As with placed orders below, the
-# PaymentIntent is stored on the payment, not the booking. Elin's booking is
-# cancelled and refunded, and the past course has a confirmed booking in its history.
+# PaymentIntent is stored on the payment, not the booking.
 [
-  {wreath_workshop, "Anna Svensson", "anna.svensson@example.com", 3, :confirmed, "sv-FI"},
-  {wreath_workshop, "Elin Sjöberg", "elin.sjoberg@example.com", 1, :cancelled, "sv-FI"},
-  # Leave the PaymentIntent unset so this remains an abandoned checkout.
-  # A fake PaymentIntent would make the ReconcilePayment job fail against Stripe.
-  {wreath_workshop, "Pekka Mäkinen", "pekka.makinen@example.com", 1, :pending, "fi"},
-  {flower_crown, "Ida Westerlund", "ida.westerlund@example.com", 2, :confirmed, "sv-FI"}
+  {wreath_workshop, "Anna Svensson", "anna.svensson@example.com", 3, :confirmed, "sv-FI"}
 ]
 |> Enum.each(fn {course, name, email, seats, status, locale} ->
   registration =
@@ -502,36 +346,21 @@ jennie = Ash.get!(User, %{email: "info@edenflowers.fi"}, authorize?: false)
     })
 
   if status != :pending do
-    payment =
-      Ash.Seed.seed!(Payment, %{
-        course_registration_id: registration.id,
-        amount: registration.amount,
-        method: :stripe,
-        payment_intent_id: seed_payment_intent.(registration.amount, "mastercard", %{}).id,
-        paid_at: registration.confirmed_at,
-        payment_method_type: "card",
-        card_brand: "mastercard",
-        card_last4: "4444"
-      })
-
-    # Record the refund as the webhook would. The cancellation action would
-    # ask Stripe to refund a payment that may be made up.
-    if status == :cancelled, do: seed_refund.(payment, "re_seed_#{registration.reference}")
+    Ash.Seed.seed!(Payment, %{
+      course_registration_id: registration.id,
+      amount: registration.amount,
+      method: :stripe,
+      payment_intent_id: seed_payment_intent.(registration.amount, "mastercard", %{}).id,
+      paid_at: registration.confirmed_at,
+      payment_method_type: "card",
+      card_brand: "mastercard",
+      card_last4: "4444"
+    })
   end
 end)
 
-# One of Anna's group of three dropped out, and is still owed a refund.
-CourseRegistration
-|> Ash.Query.filter(email == "anna.svensson@example.com")
-|> Ash.read_one!(authorize?: false)
-|> Edenflowers.Courses.remove_registration_seat!(authorize?: false)
-
-# These manual bookings cover payment at the course, payment already received
-# in cash, and payment by Payment Link.
+# This manual booking is paid by Payment Link.
 for {name, email, seats, attrs} <- [
-      {"Emma Nyström", "emma.nystrom@example.com", 1, %{payment_terms: :on_fulfillment}},
-      {"Kristina Ahlroos", "kristina.ahlroos@example.com", 2,
-       %{payment_terms: :on_fulfillment, amount: Decimal.mult(wreath_workshop.price, 2), payment_method: :cash}},
       {"Maria Nyberg", "maria.nyberg@example.com", 2, %{payment_terms: :payment_link}}
     ] do
   attrs
@@ -725,19 +554,7 @@ orders = [
     recipient_name: "Sofia Lindholm",
     recipient_phone_number: "050 9876543",
     card_message: "Happy birthday, with love.",
-    items: [line_item.("Bouquet 2", :large, 1), card_line_item.()]
-  }),
-  # The cart total is well above the promotion's €30 minimum, so the discount applies.
-  Map.merge(nearby_address, %{
-    customer_name: "Liisa Mäkinen",
-    customer_email: "liisa.makinen@example.fi",
-    fulfillment_option: home_delivery,
-    fulfillment_date: fulfillment_date_for.(4),
-    recipient_name: "Liisa Mäkinen",
-    customer_phone_number: "041 5550099",
-    locale: "fi",
-    promotion: promotion_by_code.("WELCOME15"),
-    items: [line_item.("Bouquet 2", :large, 2), line_item.("Plant", :medium, 1)]
+    items: [line_item.("Bouquet 1", :large, 1), card_line_item.()]
   }),
   # This order was placed a few days ago and is already delivered, so it appears
   # in the Overview's completed section. Its order date precedes its delivery date.
@@ -753,21 +570,9 @@ orders = [
     recipient_phone_number: "040 1112233",
     customer_phone_number: "045 3217654",
     fulfillment_status: :fulfilled,
-    items: [line_item.("Bouquet 2", :medium, 1)]
+    items: [line_item.("Bouquet 1", :medium, 1)]
   }),
-  # This order is paid, but its pickup day has passed without Jennie marking it collected.
-  %{
-    customer_name: "Tuula Rantanen",
-    customer_email: "tuula.rantanen@example.fi",
-    fulfillment_option: store_pickup,
-    ordered_at: DateTime.add(DateTime.utc_now(), -4, :day),
-    fulfillment_date: fulfillment_date_for.(-1),
-    locale: "fi",
-    promotion: promotion_by_code.("MOR10"),
-    items: [line_item.("Bouquet 2", :medium, 1)]
-  },
-  # This large mixed cart covers both VAT rates. Erik's, Petra's, Oskar's and
-  # Nora's orders are edited or cancelled later in this script, after placement.
+  # This mixed cart covers both VAT rates, and is edited later in this script, after placement.
   %{
     customer_name: "Erik Sundström",
     customer_email: "erik.sundstrom@example.fi",
@@ -775,36 +580,13 @@ orders = [
     fulfillment_date: fulfillment_date_for.(5),
     items: [
       line_item.("Bouquet 1", :large, 1),
-      line_item.("Bouquet 2", :small, 2),
       line_item.("Plant", :large, 1),
       line_item.("Dark Chocolate Truffles", nil, 1)
     ]
   },
-  %{
-    customer_name: "Petra Holm",
-    customer_email: "petra.holm@example.fi",
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(2),
-    items: [line_item.("Bouquet 1", :small, 1)]
-  },
-  %{
-    customer_name: "Oskar Wikström",
-    customer_email: "oskar.wikstrom@example.fi",
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(3),
-    locale: "en-GB",
-    items: [line_item.("Plant", :large, 1)]
-  },
-  %{
-    customer_name: "Nora Back",
-    customer_email: "nora.back@example.fi",
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(4),
-    items: [line_item.("Bouquet 1", :small, 1), line_item.("Plant", :medium, 1)]
-  },
   # Together with Mikael's delivery and Ida's pickup, this gives today's Overview
-  # a timed delivery, an untimed delivery and a pickup. Karin received Hanna's
-  # gift and uses its code to send flowers to Elin.
+  # a timed delivery and a pickup. Karin received Hanna's gift and uses its code
+  # to send flowers to Elin.
   Map.merge(nearby_address, %{
     promotion: promotion_by_code.(used_card_code),
     customer_name: "Karin Öst",
@@ -818,7 +600,7 @@ orders = [
     recipient_name: "Elin Järvinen",
     recipient_phone_number: "045 3217655",
     customer_phone_number: "040 1112233",
-    items: [line_item.("Bouquet 2", :medium, 1)]
+    items: [line_item.("Bouquet 1", :medium, 1)]
   }),
   %{
     customer_name: "Ida Nyberg",
@@ -827,56 +609,6 @@ orders = [
     fulfillment_date: today,
     fulfillment_time_start: ~T[15:00:00],
     items: [line_item.("Bouquet 1", :medium, 2)]
-  },
-  # Use tomorrow rather than the next open day so the Overview's Tomorrow section always has a delivery.
-  Map.merge(distant_address, %{
-    customer_name: "Anders Björk",
-    customer_email: "anders.bjork@example.fi",
-    fulfillment_option: home_delivery,
-    fulfillment_date: Date.add(today, 1),
-    gift: true,
-    recipient_name: "Maja Björk",
-    items: [line_item.("Bouquet 2", :small, 1)]
-  }),
-  # Karin's page shows both redemptions, including the cancelled gift. It does
-  # not show Nils: following Olle's link reveals that next handoff.
-  %{
-    customer_name: "Elin Järvinen",
-    customer_email: "elin.jarvinen@example.fi",
-    ordered_at: DateTime.add(DateTime.utc_now(), -2, :hour),
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(2),
-    promotion: promotion_by_code.(karin_card_code),
-    items: [line_item.("Bouquet 1", :medium, 1)]
-  },
-  %{
-    customer_name: "Olle Berg",
-    customer_email: "olle.berg@example.fi",
-    ordered_at: DateTime.add(DateTime.utc_now(), -1, :hour),
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(3),
-    fulfillment_status: :cancelled,
-    cancelled_at: DateTime.utc_now(),
-    gift: true,
-    recipient_name: "Nils Ek",
-    promotion: promotion_by_code.(karin_card_code),
-    items: [line_item.("Bouquet 2", :small, 1)]
-  },
-  %{
-    customer_name: "Nils Ek",
-    customer_email: "nils.ek@example.fi",
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(4),
-    promotion: promotion_by_code.(cancelled_card_code),
-    items: [line_item.("Bouquet 1", :small, 1)]
-  },
-  %{
-    customer_name: "Sanna Holm",
-    customer_email: "sanna.holm@example.fi",
-    fulfillment_option: store_pickup,
-    fulfillment_date: fulfillment_date_for.(5),
-    promotion: promotion_by_code.(unlinked_card_code),
-    items: [line_item.("Bouquet 2", :medium, 1)]
   }
 ]
 
@@ -892,36 +624,18 @@ for {attrs, index} <- Enum.with_index(orders) do
   )
 end
 
-# Tomorrow's deliveries, with Anders's, give the Overview's route planner each
-# kind of stop: Ready ones start ticked and Ville's, not yet Ready, doesn't.
-# Matti's tight window and Lotta's single time constrain the order, and Pekka's
-# address HERE couldn't find, so his order stays off the route. Positions and
-# distances are HERE's for each address.
-#
-# Today's untimed deliveries aren't on the started run below, so the route
-# drawer can plan them in: Kaisa's and Johan's are Ready, Leena's isn't.
-todays_deliveries = [
-  {"Kaisa Mäkelä", "kaisa.makela@example.fi", "Pitkäkatu 40, 65100 Vaasa", "63.09539,21.61913", 4150,
-   [fulfillment_status: :ready]},
-  {"Johan Sjöberg", "johan.sjoberg@example.fi", "Gerbyntie 18, 65230 Vaasa", "63.11646,21.61816", 1656,
-   [fulfillment_status: :ready]},
-  {"Leena Koskinen", "leena.koskinen@example.fi", "Palosaarentie 58, 65200 Vaasa", "63.1133,21.60582", 1583, []}
-]
-
+# Tomorrow's deliveries give the Overview's route planner each kind of stop:
+# Ready ones start ticked and Ville's, not yet Ready, doesn't. Matti's tight
+# window constrains the order. Positions and distances are HERE's for each address.
 tomorrows_deliveries = [
   {"Aino Virtanen", "aino.virtanen@example.fi", "Hovioikeudenpuistikko 9, 65100 Vaasa", "63.0957,21.61003", 4161,
    [fulfillment_status: :ready]},
   {"Matti Laine", "matti.laine@example.fi", "Koulukatu 44, 65100 Vaasa", "63.09004,21.61049", 4885,
    [fulfillment_status: :ready, fulfillment_time_start: ~T[09:30:00], fulfillment_time_end: ~T[10:00:00]]},
-  {"Lotta Westerlund", "lotta.westerlund@example.fi", "Kuninkaantie 22, 65320 Vaasa", "63.09472,21.66741", 6085,
-   [fulfillment_status: :ready, fulfillment_time_start: ~T[13:00:00]]},
-  {"Ville Heikkinen", "ville.heikkinen@example.fi", "Vanhan Vaasan katu 20, 65370 Vaasa", "63.08621,21.72555", 8909,
-   []},
-  {"Pekka Rinne", "pekka.rinne@example.fi", "Sommarstugan vid ån, Replot", nil, nil, [fulfillment_status: :ready]}
+  {"Ville Heikkinen", "ville.heikkinen@example.fi", "Vanhan Vaasan katu 20, 65370 Vaasa", "63.08621,21.72555", 8909, []}
 ]
 
-for {date, deliveries} <- [{today, todays_deliveries}, {Date.add(today, 1), tomorrows_deliveries}],
-    {name, email, address, position, distance, extra} <- deliveries do
+for {name, email, address, position, distance, extra} <- tomorrows_deliveries do
   user = Accounts.upsert_user!(email, name, actor: Actors.system_actor())
 
   seed_placed_order.(
@@ -931,9 +645,9 @@ for {date, deliveries} <- [{today, todays_deliveries}, {Date.add(today, 1), tomo
         customer_name: name,
         customer_email: email,
         fulfillment_option: home_delivery,
-        fulfillment_date: date,
+        fulfillment_date: Date.add(today, 1),
         delivery_address: address,
-        geocoded_address: position && address,
+        geocoded_address: address,
         position: position,
         distance: distance,
         gift: false,
@@ -1027,19 +741,6 @@ subscriptions = [
     locale: "sv-FI",
     occurrences: [%{fulfillment_status: :fulfilled}]
   },
-  # This active subscription has no payment or scheduling problems, providing
-  # another subscription to try besides David's own.
-  %{
-    email: "emma.lindqvist@example.fi",
-    name: "Emma Lindqvist",
-    state: :active,
-    size: :large,
-    interval_weeks: 2,
-    first_days_out: -16,
-    recipient_name: "Emma Lindqvist",
-    locale: "sv-FI",
-    occurrences: [%{fulfillment_status: :fulfilled}]
-  },
   # This gift subscription was paused before its second delivery was charged,
   # so its next date stays unchanged until it resumes.
   %{
@@ -1066,46 +767,12 @@ subscriptions = [
     recipient_name: "Sara Holm",
     locale: "en",
     occurrences: [%{fulfillment_status: :fulfilled}, %{paid?: false}]
-  },
-  # This subscription was cancelled after its latest delivery was charged.
-  # That delivery is still due and is too late to cancel, so the account page
-  # keeps showing the subscription until the delivery date.
-  %{
-    email: "jonas.berg@example.fi",
-    name: "Jonas Berg",
-    state: :cancelled,
-    size: :large,
-    interval_weeks: 2,
-    first_days_out: -12,
-    recipient_name: "Jonas Berg",
-    locale: "sv-FI",
-    occurrences: [%{}]
-  },
-  # This subscription delivers on Mondays, when the shop is now closed. The
-  # customer's day picker still offers Monday, and the admin flags each Monday
-  # delivery so Jennie can agree another day with the customer. The first delivery
-  # was on the Monday four weeks before the next one.
-  %{
-    email: "kaisa.virtanen@example.fi",
-    name: "Kaisa Virtanen",
-    state: :active,
-    size: :medium,
-    interval_weeks: 4,
-    first_date:
-      today
-      |> Date.add(Subscription.change_deadline_days())
-      |> Stream.iterate(&Date.add(&1, 1))
-      |> Enum.find(&(Weekday.from_date(&1) == :monday))
-      |> Date.add(-28),
-    recipient_name: "Kaisa Virtanen",
-    locale: "fi",
-    occurrences: []
   }
 ]
 
 for attrs <- subscriptions do
   user = Accounts.upsert_user!(attrs.email, attrs.name, actor: Actors.system_actor())
-  first_date = attrs[:first_date] || fulfillment_date_for.(attrs.first_days_out)
+  first_date = fulfillment_date_for.(attrs.first_days_out)
   scheduled_date = fn n -> Date.add(first_date, n * attrs.interval_weeks * 7) end
 
   {customer_id, payment_method_id} =
@@ -1233,18 +900,6 @@ Ash.Seed.update!(fulfilled_unpaid, %{
   fulfillment_date: fulfillment_date_for.(-21)
 })
 
-# This order was cancelled before it was paid.
-cancelled =
-  place_custom.(%{
-    customer_name: "Ulla Granqvist",
-    customer_phone_number: "045 6781122",
-    days_out: 4,
-    florist_note: "Cancelled: the family ordered elsewhere.",
-    line_items: [custom_line.("Table arrangement for 8", "75.00")]
-  })
-
-Orders.cancel_order!(cancelled, actor: jennie)
-
 online_order = fn customer_name ->
   Order
   |> Ash.Query.filter(customer_name == ^customer_name)
@@ -1253,8 +908,6 @@ online_order = fn customer_name ->
 end
 
 Orders.link_pass_it_on_card!(online_order.("Mikael Lindholm"), linked_card_code, actor: jennie)
-Orders.link_pass_it_on_card!(online_order.("Karin Öst"), karin_card_code, actor: jennie)
-
 # Hanna's gift is seeded already delivered, too late for the order action, so
 # the card is linked directly. Starting its validity simulates a scan and prevents reassignment.
 used_card = promotion_by_code.(used_card_code)
@@ -1263,18 +916,6 @@ Edenflowers.Pricing.link_card_to_gift_order!(used_card, online_order.("Hanna Jä
 Edenflowers.Pricing.start_promotion_validity!(used_card, %{today: fulfillment_date_for.(-2)},
   actor: Actors.system_actor()
 )
-
-# The cancelled gift remains a recorded source, even though it cannot be
-# linked through Jennie's order action anymore.
-Edenflowers.Pricing.link_card_to_gift_order!(
-  promotion_by_code.(cancelled_card_code),
-  online_order.("Olle Berg").id,
-  actor: jennie
-)
-
-for code <- [karin_card_code, cancelled_card_code, unlinked_card_code] do
-  Edenflowers.Pricing.start_promotion_validity!(promotion_by_code.(code), actor: Actors.system_actor())
-end
 
 # This customer emailed to add an item after paying for an online order.
 # The order now has an outstanding balance and a payment link for that balance.
@@ -1285,98 +926,8 @@ kept_lines = Enum.map(erik.line_items, &%{"id" => &1.id, "quantity" => to_string
 Orders.edit_order!(erik, %{line_items: kept_lines ++ [catalogue_line.("Plant", :small, 1)]}, actor: jennie)
 Orders.open_payment_link!(erik, actor: jennie)
 
-# This custom order is paid by link before an edit increases its total, leaving
-# a balance owed. Record the payment as Stripe's webhook would; the webhook may arrive first.
-part_paid =
-  place_custom.(%{
-    customer_name: "Johanna Lind",
-    customer_email: "johanna.lind@example.fi",
-    locale: "en-GB",
-    days_out: 6,
-    line_items: [catalogue_line.("Bouquet 1", :medium, 1)]
-  })
-
-part_paid = Orders.get_order_for_admin!(part_paid.id, actor: jennie)
-link_payment = seed_payment_intent.(part_paid.balance, "visa", %{"order_id" => part_paid.id})
-Ash.Seed.update!(part_paid, %{payment_intent_id: link_payment.id})
-
-{:ok, outcome} = Payments.complete(link_payment)
-true = outcome in [:completed, :already_completed]
-
-# Payments.complete/1 looks up the payment method in Stripe. A made-up PaymentIntent
-# does not exist there, so set its payment method type directly instead.
-unless seed_stripe? do
-  Payment
-  |> Ash.Query.filter(payment_intent_id == ^link_payment.id)
-  |> Ash.read_one!(authorize?: false)
-  |> Ash.Seed.update!(%{payment_method_type: "mobilepay"})
-end
-
-part_paid = Orders.get_order_for_admin!(part_paid.id, actor: jennie, load: [:line_items])
-Ash.Seed.update!(part_paid, %{receipt_emailed_at: DateTime.utc_now()})
-[bouquet] = part_paid.line_items
-
-Orders.edit_order!(
-  part_paid,
-  %{
-    line_items: [
-      %{"id" => bouquet.id, "quantity" => "1"},
-      custom_line.("Vase, hand-thrown", "35.00")
-    ]
-  },
-  actor: jennie
-)
-
-# This order is cancelled and refunded in full. Use Ash.Seed to cancel it because
-# the cancellation action would ask Stripe to refund a possibly made-up payment.
-# seed_refund records the refund separately.
-petra = online_order.("Petra Holm")
-Ash.Seed.update!(petra, %{fulfillment_status: :cancelled, cancelled_at: DateTime.utc_now()})
-[petra_payment] = petra.payments
-
-seed_refund.(petra_payment, "re_seed_#{petra.order_reference}")
-
-# This order was cancelled at short notice, so Jennie kept the payment.
-oskar = Ash.load!(online_order.("Oskar Wikström"), :amount_held, authorize?: false)
-Orders.cancel_order!(oskar, %{cancellation_charge: oskar.amount_held}, actor: jennie)
-
-# Removing an out-of-stock plant from this paid order leaves a refund owed through Stripe.
-nora = online_order.("Nora Back")
-[bouquet | _] = Enum.filter(nora.line_items, &(&1.product_name == "Bouquet 1"))
-
-Orders.edit_order!(nora, %{line_items: [%{"id" => bouquet.id, "quantity" => "1"}]}, actor: jennie)
-
-# Removing gift wrapping from this cash-paid order leaves a refund owed in person.
-cash =
-  place_custom.(%{
-    customer_name: "Greta Lund",
-    customer_phone_number: "040 5557788",
-    days_out: 2,
-    payment_terms: :on_fulfillment,
-    line_items: [catalogue_line.("Bouquet 2", :medium, 1), custom_line.("Gift wrapping", "5.00")]
-  })
-
-cash = Orders.get_order_for_admin!(cash.id, actor: jennie, load: [:line_items])
-[bouquet | _] = Enum.filter(cash.line_items, &(&1.product_variant_id != nil))
-cash = Orders.record_payment!(cash, cash.balance, :cash, actor: jennie)
-
-Orders.edit_order!(cash, %{line_items: [%{"id" => bouquet.id, "quantity" => "1"}]}, actor: jennie)
-
-# This free replacement is for a returning customer whose first bouquet wilted.
-place_custom.(%{
-  customer_name: "Liisa Mäkinen",
-  customer_email: "liisa.makinen@example.fi",
-  locale: "fi",
-  days_out: 1,
-  payment_terms: :on_fulfillment,
-  florist_note: "Replaces her earlier delivery, which wilted the next day.",
-  line_items: [custom_line.("Replacement bouquet", "0.00")]
-})
-
-# These gift vouchers go through their own checkout and are placed as Stripe's
-# webhook would place them. They cover an emailed voucher partly spent on a course,
-# a voucher card awaiting collection, and an expired voucher with money left
-# whose validity Jennie can extend.
+# This gift voucher goes through its own checkout and is placed as Stripe's
+# webhook would place it. It was emailed and is partly spent on a course.
 sell_gift_voucher = fn amount, attrs ->
   sale =
     amount
@@ -1403,7 +954,7 @@ part_spent =
 [%{gift_voucher: part_spent_voucher}] = part_spent.line_items
 
 %{
-  course_id: table_arrangement.id,
+  course_id: wreath_workshop.id,
   name: "Mamma Forsman",
   email: "mamma.forsman@example.fi",
   seats: 1,
@@ -1414,40 +965,12 @@ part_spent =
 |> Edenflowers.Courses.add_registration_manually!(actor: jennie)
 |> Edenflowers.Courses.pay_registration_with_gift_voucher!(part_spent_voucher.code, actor: jennie)
 
-sell_gift_voucher.(50, %{
-  customer_name: "Mats Holmberg",
-  customer_email: "mats.holmberg@example.fi",
-  recipient_name: "Kaisa",
-  collect_voucher_card: true,
-  locale: "fi",
-  voucher_locale: "fi"
-})
-
-expired =
-  sell_gift_voucher.(30, %{
-    customer_name: "Siv Engström",
-    customer_email: "siv.engstrom@example.fi",
-    recipient_name: "Siv"
-  })
-
-[%{gift_voucher: expired_voucher}] = expired.line_items
-Ash.Seed.update!(expired, %{ordered_at: DateTime.add(DateTime.utc_now(), -380, :day)})
-Ash.Seed.update!(expired_voucher, %{expires_on: Date.add(today, -15)})
-
-# These invoices cover each state shown in the admin and use the real actions
-# as Jennie. Sending goes to the dev mailbox (/dev/mailbox), so each invoice's
-# history and email are the app's own. An invoice is dated the day it is issued,
-# so the overdue one is backdated afterwards: its PDF still shows today.
+# These invoices use the real actions as Jennie. Sending goes to the dev mailbox
+# (/dev/mailbox), so each invoice's history and email are the app's own. An
+# invoice is dated the day it is issued, so the overdue one is backdated
+# afterwards: its PDF still shows today.
 invoice_line = fn description, unit_price, vat_rate ->
   %{description: description, quantity: "1", unit_price: unit_price, vat_rate: vat_rate}
-end
-
-issue_and_send = fn attrs ->
-  attrs
-  |> Map.put_new(:supply_date, fulfillment_date_for.(-7))
-  |> Payments.create_invoice!(actor: jennie)
-  |> Payments.issue_invoice!(actor: jennie)
-  |> Payments.send_invoice!(actor: jennie)
 end
 
 # This wedding invoice is still being priced and is a consumer draft, which needs no address.
@@ -1550,47 +1073,6 @@ next_week = Date.add(lobby_subscription.next_fulfillment_date, 7)
 Orders.move_subscription_delivery!(lobby_subscription, next_week, Date.add(next_week, -1), actor: jennie)
 Orders.skip_subscription_delivery!(lobby_subscription, Date.add(next_week, 7), actor: jennie)
 
-# This invoice is paid in full by bank transfer.
-paid =
-  issue_and_send.(%{
-    buyer_name: "Henrik Söderberg",
-    buyer_email: "henrik.soderberg@example.fi",
-    locale: "en-GB",
-    lines: [invoice_line.("Wreath for the memorial, with a card", "95.00", "25.5")]
-  })
-
-Payments.record_invoice_payment!(paid, "95.00", actor: jennie)
-
-# This invoice was sent to the wrong buyer, so Jennie cancelled it with a credit note.
-credited =
-  issue_and_send.(%{
-    buyer_name: "Pirjo Laine",
-    buyer_email: "pirjo.laine@example.fi",
-    locale: "fi",
-    lines: [invoice_line.("Kranssikurssi", "65.00", "25.5")]
-  })
-
-Payments.cancel_invoice!(%{invoice_id: credited.id, reason: "Laskutettu väärälle asiakkaalle"}, actor: jennie)
-
-# This order for the same company is delivered today and invoiced on its own,
-# so it is locked until the invoice is credited. Create invoice prefilled the
-# company details from the company's latest invoice.
-invoiced_order =
-  place_custom.(%{
-    customer_name: "Mikael Lindqvist",
-    customer_email: "office@kukka.fi",
-    locale: "fi",
-    days_out: 0,
-    payment_terms: :invoice,
-    line_items: [custom_line.("Vastaanoton kukat", "240.00")]
-  })
-  |> Orders.mark_order_ready!(actor: jennie)
-  |> Orders.mark_order_fulfilled!(actor: jennie)
-
-Payments.create_invoice_for_orders!([invoiced_order.id], actor: jennie)
-|> Payments.issue_invoice!(actor: jennie)
-|> Payments.send_invoice!(actor: jennie)
-
 # Next week's party flowers and next month's customer event. Create invoice on
 # either offers the other and last week's lobby flowers, ticking those in its month.
 place_custom.(
@@ -1601,20 +1083,3 @@ place_custom.(
 )
 
 place_custom.(Map.merge(kukka, %{days_out: 40, line_items: [custom_line.("Asiakastilaisuuden kukat", "260.00")]}))
-
-# This café gave only a phone number, so it has no account. Its invoice needs
-# its company details, and can be printed but not emailed.
-place_custom.(%{
-  customer_name: "Café Ruusu",
-  customer_phone_number: "06 3177 200",
-  locale: "sv-FI",
-  payment_terms: :invoice,
-  days_out: 2,
-  line_items: [custom_line.("Bordsblommor, 6 vaser", "54.00")]
-})
-
-# These tags represent links Jennie has shared, giving the share drawer chips
-# to pick and remove. Production starts with none.
-for {parameter, value} <- [source: "newsletter", source: "instagram", medium: "social", campaign: "mothers-day-2026"] do
-  Edenflowers.Marketing.use_tracking_tag!(parameter, value, actor: jennie)
-end

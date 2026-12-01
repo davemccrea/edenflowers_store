@@ -22,20 +22,6 @@ defmodule Edenflowers.SeedsTest do
 
     karin = preview_order("Karin Öst")
     assert karin.promotion.gift_order.customer_name == "Hanna Järvinen"
-    assert Enum.map(karin.pass_it_on_card.placed_orders, & &1.customer_name) == ["Elin Järvinen"]
-
-    olle = preview_order("Olle Berg")
-    assert olle.fulfillment_status == :cancelled
-    assert olle.promotion.gift_order.id == karin.id
-    assert [%{customer_name: "Nils Ek"}] = olle.pass_it_on_card.placed_orders
-
-    nils = preview_order("Nils Ek")
-    assert nils.promotion.gift_order.id == olle.id
-    assert nils.promotion.gift_order.fulfillment_status == :cancelled
-
-    sanna = preview_order("Sanna Holm")
-    assert sanna.promotion.kind == :pass_it_on
-    assert sanna.promotion.gift_order == nil
 
     mikael = preview_order("Mikael Lindholm")
     assert mikael.pass_it_on_card.card_status == :not_opened
