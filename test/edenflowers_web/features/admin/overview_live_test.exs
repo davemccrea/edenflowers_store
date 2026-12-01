@@ -671,8 +671,7 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       total_amount: Decimal.new(amount),
       currency: currency,
       sure: true,
-      processed_at: DateTime.utc_now(),
-      sure: true
+      processed_at: DateTime.utc_now()
     })
   end
 
