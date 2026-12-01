@@ -178,9 +178,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
                 <.icon name="hero-information-circle" class="text-warning-content mt-0.5 h-5 w-5 shrink-0" />
                 <div>
                   <p class="text-warning-content text-sm font-semibold">{~t"Delivery instructions"}</p>
-                  <p class="text-base-content mt-0.5 whitespace-pre-wrap break-words">
-                    {@subscription.delivery_instructions}
-                  </p>
+                  <p class="text-base-content mt-0.5 whitespace-pre-wrap break-words" phx-no-format>{@subscription.delivery_instructions}</p>
                 </div>
               </div>
             </.widget>
