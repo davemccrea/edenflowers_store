@@ -530,8 +530,8 @@ defmodule Edenflowers.Orders.Subscription do
     end
 
     create :create_invoiced do
-      description "Jennie sets up a Subscription for a business to pay by invoice: its bouquet a subscribable " <>
-                    "product's size, her own fee, and the first delivery on any date from today, on any weekday. " <>
+      description "Jennie sets up a Subscription for a business to pay by invoice: its bouquet a hidden " <>
+                    "subscribable product's size, or one she makes here from a name, price and VAT rate, her own fee, and the first delivery on any date from today, on any weekday. " <>
                     "Emails the customer that it is set up only when `email_customer?`."
 
       accept [
@@ -559,6 +559,18 @@ defmodule Edenflowers.Orders.Subscription do
         default: false,
         description: "Whether to email the customer that it is set up."
 
+      argument :subject, :string,
+        description: "Jennie's own subject for the set-up email, in place of the template's, if she rewrote it."
+
+      argument :body, :string,
+        description: "Jennie's own text for the set-up email, in place of the template's, if she rewrote it."
+
+      # CreateBouquet sets it from these when Jennie picks no existing bouquet.
+      allow_nil_input [:product_variant_id]
+      argument :bouquet_name, :string, description: "A new bouquet's name, when no product_variant_id is given."
+      argument :bouquet_price, Edenflowers.Types.Price, constraints: [min: 0], description: "A new bouquet's price."
+      argument :tax_rate_id, :uuid, description: "A new bouquet's VAT rate."
+
       validate present(:customer_email), where: [argument_equals(:customer_id, nil)]
       validate present([:next_fulfillment_date, :fulfillment_fee_override])
 
@@ -567,12 +579,19 @@ defmodule Edenflowers.Orders.Subscription do
 
       validate attribute_in(:interval_weeks, @intervals)
       validate attribute_in(:locale, Edenflowers.Locales.all())
+      # One at a time, so each missing one is named beside its own field.
+      validate present(:bouquet_name), where: [absent(:product_variant_id)]
+      validate present(:bouquet_price), where: [absent(:product_variant_id)]
+      validate present(:tax_rate_id), where: [absent(:product_variant_id)]
       validate Validations.SubscribableVariant
       validate Validations.DeliveryAddress
       change set_attribute(:payment_method, :invoice)
+      change Changes.CreateBouquet
       change Changes.DeliveryDayFromNextDate
       change Changes.UpsertCustomer
-      change run_oban_trigger(:send_setup_email), where: [argument_equals(:email_customer?, true)]
+
+      change {Edenflowers.Payments.Changes.QueueEmail, trigger: :send_setup_email},
+        where: [argument_equals(:email_customer?, true)]
     end
 
     update :send_cancelled_email do
@@ -603,10 +622,17 @@ defmodule Edenflowers.Orders.Subscription do
     end
 
     update :send_setup_email do
-      description "Emails the customer that their subscription is set up and stamps setup_emailed_at. " <>
-                    "Queued only by :activate."
+      description "Emails the customer that their subscription is set up, as Jennie rewrote it if she did, and " <>
+                    "stamps setup_emailed_at. Queued by :activate, and by :create_invoiced when Jennie ticks it."
 
       accept []
+
+      argument :subject, :string,
+        description: "Jennie's own subject for the email, in place of the template's, if she rewrote it."
+
+      argument :body, :string,
+        description: "Jennie's own text for the email, in place of the template's, if she rewrote it."
+
       transaction? false
       require_atomic? false
       change Changes.SendSubscriptionSetupEmail

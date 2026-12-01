@@ -17,6 +17,7 @@ defmodule Edenflowers.Email.Preview do
   alias Edenflowers.Courses.CourseRegistration.Changes.SendPaymentLinkEmail
   alias Edenflowers.Email
   alias Edenflowers.Email.Edits
+  alias Edenflowers.Fulfillment
   alias Edenflowers.Orders.Order
   alias Edenflowers.Orders.Order.Changes.SendFulfillmentEmail
   alias Edenflowers.Orders.Order.Changes.SendOrderDetailsEmail
@@ -107,6 +108,62 @@ defmodule Edenflowers.Email.Preview do
       |> translated()
 
     booking_email(:confirmation, entered, %{})
+  end
+
+  @doc """
+  The set-up email for an invoice subscription Jennie is entering, from the
+  form's `changeset`, before anything is saved. Nil until it names a
+  customer, bouquet, method and first date.
+  """
+  def build_entered_subscription(changeset) do
+    {:ok, entered} = Ash.Changeset.apply_attributes(changeset, force?: true)
+
+    with true <- is_binary(entered.locale),
+         %{} = user <- entered_customer(changeset),
+         {:ok, option} <-
+           entered.fulfillment_option_id &&
+             Fulfillment.get_option_by_id(entered.fulfillment_option_id, authorize?: false),
+         {variant, %Decimal{} = price} <- entered_bouquet(changeset, entered),
+         %Date{} <- entered.next_fulfillment_date do
+      %{
+        entered
+        | user: user,
+          fulfillment_option: option,
+          product_variant: variant,
+          price_per_order: Subscription.price_per_order(price, entered.fulfillment_fee_override),
+          first_order_discounted?: false,
+          first_delivery_date: nil
+      }
+      |> Email.subscription_set_up()
+    else
+      _incomplete -> nil
+    end
+  end
+
+  defp entered_customer(changeset) do
+    case Ash.Changeset.get_argument(changeset, :customer_id) do
+      nil ->
+        email = Ash.Changeset.get_argument(changeset, :customer_email)
+        name = Ash.Changeset.get_argument(changeset, :customer_name)
+        email && %{email: email, first_name: NamePart.first(name)}
+
+      id ->
+        Ash.get!(Edenflowers.Accounts.User, id, load: [:first_name], authorize?: false)
+    end
+  end
+
+  # A picked bouquet reads in the customer's language; a new one only has the name typed.
+  defp entered_bouquet(changeset, %{product_variant_id: nil}) do
+    name = Ash.Changeset.get_argument(changeset, :bouquet_name)
+    {%{size: :medium, product: %{name: name}}, name && Ash.Changeset.get_argument(changeset, :bouquet_price)}
+  end
+
+  defp entered_bouquet(_changeset, entered) do
+    variant =
+      Ash.get!(Edenflowers.Catalog.ProductVariant, entered.product_variant_id, load: [:product], authorize?: false)
+
+    variant = Map.update!(variant, :product, &Translations.translate(&1, String.to_existing_atom(entered.locale)))
+    {variant, variant.price}
   end
 
   @doc "The Credit note email for `credit_note` (with its `invoice` loaded)."

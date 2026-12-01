@@ -3,6 +3,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLiveTest do
   use Oban.Testing, repo: Edenflowers.Repo
 
   import Generator
+  import Mox
   import Phoenix.LiveViewTest
 
   alias Edenflowers.Orders.Subscription
@@ -57,12 +58,89 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLiveTest do
     refute_enqueued(worker: SendSubscriptionSetupEmail)
   end
 
-  test "the set-up email goes when Jennie ticks it", %{conn: conn} = ctx do
+  test "the set-up email is ticked, previewed and sent as Jennie rewrote it", %{conn: conn} = ctx do
     {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
-    fill(view, ctx, %{email_customer?: "true"})
+
+    view
+    |> form("#subscription-form",
+      form: %{
+        email_customer?: "true",
+        customer_email: "office@example.com",
+        product_variant_id: ctx.variant.id,
+        fulfillment_option_id: ctx.pickup.id,
+        next_fulfillment_date: Date.to_iso8601(next_sunday())
+      }
+    )
+    |> render_change()
+
+    assert has_element?(view, "#subscription-email-preview", "Office bouquet")
+
+    view |> form("#subscription-form", form: %{email_customer?: "true", edit_email: "true"}) |> render_change()
+    fill(view, ctx, %{email_customer?: "true", edit_email: "true", subject: "Weekly flowers for the office"})
 
     assert [subscription] = Ash.read!(Subscription, authorize?: false)
-    assert_enqueued(worker: SendSubscriptionSetupEmail, args: %{"primary_key" => %{"id" => subscription.id}})
+
+    assert_enqueued(
+      worker: SendSubscriptionSetupEmail,
+      args: %{
+        "primary_key" => %{"id" => subscription.id},
+        "action_arguments" => %{subject: "Weekly flowers for the office"}
+      }
+    )
+  end
+
+  test "Jennie makes a new bouquet in the form", %{conn: conn} = ctx do
+    generate(product_category(slug: "bouquets"))
+    tax_rate = generate(tax_rate())
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
+
+    fill(view, ctx, %{
+      product_variant_id: "",
+      bouquet_name: "Vasa Office",
+      bouquet_price: "65",
+      tax_rate_id: tax_rate.id,
+      email_customer?: "false"
+    })
+
+    assert [subscription] = Ash.read!(Subscription, authorize?: false, load: [product_variant: :product])
+    assert subscription.product_variant.product.name == "Vasa Office"
+  end
+
+  test "marks what this customer and bouquet need, and shows each missing one beside its field", %{conn: conn} = ctx do
+    delivery = generate(fulfillment_option(fulfillment_method: :delivery, name: "Delivery"))
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
+
+    assert has_element?(view, "#form_customer_email[aria-required=true]")
+    assert has_element?(view, "#form_bouquet_name[aria-required=true]")
+    refute has_element?(view, "#form_delivery_address")
+
+    view |> form("#subscription-form", form: %{fulfillment_option_id: delivery.id}) |> render_change()
+    assert has_element?(view, "#form_delivery_address[aria-required=true]")
+
+    fill(view, ctx, %{product_variant_id: "", fulfillment_option_id: delivery.id})
+
+    assert has_element?(view, "#form_bouquet_name[aria-invalid=true]")
+    assert has_element?(view, "#form_bouquet_price[aria-invalid=true]")
+    refute render(view) =~ "must be present"
+    assert has_element?(view, "#form_delivery_address[aria-invalid=true]")
+  end
+
+  test "looks up the delivery address as the custom order form does", %{conn: conn} do
+    delivery = generate(fulfillment_option(fulfillment_method: :delivery, name: "Delivery", rate_type: :dynamic))
+
+    stub(Edenflowers.External.HereAPI.Mock, :geocode, fn _query ->
+      {:ok, {%{fi: "Kyrkvägen 5, Vasa", sv: "Kyrkvägen 5, Vasa"}, "63.09,21.61", "here:1"}}
+    end)
+
+    stub(Edenflowers.External.HereAPI.Mock, :route_distance, fn _position -> {:ok, 8_000} end)
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
+    view |> form("#subscription-form", form: %{fulfillment_option_id: delivery.id}) |> render_change()
+    view |> form("#subscription-form", form: %{delivery_address: "Kyrkvägen 5"}) |> render_change()
+    view |> element("#form_delivery_address") |> render_blur(%{"value" => "Kyrkvägen 5"})
+
+    assert render_async(view, 500) =~ "8.0 km"
+    assert has_element?(view, "#delivery-quote", "Delivering to Kyrkvägen 5, Vasa")
   end
 
   test "a missing fee is shown on the form", %{conn: conn} = ctx do

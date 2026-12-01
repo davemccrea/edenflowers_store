@@ -114,6 +114,42 @@ defmodule Edenflowers.Orders.InvoiceSubscriptionTest do
     refute ctx.product.id in Enum.map(Catalog.list_subscribable_products!(authorize?: false), & &1.id)
   end
 
+  test "Jennie makes its bouquet from a name, price and VAT rate, as a hidden product with no photo", ctx do
+    generate(product_category(slug: "bouquets"))
+    tax_rate = generate(tax_rate())
+
+    {:ok, subscription} =
+      create(ctx, %{
+        product_variant_id: nil,
+        bouquet_name: "Vasa Office",
+        bouquet_price: "65,00",
+        tax_rate_id: tax_rate.id
+      })
+
+    variant = Ash.get!(Catalog.ProductVariant, subscription.product_variant_id, load: :product, authorize?: false)
+    assert Decimal.equal?(variant.price, "65.00")
+
+    assert %{name: "Vasa Office", draft: true, subscribable: true, photo_slugs: [], tax_rate_id: tax_rate_id} =
+             variant.product
+
+    assert tax_rate_id == tax_rate.id
+  end
+
+  test "without an existing bouquet it needs the new one's name, price and VAT rate", ctx do
+    assert {:error, error} = create(ctx, %{product_variant_id: nil, bouquet_name: "Vasa Office"})
+    assert Exception.message(error) =~ "bouquet_price"
+  end
+
+  test "the set-up email goes as Jennie rewrote it", ctx do
+    {:ok, subscription} = create(ctx, %{email_customer?: true, subject: "Your weekly flowers"})
+
+    assert [%{args: %{"primary_key" => %{"id" => id}} = args}] = all_enqueued(worker: SendSubscriptionSetupEmail)
+    assert id == subscription.id
+    perform_job(SendSubscriptionSetupEmail, args)
+
+    assert_email_sent(subject: "Your weekly flowers")
+  end
+
   test "the set-up email goes only when Jennie ticks it", ctx do
     {:ok, _} = create(ctx)
     refute_enqueued(worker: SendSubscriptionSetupEmail)

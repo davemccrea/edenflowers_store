@@ -23,6 +23,26 @@ defmodule EdenflowersWeb.Store.ProductLiveTest do
     assert {:error, {:live_redirect, %{to: "/en/store"}}} = live(conn, ~p"/en/product/#{product.slug}")
   end
 
+  test "a hidden product with no photo, such as a business's own bouquet, sends an admin back to the store", %{
+    conn: conn
+  } do
+    product = generate(product(draft: true, photo_slugs: []))
+    generate(product_variant(product_id: product.id))
+
+    assert {:error, {:live_redirect, %{to: "/en/store"}}} =
+             live(log_in_admin(%{conn: conn}).conn, ~p"/en/product/#{product.slug}")
+  end
+
+  test "a hidden product opens only for an admin, so a business's bouquet can't be bought at its price", %{
+    conn: conn
+  } do
+    product = generate(product(draft: true, subscribable: true))
+    generate(product_variant(product_id: product.id))
+
+    assert_raise Ash.Error.Query.NotFound, fn -> live(conn, ~p"/en/product/#{product.slug}") end
+    assert {:ok, _view, _html} = live(log_in_admin(%{conn: conn}).conn, ~p"/en/product/#{product.slug}")
+  end
+
   test "removing the selected size keeps another size available to buy", %{conn: conn, order: order} do
     product = generate(product(draft: false))
     small = generate(product_variant(product_id: product.id, size: :small, price: "30.00"))

@@ -1,6 +1,7 @@
 defmodule Edenflowers.Orders.Subscription.Changes.SendSubscriptionSetupEmail do
   @moduledoc """
-  Emails the customer after a subscription is set up.
+  Emails the customer after a subscription is set up, with Jennie's rewrite of
+  it when she made one.
   """
 
   use Ash.Resource.Change
@@ -8,6 +9,7 @@ defmodule Edenflowers.Orders.Subscription.Changes.SendSubscriptionSetupEmail do
   require Logger
 
   alias Edenflowers.Email
+  alias Edenflowers.Email.Edits
   alias Edenflowers.Mailer
   alias Edenflowers.Translations
 
@@ -29,7 +31,9 @@ defmodule Edenflowers.Orders.Subscription.Changes.SendSubscriptionSetupEmail do
         )
         |> Translations.in_own_locale()
 
-      case subscription |> Email.subscription_set_up() |> Mailer.deliver() do
+      email = subscription |> Email.subscription_set_up() |> Edits.apply_to(Edits.from_changeset(changeset))
+
+      case Mailer.deliver(email) do
         {:ok, _result} ->
           Logger.info("Sent set-up email for subscription #{subscription.id}")
           Ash.Changeset.force_change_attribute(changeset, :setup_emailed_at, DateTime.utc_now())

@@ -9,7 +9,7 @@ defmodule Edenflowers.Pricing.TaxRateTest do
   test "a retired rate stays on what uses it but is no longer selectable" do
     retired = generate(tax_rate())
     current = generate(tax_rate())
-    product = generate(product(tax_rate_id: retired.id))
+    product = generate(product(tax_rate_id: retired.id, draft: false))
 
     Pricing.retire_tax_rate!(retired, authorize?: false)
 

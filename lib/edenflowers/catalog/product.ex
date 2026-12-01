@@ -13,6 +13,8 @@ defmodule Edenflowers.Catalog.Product do
     notifiers: [Ash.Notifier.PubSub],
     extensions: [AshTranslation.Resource]
 
+  require Ash.Query
+
   alias Edenflowers.Catalog.Changes
   alias Edenflowers.Catalog.Preparations
   alias Edenflowers.Catalog.Validations
@@ -38,9 +40,11 @@ defmodule Edenflowers.Catalog.Product do
     end
 
     attribute :photo_slugs, {:array, :string} do
-      description "In display order; the first is the main photo, see `main_photo_slug`."
+      description "In display order; the first is the main photo, see `main_photo_slug`. Only a draft may " <>
+                    "have none."
+
       allow_nil? false
-      constraints min_length: 1, max_length: 8
+      constraints max_length: 8
     end
 
     attribute :hidden_photo_slugs, {:array, :string} do
@@ -204,7 +208,13 @@ defmodule Edenflowers.Catalog.Product do
 
     read :for_product_page do
       description "A product with everything its page shows (sizes, category and photos) plus its tax rate. " <>
-                    "Unlike the store reads, drafts are not filtered out."
+                    "A draft opens only for an admin, who previews it; a business's hidden bouquet stays unseen."
+
+      prepare fn query, context ->
+        if match?(%{admin: true}, context.actor),
+          do: query,
+          else: Ash.Query.filter(query, draft == false)
+      end
 
       prepare build(
                 load: [
@@ -319,6 +329,7 @@ defmodule Edenflowers.Catalog.Product do
       argument :product_variants, {:array, :map}
 
       validate Validations.SizePhotosAreProducts
+      validate Validations.PhotoBeforePublishing
       change Changes.FitWreathChoices
 
       change {Edenflowers.Slug.SetSlug, @slug_options}
@@ -359,6 +370,7 @@ defmodule Edenflowers.Catalog.Product do
       require_atomic? false
 
       validate Validations.SizePhotosAreProducts
+      validate Validations.PhotoBeforePublishing
       change Changes.FitWreathChoices
 
       validate {Edenflowers.Orders.Validations.NotReferencedByCurrentSubscription,

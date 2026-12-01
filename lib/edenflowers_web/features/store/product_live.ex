@@ -28,8 +28,10 @@ defmodule EdenflowersWeb.Store.ProductLive do
 
   @impl true
   def mount(%{"slug" => slug} = params, _session, socket) do
-    case get_product!(slug) do
+    case get_product!(slug, socket.assigns.current_user) do
       %{product_variants: []} -> {:ok, push_navigate(socket, to: ~q"/#{language}/store")}
+      # Only a draft may have none, such as a business's own bouquet an admin opens.
+      %{photo_slugs: []} -> {:ok, push_navigate(socket, to: ~q"/#{language}/store")}
       product -> mount_product(product, params, socket)
     end
   end
@@ -556,7 +558,7 @@ defmodule EdenflowersWeb.Store.ProductLive do
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{topic: topic}, socket) do
     if topic == Events.topic(Events.product_variant_changed(socket.assigns.product.id)) do
-      {:ok, product} = Catalog.get_product_by_id(socket.assigns.product.id)
+      {:ok, product} = Catalog.get_product_by_id(socket.assigns.product.id, actor: socket.assigns.current_user)
 
       case product.product_variants do
         [] ->
@@ -585,8 +587,8 @@ defmodule EdenflowersWeb.Store.ProductLive do
     end
   end
 
-  defp get_product!(slug) do
-    case Catalog.get_product_by_slug(slug) do
+  defp get_product!(slug, actor) do
+    case Catalog.get_product_by_slug(slug, actor: actor) do
       {:ok, product} -> product
       {:error, _} -> raise Ash.Error.Query.NotFound, resource: Edenflowers.Catalog.Product
     end

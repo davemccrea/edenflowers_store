@@ -5,8 +5,6 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
   """
   use EdenflowersWeb, {:live_view, gettext_domain: "admin"}
 
-  require Logger
-
   import EdenflowersWeb.Admin.Components
   import EdenflowersWeb.Admin.Drawers
   import EdenflowersWeb.CardDrawer, only: [card_drawer: 1]
@@ -18,7 +16,6 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
   alias Edenflowers.Format
   alias Edenflowers.Fulfillment
   alias Edenflowers.Fulfillment.Availability
-  alias Edenflowers.Fulfillment.DeliveryError
   alias Edenflowers.Fulfillment.Fee
   alias Edenflowers.Orders
   alias Edenflowers.Orders.LineItem
@@ -26,6 +23,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
   alias Edenflowers.Pricing
   alias Edenflowers.Translations
   alias EdenflowersWeb.Admin.CustomerSearch
+  alias EdenflowersWeb.Admin.DeliveryQuote
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Layouts
 
@@ -250,7 +248,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
                     loading={match?(%{status: :loading}, @quote)}
                     confirmed={match?(%{status: :ok}, @quote)}
                   />
-                  <.delivery_quote quote={@quote} override={@form[:fulfillment_fee_override].value} />
+                  <DeliveryQuote.delivery_quote quote={@quote} override={@form[:fulfillment_fee_override].value} />
                 </div>
                 <div :if={@method == :delivery} class="sm:col-span-2">
                   <.input
@@ -541,33 +539,11 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
   end
 
   @impl true
-  def handle_async(:delivery_quote, {:ok, {address, option_id, {:ok, %{error: nil} = result}}}, socket) do
-    quote = %{
-      status: :ok,
-      address: address,
-      option_id: option_id,
-      geocoded_address: result.geocoded_address,
-      geocoded_address_sv: result.geocoded_address_sv,
-      fee: result.fulfillment_fee,
-      free_delivery_fee: result.free_delivery_fee,
-      distance: result.distance
-    }
-
-    {:noreply, put_delivery_quote(socket, quote)}
-  end
-
-  def handle_async(:delivery_quote, {:ok, {address, option_id, {:ok, %{error: reason}}}}, socket) do
-    quote = %{status: :error, address: address, option_id: option_id, message: DeliveryError.message(reason)}
-    {:noreply, put_delivery_quote(socket, quote)}
-  end
-
-  def handle_async(:delivery_quote, {:exit, {:shutdown, :cancel}}, socket), do: {:noreply, socket}
-
   def handle_async(:delivery_quote, result, socket) do
-    Logger.error("Delivery quote failed: #{inspect(result)}")
-    {address, option_id} = {socket.assigns.delivery_quote.address, socket.assigns.delivery_quote.option_id}
-    quote = %{status: :error, address: address, option_id: option_id, message: DeliveryError.message(:unknown)}
-    {:noreply, put_delivery_quote(socket, quote)}
+    case DeliveryQuote.result(result, socket.assigns.delivery_quote) do
+      :cancelled -> {:noreply, socket}
+      quote -> {:noreply, put_delivery_quote(socket, quote)}
+    end
   end
 
   defp load(%{"id" => id}, actor) do
@@ -730,27 +706,8 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
     end
   end
 
-  # Priced as soon as the address is typed, so Jennie can tell a caller what
-  # delivery costs. Saving prices it again: this quote is only for her to read.
-  defp quote_delivery(socket, address, option_id) do
-    address = String.trim(address || "")
-
-    cond do
-      address == "" or is_nil(option_id) ->
-        put_delivery_quote(socket, nil)
-
-      quoted?(socket.assigns.delivery_quote, address, option_id) ->
-        socket
-
-      true ->
-        # Reusing the task name ignores earlier results, so only the latest lookup updates the quote.
-        socket
-        |> put_delivery_quote(%{status: :loading, address: address, option_id: option_id})
-        |> start_async(:delivery_quote, fn ->
-          {address, option_id, Fulfillment.calculate_delivery(address, option_id, authorize?: false)}
-        end)
-    end
-  end
+  defp quote_delivery(socket, address, option_id),
+    do: DeliveryQuote.request(socket, address, option_id, &put_delivery_quote/2)
 
   defp requote_for_new_option(socket) do
     if selected_method(socket.assigns.form, socket.assigns.fulfillment_options, socket.assigns.order) == :delivery do
@@ -759,9 +716,6 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
       put_delivery_quote(socket, nil)
     end
   end
-
-  defp quoted?(%{address: address, option_id: option_id}, address, option_id), do: true
-  defp quoted?(_quote, _address, _option_id), do: false
 
   defp current_option_id(%{form: form, order: order}) do
     form[:fulfillment_option_id].value || (order && order.fulfillment_option_id)
@@ -852,11 +806,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
 
   defp lines_in_order(lines), do: lines
 
-  # Ignore a quote if the form's address or fulfillment option has changed since it was calculated.
-  defp current_quote(quote, form, option_id) do
-    address = String.trim(form[:delivery_address].value || "")
-    if quoted?(quote, address, option_id), do: quote
-  end
+  defp current_quote(quote, form, option_id), do: DeliveryQuote.current(quote, form[:delivery_address].value, option_id)
 
   defp saved_message(:new), do: ~t"Order placed."
   defp saved_message(_mode), do: ~t"Order updated."
@@ -911,28 +861,6 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
 
   defp tax_rate_options(tax_rates) do
     Enum.map(tax_rates, &{"#{&1.name} (#{Format.percentage(&1.percentage, Format.locale())})", &1.id})
-  end
-
-  attr :quote, :map, default: nil
-  attr :override, :any, default: nil
-
-  defp delivery_quote(assigns) do
-    ~H"""
-    <div aria-live="polite">
-      <div :if={match?(%{status: :ok}, @quote)} id="delivery-quote" class="text-base-content/75 mt-1.5 text-sm">
-        <p :if={@quote.geocoded_address}>
-          {~t"Delivering to #{address = @quote.geocoded_address_sv || @quote.geocoded_address}"}
-        </p>
-        <p>
-          {Format.currency(@quote.fee, Format.locale())} ({Format.distance(@quote.distance, Format.locale())})
-          <span :if={@override not in [nil, ""]}>· {~t"your own fee replaces this"}</span>
-        </p>
-      </div>
-      <p :if={match?(%{status: :error}, @quote)} id="delivery-quote" class="text-warning-content mt-1.5 text-sm">
-        {@quote.message}. {~t"You can still set your own fee."}
-      </p>
-    </div>
-    """
   end
 
   attr :line, Phoenix.HTML.Form, required: true

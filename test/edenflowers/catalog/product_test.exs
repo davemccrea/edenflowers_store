@@ -165,10 +165,16 @@ defmodule Edenflowers.Catalog.ProductTest do
   end
 
   describe "a product's photos" do
-    test "must number 1 to 8" do
+    test "only a draft may have none" do
+      draft = generate(product(draft: true, photo_slugs: []))
+
+      assert {:error, %Ash.Error.Invalid{errors: [%{field: :photo_slugs}]}} = update(draft, %{draft: false})
+    end
+
+    test "a published one must have 1 to 8" do
       for photo_slugs <- [[], Enum.map(1..9, &"#{&1}.jpg")] do
         assert {:error, %Ash.Error.Invalid{errors: [%{field: :photo_slugs}]}} =
-                 update(generate(product()), %{photo_slugs: photo_slugs})
+                 update(generate(product(draft: false)), %{photo_slugs: photo_slugs})
       end
     end
 
