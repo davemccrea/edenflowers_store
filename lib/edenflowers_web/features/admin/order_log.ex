@@ -134,6 +134,8 @@ defmodule EdenflowersWeb.Admin.OrderLog do
   defp title(%{version_action_name: action}) when action in [:finalize_checkout, :place_paid_by_voucher],
     do: ~t"Placed online"
 
+  defp title(%{version_action_name: :create_occurrence}), do: ~t"Created for its subscription"
+  defp title(%{version_action_name: :place_invoiced_occurrence}), do: ~t"Placed, to be invoiced"
   defp title(%{version_action_name: :place_unpaid_occurrence}), do: ~t"Placed, but the saved card was refused"
   defp title(%{version_action_name: :update_florist_note}), do: ~t"Florist note changed"
 
@@ -171,7 +173,8 @@ defmodule EdenflowersWeb.Admin.OrderLog do
   defp title(%{version_action_name: :record_order_details_email_failure}), do: ~t"Order details failed"
   defp title(%{version_action_name: :record_order_updated_email_failure}), do: ~t"Updated order failed"
   defp title(%{version_action_name: :record_payment_failed_email_failure}), do: ~t"Payment needed failed"
-  defp title(%{version_action_name: other}), do: to_string(other)
+  # Never show Jennie an action's code name.
+  defp title(_version), do: ~t"Changed"
 
   # A creation's fields are the whole order, already on the page; its items show.
   defp field_details(%{version_action_type: :create}, _locale), do: []

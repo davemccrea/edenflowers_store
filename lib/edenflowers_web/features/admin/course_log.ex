@@ -48,7 +48,8 @@ defmodule EdenflowersWeb.Admin.CourseLog do
   defp title(%{version_action_name: :send_reminder_email}), do: ~t"Course reminder emailed"
   defp title(%{version_action_name: :remove_seat}), do: ~t"Seat removed"
   defp title(%{version_action_name: :cancel}), do: ~t"Cancelled"
-  defp title(%{version_action_name: other}), do: to_string(other)
+  # Never show Jennie an action's code name.
+  defp title(_version), do: ~t"Changed"
 
   defp details(%{version_action_name: :cancel} = version) do
     reason = version.changes["cancellation_reason"]

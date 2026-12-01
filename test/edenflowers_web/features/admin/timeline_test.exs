@@ -4,6 +4,7 @@ defmodule EdenflowersWeb.Admin.TimelineTest do
   import Phoenix.LiveViewTest
 
   alias EdenflowersWeb.Admin.Components
+  alias EdenflowersWeb.Admin.CourseLog
   alias EdenflowersWeb.Admin.OrderLog
   alias EdenflowersWeb.Admin.SubscriptionLog
 
@@ -55,7 +56,10 @@ defmodule EdenflowersWeb.Admin.TimelineTest do
            "Left at the door email sent, with photo"},
           {:send_fulfillment_email, %{fulfillment_email: "delivered"}, %{}, "Delivered email sent"},
           {:send_fulfillment_email, %{}, %{}, "Fulfillment confirmation emailed"},
-          {:place_paid_by_voucher, %{}, %{}, "Placed online"}
+          {:place_paid_by_voucher, %{}, %{}, "Placed online"},
+          {:create_occurrence, %{}, %{origin: :subscription}, "Created for its subscription"},
+          {:place_invoiced_occurrence, %{}, %{origin: :subscription}, "Placed, to be invoiced"},
+          {:some_future_action, %{}, %{}, "Changed"}
         ] do
       version =
         Map.merge(
@@ -72,6 +76,53 @@ defmodule EdenflowersWeb.Admin.TimelineTest do
 
       assert [%{title: ^title}] = OrderLog.entries([version], [], "en-GB", order)
     end
+  end
+
+  test "every action a history records has its own title" do
+    entry = fn log, action ->
+      version = %{
+        id: "event",
+        version_action_name: action,
+        version_action_type: :update,
+        version_inserted_at: ~U[2020-11-01 12:00:00Z],
+        # The subscription log hides routine occurrences, keeping only refused ones.
+        changes: %{"state" => "payment_failed"},
+        items: nil,
+        pass_it_on_card: "ABC"
+      }
+
+      [%{title: title}] =
+        case log do
+          :order -> OrderLog.entries([version], [], "en-GB")
+          :subscription -> SubscriptionLog.entries([version], %{}, "en-GB")
+          :course -> CourseLog.entries([%{name: "Ada", paper_trail_versions: [version], payments: []}], "en-GB")
+        end
+
+      title
+    end
+
+    # on_actions filters only updates: every create is versioned unless ignored.
+    versioned = fn resource ->
+      creates = for %{type: :create, name: name} <- Ash.Resource.Info.actions(resource), do: name
+
+      (AshPaperTrail.Resource.Info.on_actions(resource) ++ creates) --
+        AshPaperTrail.Resource.Info.ignore_actions(resource)
+    end
+
+    untitled =
+      for {log, resource} <- [
+            order: Edenflowers.Orders.Order,
+            subscription: Edenflowers.Orders.Subscription,
+            course: Edenflowers.Courses.CourseRegistration
+          ],
+          action <- versioned.(resource),
+          # A subscription's own Change action is titled "Changed".
+          {log, action} != {:subscription, :change},
+          title = entry.(log, action),
+          title in ["Changed", to_string(action)] or title =~ "Changed ·",
+          do: {resource, action}
+
+    assert untitled == []
   end
 
   test "only a refused subscription occurrence survives filtering and carries a warning" do
