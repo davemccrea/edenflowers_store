@@ -374,6 +374,8 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
            )},
           {"refund", "hero-arrow-uturn-left", ~t"To refund", to_refund},
           {"payment-overdue", "hero-banknotes", ~t"Payment overdue", payment_overdue},
+          {"unpaid-expenses", "hero-receipt-percent", ~t"Unpaid expenses",
+           Enum.map(Expenses.list_unpaid_expenses!(actor: actor), &unpaid_expense_row(&1, socket.assigns.locale))},
           {"missing-receipts", "hero-document-magnifying-glass", ~t"Bank payments without a receipt",
            Enum.map(Bank.bank_payments_missing_receipt!(actor: actor), &missing_receipt_row(&1, socket.assigns.locale))}
         ],
@@ -468,6 +470,17 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
       what: Format.date(payment.booked_on, locale),
       amount: payment.amount,
       href: ~p"/admin/expenses?#{[payment: payment.id]}" <> "#bank-payment-#{payment.id}"
+    }
+  end
+
+  # A note rather than an amount: expenses can be in other currencies, so the group shows no euro total.
+  defp unpaid_expense_row(expense, locale) do
+    %{
+      id: expense.id,
+      who: expense.vendor_name || ~t"Unknown vendor",
+      what: if(expense.due_on, do: ~t"Due #{date = Format.date(expense.due_on, locale)}"),
+      note: Format.currency_in(expense.total_amount, expense.currency, locale),
+      href: ~p"/admin/expenses/#{expense.id}"
     }
   end
 

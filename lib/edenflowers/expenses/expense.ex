@@ -509,6 +509,14 @@ defmodule Edenflowers.Expenses.Expense do
       change Changes.ForgetBankPayment
     end
 
+    read :unpaid do
+      description "Expenses neither paid nor scheduled in Jennie's bank, for the overview's Needs attention. " <>
+                    "Soonest due first; those with no due date last."
+
+      filter expr(is_nil(paid_on))
+      prepare build(sort: [due_on: :asc_nils_last, date: :asc_nils_last])
+    end
+
     read :unpaid_at do
       description "The expenses Jennie still owed at the end of a day, for the payables list in the accountant's " <>
                     "monthly report: dated by then and not paid by then. A scheduled payment counts as unpaid " <>

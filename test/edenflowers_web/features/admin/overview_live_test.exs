@@ -324,6 +324,29 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       assert has_element?(view, ~s|#attention-missing-receipts a[href="#{href}"]|, "Kahvila")
     end
 
+    test "lists unpaid expenses, but not scheduled or paid ones", %{conn: conn} do
+      today = Edenflowers.ShopTime.today()
+
+      seed =
+        &Ash.Seed.seed!(
+          Edenflowers.Expenses.Expense,
+          Map.merge(
+            %{currency: :eur, total_amount: Decimal.new("80.00"), processed_at: DateTime.utc_now(), sure: true},
+            &1
+          )
+        )
+
+      unpaid = seed.(%{document_id: "unpaid", vendor_name: "Blomsterhallen", due_on: Date.add(today, 5)})
+      seed.(%{document_id: "scheduled", vendor_name: "Scheduled Oy", paid_on: Date.add(today, 3)})
+      seed.(%{document_id: "paid", vendor_name: "Paid Oy", paid_on: today})
+
+      {:ok, view, _html} = live(conn, ~p"/admin")
+
+      assert has_element?(view, "#attention-unpaid-expenses summary .badge", "1")
+      assert has_element?(view, ~s|#attention-unpaid-expenses a[href="/admin/expenses/#{unpaid.id}"]|, "Blomsterhallen")
+      refute has_element?(view, "#attention-unpaid-expenses", "Scheduled Oy")
+    end
+
     test "is hidden when nothing needs Jennie", %{conn: conn} do
       placed_order(paid: true, fulfillment_status: :fulfilled)
 
@@ -612,7 +635,8 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       total_amount: Decimal.new(amount),
       currency: currency,
       sure: true,
-      processed_at: DateTime.utc_now()
+      processed_at: DateTime.utc_now(),
+      sure: true
     })
   end
 
