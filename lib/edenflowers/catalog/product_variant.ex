@@ -158,6 +158,18 @@ defmodule Edenflowers.Catalog.ProductVariant do
       end
     end
 
+    read :invoice_subscription_bouquets do
+      description "The sizes Jennie can make an invoice Subscription's bouquet: those of draft subscribable " <>
+                    "products, which she makes per business and the store never shows."
+
+      filter expr(product.subscribable == true and product.draft == true)
+      prepare build(load: [:product])
+
+      prepare fn query, _context ->
+        Ash.Query.sort(query, [{Ash.Sort.expr_sort(product.name, :string), :asc}], prepend?: true)
+      end
+    end
+
     read :subscription_sizes do
       description "The sizes a Subscription can switch to. Its current size stays on offer even once it's a draft, " <>
                     "so the customer can keep it."

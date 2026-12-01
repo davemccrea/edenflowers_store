@@ -204,6 +204,7 @@ defmodule EdenflowersWeb.Router do
       live "/customers", CustomersLive
       live "/customers/:id", CustomerDetailLive
       live "/subscriptions", SubscriptionsLive
+      live "/subscriptions/new", SubscriptionFormLive
       live "/subscriptions/:id", SubscriptionDetailLive
       live "/fulfillments", FulfillmentsLive, :index
       live "/fulfillments/:id", FulfillmentsLive, :edit

@@ -53,7 +53,9 @@ defmodule Edenflowers.Orders.Order.Occurrences do
         :delivery_instructions,
         :fulfillment_option_id,
         :fulfillment_date,
-        :gift_voucher_id
+        :gift_voucher_id,
+        :fulfillment_fee_override,
+        :payment_terms
       ]
 
       argument :product_variant_id, :uuid, allow_nil?: false
@@ -72,6 +74,19 @@ defmodule Edenflowers.Orders.Order.Occurrences do
                  {:ok, order}
                end
              end)
+    end
+
+    # Nothing is charged: Jennie bills it on an Invoice when she chooses.
+    update :place_invoiced_occurrence do
+      description "Places an invoice subscription's Occurrence on invoice terms, uncharged and without emailing " <>
+                    "the customer, and notifies the shop."
+
+      change transition_state(:placed)
+      change set_attribute(:ordered_at, &DateTime.utc_now/0)
+      change atomic_set(:order_reference, expr(fragment("nextval('reference_seq')::text")))
+      change Changes.SnapshotVatBreakdown
+      change NotifyShop
+      require_atomic? false
     end
 
     update :start_subscription do

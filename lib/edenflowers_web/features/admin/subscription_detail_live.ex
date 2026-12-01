@@ -251,7 +251,14 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
               </.person_block>
             </.widget>
 
-            <.widget id="subscription-card" title={~t"Card on file"}>
+            <.widget :if={@subscription.paid_by_invoice?} id="subscription-invoice" title={~t"Paid by invoice"}>
+              <p class="text-sm">
+                {~t"Fee per order"}:
+                <span class="tabular-nums">{Format.currency(@subscription.fulfillment_fee_override, @locale)}</span>
+              </p>
+            </.widget>
+
+            <.widget :if={!@subscription.paid_by_invoice?} id="subscription-card" title={~t"Card on file"}>
               <p :if={@subscription.card_brand} class="text-sm"><Fields.saved_card card={@subscription} /></p>
               <.blank :if={is_nil(@subscription.card_brand)} />
             </.widget>
@@ -312,6 +319,14 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
               label={~t"Delivery day"}
               options={@day_options}
               class="select w-full"
+            />
+            <.input
+              :if={@subscription.paid_by_invoice?}
+              field={@change_form[:fulfillment_fee_override]}
+              type="text"
+              inputmode="decimal"
+              label={~t"Fee per order"}
+              class="input w-full"
             />
           </.drawer_body>
           <.drawer_footer>
@@ -388,7 +403,8 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
         params: %{
           "product_variant_id" => subscription.product_variant_id,
           "interval_weeks" => subscription.interval_weeks,
-          "delivery_day" => subscription.delivery_day
+          "delivery_day" => subscription.delivery_day,
+          "fulfillment_fee_override" => subscription.fulfillment_fee_override
         }
       )
       |> to_form()
@@ -399,8 +415,9 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
         {"#{variant_size_label(variant.size)} · #{Format.currency(price, locale)}", variant.id}
       end
 
+    # Jennie may move it to any weekday, not only those the shop calendar opens.
     day_options =
-      for day <- subscription.delivery_days do
+      for day <- Edenflowers.Fulfillment.Weekday.all() do
         {String.capitalize(Format.weekday_name(day, locale)), day}
       end
 
@@ -506,7 +523,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
         :fulfillment_option,
         :next_delivery_date,
         :closed_delivery_dates,
-        :delivery_days,
+        :paid_by_invoice?,
         :fee_per_order,
         :plan_changeable?,
         :pausable?,

@@ -2,7 +2,9 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
   @moduledoc """
   Turns the Subscription's next date into an Occurrence for that date: an
   ordinary Online Order, charged to the saved card and placed by
-  `Payments.complete/1`, as a checkout payment is. The shop calendar doesn't
+  `Payments.complete/1`, as a checkout payment is. An invoice subscription's
+  Occurrence is instead placed uncharged on invoice terms at Jennie's fee, for
+  her to bill on an Invoice. The shop calendar doesn't
   move it; Jennie delivers it anyway or moves the order to another day
   (`:delivering_on_closed_days`). The Subscription's Gift voucher pays first,
   so the card is charged only for the rest, and not at all when the voucher
@@ -73,6 +75,8 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
 
   defp deliver(subscription, date) do
     case find_occurrence(subscription, date) do
+      # An invoice Occurrence is placed unpaid on purpose.
+      {:ok, %Order{state: :placed, payment_terms: :invoice}} -> :ok
       {:ok, %Order{state: :placed, unpaid?: true}} -> :payment_failed
       {:ok, %Order{state: :placed}} -> :ok
       {:ok, %Order{} = order} -> pay(order, subscription)
@@ -121,11 +125,17 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
         delivery_instructions: subscription.delivery_instructions,
         fulfillment_option_id: subscription.fulfillment_option_id,
         fulfillment_date: date,
-        gift_voucher_id: subscription.gift_voucher_id
+        gift_voucher_id: subscription.gift_voucher_id,
+        fulfillment_fee_override: subscription.fulfillment_fee_override,
+        payment_terms: if(subscription.payment_method == :invoice, do: :invoice)
       },
       load: [:stripe_amount],
       actor: system_actor()
     )
+  end
+
+  defp pay(order, %{payment_method: :invoice}) do
+    with {:ok, _order} <- Orders.place_invoiced_occurrence(order, actor: system_actor()), do: :ok
   end
 
   defp pay(%Order{payment_intent_id: nil} = order, subscription) do

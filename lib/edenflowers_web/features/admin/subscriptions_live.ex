@@ -11,6 +11,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
   alias Edenflowers.Events
   alias Edenflowers.Format
   alias Edenflowers.Orders.Subscription
+  alias Edenflowers.Translations
   alias EdenflowersWeb.Admin.DefaultTableView
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Checkout.Fields
@@ -39,7 +40,13 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
     ~H"""
     <Layouts.admin flash={@flash} current_path={@current_path} current_user={@current_user}>
       <.admin_page>
-        <.admin_page_header title={~t"Subscriptions"} />
+        <.admin_page_header title={~t"Subscriptions"}>
+          <:actions>
+            <.button navigate={~p"/admin/subscriptions/new"} variant="primary" size="sm">
+              <.icon name="hero-plus" class="h-4 w-4" /> {~t"New subscription"}
+            </.button>
+          </:actions>
+        </.admin_page_header>
 
         <Cinder.collection
           id="subscriptions-table"
@@ -70,7 +77,10 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
             <span class="text-base-content/75">{subscription.user.email}</span>
           </:col>
           <:col :let={subscription} field="product_variant.size_rank" sort label={~t"Size"} class="max-sm:hidden">
-            {variant_size_label(subscription.product_variant.size)}
+            <%!-- An invoice subscription's bouquet has one size, so its product says more. --%>
+            {if subscription.paid_by_invoice?,
+              do: Translations.translate(subscription.product_variant.product).name,
+              else: variant_size_label(subscription.product_variant.size)}
           </:col>
           <:col :let={subscription} field="interval_weeks" sort label={~t"Interval"} class="max-sm:hidden">
             {Fields.interval_label(subscription.interval_weeks)}

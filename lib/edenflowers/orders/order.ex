@@ -88,7 +88,8 @@ defmodule Edenflowers.Orders.Order do
     end
 
     attribute :payment_terms, __MODULE__.Types.PaymentTerms do
-      description "How a custom order's customer will pay, as Jennie chose when placing it. Custom orders only."
+      description "How a custom order's customer will pay, as Jennie chose when placing it, or :invoice on an " <>
+                    "invoice subscription's Occurrence. Nil on other orders."
     end
 
     # Step 1 - Your Details
@@ -527,14 +528,16 @@ defmodule Edenflowers.Orders.Order do
               :boolean,
               fn records, _context ->
                 Enum.map(records, fn record ->
-                  record.state == :placed and record.origin == :custom and record.payment_terms == :invoice and
+                  record.state == :placed and record.origin in [:custom, :subscription] and
+                    record.payment_terms == :invoice and
                     Decimal.equal?(record.amount_held, 0) and Decimal.positive?(record.balance) and
                     not record.invoiced?
                 end)
               end do
       load [:state, :origin, :payment_terms, :amount_held, :balance, :invoiced?]
 
-      description "Whether Jennie can invoice it: a Custom Order on invoice terms with nothing paid, a Balance " <>
+      description "Whether Jennie can invoice it: a Custom Order or invoice subscription's Occurrence on invoice " <>
+                    "terms with nothing paid, a Balance " <>
                     "to collect and no invoice already covering it. A cancelled one is invoiced for its " <>
                     "cancellation charge. The admin offers Create invoice from it and issuing a linked invoice " <>
                     "checks it again."
@@ -1077,6 +1080,7 @@ defmodule Edenflowers.Orders.Order do
       transition(:finalize_checkout, from: @checkout_states, to: :placed)
       transition(:place_paid_by_voucher, from: :payment, to: :placed)
       transition(:place_unpaid_occurrence, from: :payment, to: :placed)
+      transition(:place_invoiced_occurrence, from: :payment, to: :placed)
 
       transition(:return_to_contact_details, from: [:gift_options, :delivery, :payment], to: :contact_details)
       transition(:return_to_gift_options, from: [:delivery, :payment], to: :gift_options)
@@ -1113,6 +1117,7 @@ defmodule Edenflowers.Orders.Order do
                      :place_paid_by_voucher,
                      :create_occurrence,
                      :place_unpaid_occurrence,
+                     :place_invoiced_occurrence,
                      :start_subscription,
                      :mark_payment_cancelled,
                      :send_receipt_email,
@@ -1270,6 +1275,7 @@ defmodule Edenflowers.Orders.Order do
       :finalize_checkout,
       :place_paid_by_voucher,
       :place_unpaid_occurrence,
+      :place_invoiced_occurrence,
       :place_custom,
       :edit,
       :update_florist_note,

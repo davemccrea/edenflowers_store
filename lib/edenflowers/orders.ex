@@ -75,6 +75,7 @@ defmodule Edenflowers.Orders do
       define :create_occurrence, action: :create_occurrence
       define :get_occurrence, action: :read, get_by_identity: :unique_occurrence
       define :place_unpaid_occurrence, action: :place_unpaid_occurrence
+      define :place_invoiced_occurrence, action: :place_invoiced_occurrence
 
       # Admin
       define :mark_order_ready, action: :mark_ready
@@ -127,6 +128,7 @@ defmodule Edenflowers.Orders do
 
     resource Edenflowers.Orders.Subscription do
       define :activate_subscription, action: :activate
+      define :create_invoiced_subscription, action: :create_invoiced
       define :reactivate_subscription, action: :reactivate
       define :get_subscription, action: :read, get_by: [:id]
       define :list_my_subscriptions, action: :mine
@@ -138,6 +140,7 @@ defmodule Edenflowers.Orders do
       define :resume_subscription, action: :resume
       define :cancel_subscription, action: :cancel
       define :change_subscription, action: :change
+      define :change_subscription_delivery_details, action: :change_delivery_details
       define :replace_subscription_card, action: :replace_card, args: [:stripe_payment_method_id]
     end
 

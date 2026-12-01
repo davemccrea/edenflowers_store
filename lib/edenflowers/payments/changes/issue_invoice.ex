@@ -19,12 +19,12 @@ defmodule Edenflowers.Payments.Changes.IssueInvoice do
   require Ash.Query
 
   alias Edenflowers.Format
+  alias Edenflowers.Orders.Calculations.Vat
   alias Edenflowers.Orders.Order
+  alias Edenflowers.Payments.Changes.PrefillFromOrders
   alias Edenflowers.Payments.Invoice
   alias Edenflowers.Payments.InvoiceFinancials
   alias Edenflowers.Payments.InvoiceOrder
-  alias Edenflowers.Orders.Calculations.Vat
-  alias Edenflowers.Payments.Changes.PrefillFromOrders
   alias Edenflowers.Payments.NumberSeries
   alias Edenflowers.Payments.ReferenceNumber
   alias Edenflowers.Payments.Validations.Issuable

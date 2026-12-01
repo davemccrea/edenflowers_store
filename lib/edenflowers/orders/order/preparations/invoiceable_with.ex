@@ -15,7 +15,9 @@ defmodule Edenflowers.Orders.Order.Preparations.InvoiceableWith do
     id = Ash.Query.get_argument(query, :order_id)
 
     query
-    |> Ash.Query.filter(id != ^id and state == :placed and origin == :custom and payment_terms == :invoice)
+    |> Ash.Query.filter(
+      id != ^id and state == :placed and origin in [:custom, :subscription] and payment_terms == :invoice
+    )
     |> same_buyer(Ash.get!(Order, id, authorize?: false))
     |> Ash.Query.sort(fulfillment_date: :asc, order_reference: :asc)
     |> Ash.Query.load(:balance)

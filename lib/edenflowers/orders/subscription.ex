@@ -134,11 +134,28 @@ defmodule Edenflowers.Orders.Subscription do
     attribute :card_message, :string
     attribute :locale, :string, allow_nil?: false
 
-    attribute :stripe_customer_id, :string, allow_nil?: false
+    attribute :payment_method, :atom do
+      description "How its Occurrences are paid: :card, charged to the saved card, for one started at checkout; " <>
+                    ":invoice, placed uncharged on invoice terms, for one Jennie sets up for a business."
+
+      constraints one_of: [:card, :invoice]
+      allow_nil? false
+      default :card
+    end
+
+    # Card subscriptions only.
+    attribute :stripe_customer_id, :string
 
     attribute :stripe_payment_method_id, :string do
-      description "The saved card each Occurrence is charged to, off session. replace_card swaps it."
-      allow_nil? false
+      description "The saved card each Occurrence is charged to, off session. replace_card swaps it. Card " <>
+                    "subscriptions only."
+    end
+
+    attribute :fulfillment_fee_override, Edenflowers.Types.Price do
+      description "An invoice subscription's delivery or pickup fee as Jennie set it (may be 0), copied onto each " <>
+                    "Occurrence. Nil on a card subscription, whose fee is priced from the address."
+
+      constraints min: 0
     end
 
     # Shown to the customer only; Stripe holds the card.
@@ -208,6 +225,10 @@ defmodule Edenflowers.Orders.Subscription do
               {Edenflowers.Calculations.Rank, field: :state, order: [:active, :payment_failed, :paused, :cancelled]} do
       description "Its state's place in the state machine's order, as the admin status filter lists them: " <>
                     "what the admin tables sort it by."
+    end
+
+    calculate :paid_by_invoice?, :boolean, expr(payment_method == :invoice) do
+      description "Whether Jennie set it up for a business to pay by invoice, with no saved card."
     end
 
     calculate :cancelled?, :boolean, expr(state == :cancelled) do
@@ -373,7 +394,7 @@ defmodule Edenflowers.Orders.Subscription do
     end
   end
 
-  # Created only once the first order is paid, so it starts active.
+  # Created once the first order is paid, or by Jennie, so it starts active.
   state_machine do
     initial_states([:active])
     default_initial_state(:active)
@@ -395,7 +416,11 @@ defmodule Edenflowers.Orders.Subscription do
     read :admin_list do
       description "Every subscription for the admin list, paginated, soonest next delivery first."
       pagination offset?: true, keyset?: true, countable: true, required?: false
-      prepare build(sort: [next_fulfillment_date: :asc], load: [:next_delivery_date, :user, :product_variant])
+
+      prepare build(
+                sort: [next_fulfillment_date: :asc],
+                load: [:next_delivery_date, :user, :paid_by_invoice?, product_variant: :product]
+              )
     end
 
     read :search do
@@ -407,7 +432,11 @@ defmodule Edenflowers.Orders.Subscription do
       filter expr(matches?(term: ^arg(:term)))
 
       prepare Edenflowers.Preparations.RankByMatch
-      prepare build(sort: [next_fulfillment_date: :asc], load: [:user, :product_variant, :next_delivery_date])
+
+      prepare build(
+                sort: [next_fulfillment_date: :asc],
+                load: [:user, :next_delivery_date, :paid_by_invoice?, product_variant: :product]
+              )
     end
 
     read :delivering_on_closed_days do
@@ -449,6 +478,7 @@ defmodule Edenflowers.Orders.Subscription do
       prepare build(
                 sort: [cancelled?: :asc, inserted_at: :asc],
                 load: [
+                  :paid_by_invoice?,
                   :changes_closed?,
                   :changeable?,
                   :charged_on,
@@ -497,6 +527,52 @@ defmodule Edenflowers.Orders.Subscription do
       change Changes.SnapshotCard
       change run_oban_trigger(:send_setup_email)
       change NotifyShop
+    end
+
+    create :create_invoiced do
+      description "Jennie sets up a Subscription for a business to pay by invoice: its bouquet a subscribable " <>
+                    "product's size, her own fee, and the first delivery on any date from today, on any weekday. " <>
+                    "Emails the customer that it is set up only when `email_customer?`."
+
+      accept [
+        :product_variant_id,
+        :interval_weeks,
+        :next_fulfillment_date,
+        :fulfillment_option_id,
+        :fulfillment_fee_override,
+        :customer_phone_number,
+        :recipient_name,
+        :recipient_phone_number,
+        :delivery_address,
+        :delivery_instructions,
+        :locale
+      ]
+
+      argument :customer_id, :uuid, description: "The customer account Jennie picked, if she picked one."
+
+      argument :customer_email, :ci_string,
+        description: "The customer's email: a new customer's account is made or found by it."
+
+      argument :customer_name, :string, description: "A new customer's name, with customer_email."
+
+      argument :email_customer?, :boolean,
+        default: false,
+        description: "Whether to email the customer that it is set up."
+
+      validate present(:customer_email), where: [argument_equals(:customer_id, nil)]
+      validate present([:next_fulfillment_date, :fulfillment_fee_override])
+
+      validate compare(:next_fulfillment_date, greater_than_or_equal_to: &Edenflowers.ShopTime.today/0),
+        message: "can't be in the past"
+
+      validate attribute_in(:interval_weeks, @intervals)
+      validate attribute_in(:locale, Edenflowers.Locales.all())
+      validate Validations.SubscribableVariant
+      validate Validations.DeliveryAddress
+      change set_attribute(:payment_method, :invoice)
+      change Changes.DeliveryDayFromNextDate
+      change Changes.UpsertCustomer
+      change run_oban_trigger(:send_setup_email), where: [argument_equals(:email_customer?, true)]
     end
 
     update :send_cancelled_email do
@@ -604,15 +680,30 @@ defmodule Edenflowers.Orders.Subscription do
     # delivery day also moves that next date; see Reschedule.
     update :change do
       description "Changes the size, interval or delivery day from the next Occurrence on, moving the next date " <>
-                    "to fit. A customer can only before the Change deadline; Jennie can anytime."
+                    "to fit, and Jennie an invoice subscription's fee. A customer can only before the Change " <>
+                    "deadline, to one of its delivery_days; Jennie can anytime, to any weekday."
 
-      accept [:product_variant_id, :interval_weeks, :delivery_day]
+      accept [:product_variant_id, :interval_weeks, :delivery_day, :fulfillment_fee_override]
       validate {Holds, calculation: :plan_changeable?, message: "can't be changed"}
       validate attribute_in(:interval_weeks, @intervals)
       validate Validations.SubscriptionVariant
       validate Validations.SubscriptionDeliveryDay
       validate Validations.SubscriptionChangesOpen
       change Changes.Reschedule
+      require_atomic? false
+    end
+
+    update :change_delivery_details do
+      description "Changes where an invoice subscription delivers and how, from the next Occurrence on. A " <>
+                    "customer can only before the Change deadline; Jennie can anytime. A card subscription's fee " <>
+                    "is priced from its first order's address, so only an invoice one can move."
+
+      accept [:delivery_address, :delivery_instructions]
+      validate {Holds, calculation: :plan_changeable?, message: "can't be changed"}
+      validate attribute_equals(:payment_method, :invoice), message: "is priced from its first order's address"
+      validate present(:delivery_address), where: [changing(:delivery_address)]
+      validate Validations.SubscriptionChangesOpen
+      validate Validations.DeliverableAddress, where: [attribute_equals(:payment_method, :invoice)]
       require_atomic? false
     end
 
@@ -627,6 +718,7 @@ defmodule Edenflowers.Orders.Subscription do
         description: "The payment method the succeeded SetupIntent saved."
 
       validate attribute_does_not_equal(:state, :cancelled)
+      validate attribute_equals(:payment_method, :card), message: "is paid by invoice, with no card"
       change set_attribute(:stripe_payment_method_id, arg(:stripe_payment_method_id))
       change Changes.SnapshotCard
 
@@ -658,6 +750,14 @@ defmodule Edenflowers.Orders.Subscription do
     end
   end
 
+  validations do
+    validate present([:stripe_customer_id, :stripe_payment_method_id]),
+      where: [attribute_equals(:payment_method, :card)]
+
+    validate present(:fulfillment_fee_override), where: [attribute_equals(:payment_method, :invoice)]
+    validate absent(:fulfillment_fee_override), where: [attribute_equals(:payment_method, :card)]
+  end
+
   policies do
     bypass actor_attribute_equals(:system, true) do
       authorize_if action([
@@ -676,11 +776,26 @@ defmodule Edenflowers.Orders.Subscription do
 
     bypass actor_attribute_equals(:admin, true) do
       authorize_if action_type(:read)
-      authorize_if action([:pause, :resume, :cancel, :change])
+      authorize_if action([:create_invoiced, :pause, :resume, :cancel, :change, :change_delivery_details])
     end
 
-    policy action([:read, :mine, :mine_running, :pause, :resume, :cancel, :change, :replace_card]) do
+    policy action([
+             :read,
+             :mine,
+             :mine_running,
+             :pause,
+             :resume,
+             :cancel,
+             :change,
+             :change_delivery_details,
+             :replace_card
+           ]) do
       authorize_if expr(user_id == ^actor(:id))
+    end
+
+    # The fee is Jennie's to set; admins bypass this above.
+    policy changing_attributes([:fulfillment_fee_override]) do
+      forbid_if always()
     end
   end
 
@@ -721,7 +836,7 @@ defmodule Edenflowers.Orders.Subscription do
         where expr(state == :active and next_fulfillment_date <= date_add(helsinki_today(), ^@lead_days, :day))
       end
 
-      # Only two- and four-week subscriptions get a heads-up; weekly deliveries need no extra reminder.
+      # Only two- and four-week card subscriptions get a heads-up; weekly deliveries need no extra reminder.
       # Check daily from @heads_up_days before delivery until changes close, and send once per delivery.
       trigger :send_heads_up_email do
         action :send_heads_up_email
@@ -734,7 +849,7 @@ defmodule Edenflowers.Orders.Subscription do
         default_actor system_actor()
 
         where expr(
-                state == :active and interval_weeks in [2, 4] and
+                state == :active and payment_method == :card and interval_weeks in [2, 4] and
                   next_fulfillment_date > date_add(helsinki_today(), ^@cutoff_days, :day) and
                   next_fulfillment_date <= date_add(helsinki_today(), ^@heads_up_days, :day) and
                   (is_nil(heads_up_emailed_for) or heads_up_emailed_for != next_fulfillment_date)
@@ -786,6 +901,8 @@ defmodule Edenflowers.Orders.Subscription do
   postgres do
     repo Edenflowers.Repo
     table "subscriptions"
+
+    migration_types fulfillment_fee_override: :decimal
 
     references do
       reference :gift_voucher, on_delete: :restrict

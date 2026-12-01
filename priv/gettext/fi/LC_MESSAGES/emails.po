@@ -7,12 +7,12 @@ msgstr ""
 "Language: fi\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/edenflowers/email.ex:785
+#: lib/edenflowers/email.ex:788
 #, elixir-autogen, elixir-format
 msgid "%{code} is your email change code for Eden Flowers"
 msgstr "Vahvista uusi sähköpostiosoitteesi: %{code}"
 
-#: lib/edenflowers/email.ex:777
+#: lib/edenflowers/email.ex:780
 #, elixir-autogen, elixir-format
 msgid "%{otp_code} is your Eden Flowers sign-in code"
 msgstr "%{otp_code} on Eden Flowers -kirjautumiskoodisi"
@@ -22,12 +22,12 @@ msgstr "%{otp_code} on Eden Flowers -kirjautumiskoodisi"
 msgid "65230 Vasa"
 msgstr "65230 Vaasa"
 
-#: lib/edenflowers/email.ex:574
+#: lib/edenflowers/email.ex:577
 #, elixir-autogen, elixir-format
 msgid "A refund for your Eden Flowers order for %{date}"
 msgstr "Hyvitys Eden Flowers -tilauksestasi: %{date}"
 
-#: lib/edenflowers/email.ex:560
+#: lib/edenflowers/email.ex:563
 #, elixir-autogen, elixir-format
 msgid "A refund for your booking on %{course}"
 msgstr "Hyvitys varauksestasi kurssille %{course}"
@@ -311,7 +311,7 @@ msgstr "Kukaan ei ollut kotona, kun toin tilauksesi, joten jätin sen turvallise
 msgid "Number of guests: %{guests}"
 msgstr "Vieraiden määrä: %{guests}"
 
-#: lib/edenflowers/email.ex:522
+#: lib/edenflowers/email.ex:525
 #, elixir-autogen, elixir-format
 msgid "Order %{reference} cancelled"
 msgstr "Tilaus %{reference} peruttu"
@@ -553,7 +553,7 @@ msgstr "Maksat toimituksen yhteydessä."
 msgid "You pay when you collect your order."
 msgstr "Maksat, kun noudat tilauksesi."
 
-#: lib/edenflowers/email.ex:721
+#: lib/edenflowers/email.ex:724
 #, elixir-autogen, elixir-format
 msgid "You're already subscribed to the Eden Flowers newsletter"
 msgstr "Tilaat jo Eden Flowersin uutiskirjettä"
@@ -563,13 +563,13 @@ msgstr "Tilaat jo Eden Flowersin uutiskirjettä"
 msgid "You're already subscribed to the Eden Flowers newsletter."
 msgstr "Tilaat jo Eden Flowersin uutiskirjettä."
 
-#: lib/edenflowers/email.ex:611
+#: lib/edenflowers/email.ex:614
 #, elixir-autogen, elixir-format
 msgid "You're booked on %{course}, %{date}"
 msgstr "Varauksesi kurssille %{course} on vahvistettu, %{date}"
 
-#: lib/edenflowers/email.ex:362
-#: lib/edenflowers/email.ex:385
+#: lib/edenflowers/email.ex:365
+#: lib/edenflowers/email.ex:388
 #, elixir-autogen, elixir-format
 msgid "Your %{product} subscription is cancelled"
 msgstr "Kestotilauksesi on peruttu: %{product}"
@@ -595,17 +595,17 @@ msgstr "Eden Flowers -tilauksesi: %{date}"
 msgid "Your Eden Flowers order for %{date} is cancelled"
 msgstr "Eden Flowers -tilauksesi on peruttu: %{date}"
 
-#: lib/edenflowers/email.ex:440
+#: lib/edenflowers/email.ex:443
 #, elixir-autogen, elixir-format
 msgid "Your Eden Flowers order has been delivered"
 msgstr "Eden Flowers -tilauksesi on toimitettu"
 
-#: lib/edenflowers/email.ex:452
+#: lib/edenflowers/email.ex:455
 #, elixir-autogen, elixir-format
 msgid "Your Eden Flowers order was left at the door"
 msgstr "Eden Flowers -tilauksesi jätettiin ovelle"
 
-#: lib/edenflowers/email.ex:497
+#: lib/edenflowers/email.ex:500
 #, elixir-autogen, elixir-format
 msgid "Your booking on %{course} is cancelled"
 msgstr "Varauksesi kurssille %{course} on peruttu"
@@ -635,12 +635,12 @@ msgstr "Seuraavat kukkasi (%{product}) toimitetaan %{date} osoitteeseen %{addres
 msgid "Your next flowers (%{product}) will be ready to collect on %{date}, at %{address}."
 msgstr "Seuraavat kukkasi (%{product}) ovat noudettavissa %{date} osoitteesta %{address}."
 
-#: lib/edenflowers/email.ex:414
+#: lib/edenflowers/email.ex:417
 #, elixir-autogen, elixir-format
 msgid "Your next flowers are ready on %{date}"
 msgstr "Seuraavat kukkasi ovat valmiina %{date}"
 
-#: lib/edenflowers/email.ex:415
+#: lib/edenflowers/email.ex:418
 #, elixir-autogen, elixir-format
 msgid "Your next flowers come on %{date}"
 msgstr "Seuraavat kukkasi tulevat %{date}"
@@ -691,7 +691,7 @@ msgstr "Käytä koodi viimeistään %{date}."
 msgid "As a welcome gift, you get %{percent} off one order. Enter the following code at checkout:"
 msgstr "Tervetuliaisetuna saat %{percent} alennusta yhdestä tilauksesta. Syötä alennuskoodi kassalla:"
 
-#: lib/edenflowers/email.ex:702
+#: lib/edenflowers/email.ex:705
 #, elixir-autogen, elixir-format
 msgid "Your %{percent} welcome code for Eden Flowers"
 msgstr "Tervetuloa! Saat %{percent} alennusta"
@@ -849,7 +849,7 @@ msgstr "Eden Flowersin lahjakorttisi on peruttu"
 msgid "Your gift voucher is cancelled."
 msgstr "Lahjakorttisi on peruttu."
 
-#: lib/edenflowers/email.ex:573
+#: lib/edenflowers/email.ex:576
 #, elixir-autogen, elixir-format
 msgid "A refund for your Eden Flowers gift voucher"
 msgstr "Hyvitys Eden Flowers -lahjakortistasi"
@@ -952,12 +952,12 @@ msgstr "Kiitos tiedustelustasi. Lähetän sinulle tarjouksen mahdollisimman pian
 msgid "Thank you for your message. I'll get back to you as soon as I can."
 msgstr "Kiitos viestistäsi. Vastaan sinulle mahdollisimman pian."
 
-#: lib/edenflowers/email.ex:688
+#: lib/edenflowers/email.ex:691
 #, elixir-autogen, elixir-format
 msgid "Your message to Eden Flowers"
 msgstr "Viestisi Eden Flowersille"
 
-#: lib/edenflowers/email.ex:657
+#: lib/edenflowers/email.ex:660
 #, elixir-autogen, elixir-format
 msgid "Your wedding enquiry to Eden Flowers"
 msgstr "Häätiedustelusi Eden Flowersille"
@@ -967,12 +967,17 @@ msgstr "Häätiedustelusi Eden Flowersille"
 msgid "You can pay when you come to the course."
 msgstr "Voit maksaa paikan päällä, kun tulet kurssille."
 
-#: lib/edenflowers/email.ex:671
+#: lib/edenflowers/email.ex:674
 #, elixir-autogen, elixir-format
 msgid "Message - %{name}"
 msgstr "Viesti - %{name}"
 
-#: lib/edenflowers/email.ex:639
+#: lib/edenflowers/email.ex:642
 #, elixir-autogen, elixir-format
 msgid "Wedding enquiry - %{name}"
 msgstr "Häätiedustelu - %{name}"
+
+#: lib/edenflowers/email/templates/subscription_set_up.text.eex:17
+#, elixir-autogen, elixir-format
+msgid "I'll send you invoices for your orders, to pay by bank transfer."
+msgstr "Lähetän sinulle laskut tilauksistasi, ja maksat ne tilisiirrolla."

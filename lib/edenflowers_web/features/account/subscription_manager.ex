@@ -143,6 +143,18 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
     {:noreply, socket}
   end
 
+  def handle_event("change_delivery_details", params, socket) do
+    changes = Map.take(params, ["delivery_address", "delivery_instructions"])
+
+    {:noreply,
+     change_subscription(
+       socket,
+       :delivery,
+       &Orders.change_subscription_delivery_details(&1, changes, &2),
+       fn _ -> ~t"Delivery details saved." end
+     )}
+  end
+
   def subscription_name(subscription), do: Translations.translate(subscription.product_variant.product).name
 
   defp plan_values(subscription) do
@@ -328,6 +340,9 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
     """
   end
 
+  # An invoice subscription's bouquet comes in one size, so there is none to name.
+  defp plan_label(%{paid_by_invoice?: true, interval_weeks: weeks}), do: Fields.interval_label(weeks)
+
   defp plan_label(%{product_variant: variant, interval_weeks: weeks}) do
     "#{variant_size_label(variant.size)} · #{Fields.interval_label(weeks)}"
   end
@@ -437,7 +452,7 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
         {~t"Pay now"}
       </.link>
     </span>
-    <span :if={!@unpaid and !@booked} class="text-base-content/70 block text-sm">
+    <span :if={!@unpaid and !@booked and !@subscription.paid_by_invoice?} class="text-base-content/70 block text-sm">
       {~t"Charged #{date = Format.day_month(@subscription.charged_on, @locale)}"}
     </span>
     """
@@ -566,7 +581,14 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
               phx-target={@target}
               class="mt-4 hidden flex-col gap-3"
             >
+              <input
+                :if={@subscription.paid_by_invoice?}
+                type="hidden"
+                name="product_variant_id"
+                value={@plan_values["product_variant_id"]}
+              />
               <.input
+                :if={!@subscription.paid_by_invoice?}
                 type="select"
                 id={"subscription-#{@id}-size"}
                 name="product_variant_id"
@@ -619,13 +641,58 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
           </.detail_row>
 
           <.detail_row :if={@subscription.state != :cancelled and @subscription.delivery_address} label={~t"Delivers to"}>
-            <p class="font-sans text-base" data-testid="subscription-recipient">
-              <span :if={@subscription.recipient_name} class="block">{@subscription.recipient_name}</span>
-              {@subscription.delivery_address}
-            </p>
+            <div class="flex items-baseline justify-between gap-4">
+              <p class="font-sans text-base" data-testid="subscription-recipient">
+                <span :if={@subscription.recipient_name} class="block">{@subscription.recipient_name}</span>
+                {@subscription.delivery_address}
+              </p>
+              <.button
+                :if={@subscription.paid_by_invoice? and @subscription.changeable?}
+                type="button"
+                variant="text"
+                class="min-h-11 shrink-0"
+                aria-controls={"change-delivery-#{@id}"}
+                aria-expanded="false"
+                phx-click={
+                  JS.toggle(to: "#change-delivery-#{@id}", display: "flex")
+                  |> JS.toggle_attribute({"aria-expanded", "true", "false"})
+                }
+              >
+                {~t"Change"}
+              </.button>
+            </div>
+            <form
+              :if={@subscription.paid_by_invoice? and @subscription.changeable?}
+              id={"change-delivery-#{@id}"}
+              phx-submit="change_delivery_details"
+              phx-target={@target}
+              class="mt-4 hidden flex-col gap-3"
+            >
+              <.input
+                type="text"
+                id={"subscription-#{@id}-address"}
+                name="delivery_address"
+                label={~t"Address"}
+                class="input w-full text-base"
+                value={@subscription.delivery_address}
+              />
+              <.input
+                type="textarea"
+                id={"subscription-#{@id}-instructions"}
+                name="delivery_instructions"
+                label={~t"Delivery instructions"}
+                class="textarea w-full text-base"
+                value={@subscription.delivery_instructions}
+              />
+              <.button type="submit" variant="primary" class="self-start">{~t"Save changes"}</.button>
+            </form>
+            <.notice notice={@notice} row={:delivery} />
           </.detail_row>
 
-          <.detail_row :if={@subscription.state not in [:cancelled, :payment_failed]} label={~t"Card"}>
+          <.detail_row
+            :if={@subscription.state not in [:cancelled, :payment_failed] and !@subscription.paid_by_invoice?}
+            label={~t"Card"}
+          >
             <div class="flex items-center justify-between gap-4">
               <p class="font-sans text-base tabular-nums" data-testid="subscription-card">
                 <Fields.saved_card :if={@subscription.card_brand} card={@subscription} />
@@ -688,12 +755,15 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
       <p class="font-sans text-base font-semibold">
         {Format.weekday_date(@subscription.next_pending_delivery_date, @locale)}
       </p>
-      <p class="text-base-content/70 text-sm">
+      <p :if={@subscription.paid_by_invoice?} class="text-base-content/70 text-sm">
+        {~t"The one after: #{date = Format.weekday_date(@next, @locale)}."}
+      </p>
+      <p :if={!@subscription.paid_by_invoice?} class="text-base-content/70 text-sm">
         {~t"The one after: #{date = Format.weekday_date(@next, @locale)}, charged on #{charge_date = Format.weekday_date(@subscription.charged_on, @locale)}."}
       </p>
     <% else %>
       <p class="font-sans text-base font-semibold">{Format.weekday_date(@next, @locale)}</p>
-      <p class="text-base-content/70 text-sm">
+      <p :if={!@subscription.paid_by_invoice?} class="text-base-content/70 text-sm">
         {~t"Charged to your card on #{date = Format.weekday_date(@subscription.charged_on, @locale)}."}
       </p>
     <% end %>

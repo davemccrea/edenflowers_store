@@ -247,6 +247,41 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLiveTest do
     )
   end
 
+  test "Jennie changes an invoice subscription's fee and moves it to a weekday the shop is closed", %{
+    conn: conn,
+    customer: customer
+  } do
+    shop_calendar(available_days: [:monday])
+    today = Edenflowers.ShopTime.today()
+    monday = Date.add(today, 15 - Date.day_of_week(today))
+
+    subscription =
+      generate(
+        subscription(
+          user_id: customer.id,
+          next_fulfillment_date: monday,
+          payment_method: :invoice,
+          fulfillment_fee_override: Decimal.new("5.00"),
+          stripe_customer_id: nil,
+          stripe_payment_method_id: nil
+        )
+      )
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{subscription.id}")
+    assert has_element?(view, "#subscription-invoice")
+    refute has_element?(view, "#subscription-card")
+
+    view |> element(~s|button[phx-click="open_change"]|) |> render_click()
+
+    view
+    |> form("#change-subscription-form", change: %{fulfillment_fee_override: "7,50", delivery_day: "sunday"})
+    |> render_submit()
+
+    changed = reload(subscription)
+    assert Decimal.equal?(changed.fulfillment_fee_override, "7.50")
+    assert changed.delivery_day == :sunday
+  end
+
   test "Jennie can change the size and how often, even inside the customer's cutoff", %{
     conn: conn,
     customer: customer

@@ -7,12 +7,12 @@ msgstr ""
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/edenflowers/email.ex:785
+#: lib/edenflowers/email.ex:788
 #, elixir-autogen, elixir-format
 msgid "%{code} is your email change code for Eden Flowers"
 msgstr "%{code} är din kod för att byta e-postadress hos Eden Flowers"
 
-#: lib/edenflowers/email.ex:777
+#: lib/edenflowers/email.ex:780
 #, elixir-autogen, elixir-format
 msgid "%{otp_code} is your Eden Flowers sign-in code"
 msgstr "%{otp_code} är din inloggningskod till Eden Flowers"
@@ -22,12 +22,12 @@ msgstr "%{otp_code} är din inloggningskod till Eden Flowers"
 msgid "65230 Vasa"
 msgstr "65230 Vasa"
 
-#: lib/edenflowers/email.ex:574
+#: lib/edenflowers/email.ex:577
 #, elixir-autogen, elixir-format
 msgid "A refund for your Eden Flowers order for %{date}"
 msgstr "En återbetalning för din Eden Flowers-beställning för %{date}"
 
-#: lib/edenflowers/email.ex:560
+#: lib/edenflowers/email.ex:563
 #, elixir-autogen, elixir-format
 msgid "A refund for your booking on %{course}"
 msgstr "En återbetalning för din bokning till %{course}"
@@ -311,7 +311,7 @@ msgstr "Ingen var hemma när jag levererade din beställning, så jag lämnade d
 msgid "Number of guests: %{guests}"
 msgstr "Antal gäster: %{guests}"
 
-#: lib/edenflowers/email.ex:522
+#: lib/edenflowers/email.ex:525
 #, elixir-autogen, elixir-format
 msgid "Order %{reference} cancelled"
 msgstr "Beställning %{reference} avbeställd"
@@ -553,7 +553,7 @@ msgstr "Du betalar vid leveransen."
 msgid "You pay when you collect your order."
 msgstr "Du betalar när du hämtar din beställning."
 
-#: lib/edenflowers/email.ex:721
+#: lib/edenflowers/email.ex:724
 #, elixir-autogen, elixir-format
 msgid "You're already subscribed to the Eden Flowers newsletter"
 msgstr "Du prenumererar redan på Eden Flowers nyhetsbrev"
@@ -563,13 +563,13 @@ msgstr "Du prenumererar redan på Eden Flowers nyhetsbrev"
 msgid "You're already subscribed to the Eden Flowers newsletter."
 msgstr "Du prenumererar redan på Eden Flowers nyhetsbrev."
 
-#: lib/edenflowers/email.ex:611
+#: lib/edenflowers/email.ex:614
 #, elixir-autogen, elixir-format
 msgid "You're booked on %{course}, %{date}"
 msgstr "Du är bokad på kursen %{course}, %{date}"
 
-#: lib/edenflowers/email.ex:362
-#: lib/edenflowers/email.ex:385
+#: lib/edenflowers/email.ex:365
+#: lib/edenflowers/email.ex:388
 #, elixir-autogen, elixir-format
 msgid "Your %{product} subscription is cancelled"
 msgstr "Din prenumeration på %{product} är avslutad"
@@ -595,17 +595,17 @@ msgstr "Din Eden Flowers-beställning för %{date}"
 msgid "Your Eden Flowers order for %{date} is cancelled"
 msgstr "Din Eden Flowers-beställning för %{date} är avbeställd"
 
-#: lib/edenflowers/email.ex:440
+#: lib/edenflowers/email.ex:443
 #, elixir-autogen, elixir-format
 msgid "Your Eden Flowers order has been delivered"
 msgstr "Din Eden Flowers-beställning har levererats"
 
-#: lib/edenflowers/email.ex:452
+#: lib/edenflowers/email.ex:455
 #, elixir-autogen, elixir-format
 msgid "Your Eden Flowers order was left at the door"
 msgstr "Din Eden Flowers-beställning lämnades vid dörren"
 
-#: lib/edenflowers/email.ex:497
+#: lib/edenflowers/email.ex:500
 #, elixir-autogen, elixir-format
 msgid "Your booking on %{course} is cancelled"
 msgstr "Din bokning till %{course} är avbokad"
@@ -635,12 +635,12 @@ msgstr "Din nästa leverans av %{product} är %{date}, till %{address}."
 msgid "Your next flowers (%{product}) will be ready to collect on %{date}, at %{address}."
 msgstr "Dina nästa blommor (%{product}) finns att hämta %{date} på %{address}."
 
-#: lib/edenflowers/email.ex:414
+#: lib/edenflowers/email.ex:417
 #, elixir-autogen, elixir-format
 msgid "Your next flowers are ready on %{date}"
 msgstr "Dina nästa blommor är klara %{date}"
 
-#: lib/edenflowers/email.ex:415
+#: lib/edenflowers/email.ex:418
 #, elixir-autogen, elixir-format
 msgid "Your next flowers come on %{date}"
 msgstr "Dina nästa blommor kommer %{date}"
@@ -691,7 +691,7 @@ msgstr "Koden gäller till och med %{date}."
 msgid "As a welcome gift, you get %{percent} off one order. Enter the following code at checkout:"
 msgstr "Som välkomstgåva får du %{percent} rabatt på en beställning. Ange koden i kassan:"
 
-#: lib/edenflowers/email.ex:702
+#: lib/edenflowers/email.ex:705
 #, elixir-autogen, elixir-format
 msgid "Your %{percent} welcome code for Eden Flowers"
 msgstr "Din rabattkod för %{percent} rabatt hos Eden Flowers"
@@ -849,7 +849,7 @@ msgstr "Ditt presentkort från Eden Flowers är avbeställt"
 msgid "Your gift voucher is cancelled."
 msgstr "Ditt presentkort har avbeställts."
 
-#: lib/edenflowers/email.ex:573
+#: lib/edenflowers/email.ex:576
 #, elixir-autogen, elixir-format
 msgid "A refund for your Eden Flowers gift voucher"
 msgstr "En återbetalning för ditt Eden Flowers-presentkort"
@@ -952,12 +952,12 @@ msgstr "Tack för din förfrågan. Jag återkommer med en offert så snart jag k
 msgid "Thank you for your message. I'll get back to you as soon as I can."
 msgstr "Tack för ditt meddelande. Jag hör av mig så snart jag kan."
 
-#: lib/edenflowers/email.ex:688
+#: lib/edenflowers/email.ex:691
 #, elixir-autogen, elixir-format
 msgid "Your message to Eden Flowers"
 msgstr "Ditt meddelande till Eden Flowers"
 
-#: lib/edenflowers/email.ex:657
+#: lib/edenflowers/email.ex:660
 #, elixir-autogen, elixir-format
 msgid "Your wedding enquiry to Eden Flowers"
 msgstr "Din bröllopsförfrågan till Eden Flowers"
@@ -967,12 +967,17 @@ msgstr "Din bröllopsförfrågan till Eden Flowers"
 msgid "You can pay when you come to the course."
 msgstr "Du kan betala på plats när du kommer till kursen."
 
-#: lib/edenflowers/email.ex:671
+#: lib/edenflowers/email.ex:674
 #, elixir-autogen, elixir-format
 msgid "Message - %{name}"
 msgstr "Meddelande - %{name}"
 
-#: lib/edenflowers/email.ex:639
+#: lib/edenflowers/email.ex:642
 #, elixir-autogen, elixir-format
 msgid "Wedding enquiry - %{name}"
 msgstr "Bröllopsförfrågan - %{name}"
+
+#: lib/edenflowers/email/templates/subscription_set_up.text.eex:17
+#, elixir-autogen, elixir-format
+msgid "I'll send you invoices for your orders, to pay by bank transfer."
+msgstr "Jag skickar fakturor för dina beställningar, som du betalar med banköverföring."

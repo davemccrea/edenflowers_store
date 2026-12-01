@@ -316,7 +316,15 @@ defmodule Edenflowers.Email.Previews do
              price_per_order: Decimal.new("79.00")
            }},
           {"delivery, discount only", %{first_order_discounted?: true, card_message: nil}},
-          {"delivery, card message only", %{first_order_discounted?: false, card_message: "Thinking of you!"}}
+          {"delivery, card message only", %{first_order_discounted?: false, card_message: "Thinking of you!"}},
+          {"paid by invoice, set up by Jennie, every week",
+           %{
+             payment_method: :invoice,
+             interval_weeks: 1,
+             first_delivery_date: nil,
+             first_order_discounted?: false,
+             card_message: nil
+           }}
         ] do
       {"Subscription set up", title, :subscription_set_up, Email.subscription_set_up(subscription(attrs, locale))}
     end
@@ -763,7 +771,8 @@ defmodule Edenflowers.Email.Previews do
         change_deadline: ~D[2026-11-25],
         first_order_discounted?: true,
         card_message: "Happy birthday!",
-        gift_voucher: nil
+        gift_voucher: nil,
+        payment_method: :card
       },
       attrs
     )

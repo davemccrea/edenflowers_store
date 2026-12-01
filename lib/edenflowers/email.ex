@@ -338,6 +338,9 @@ defmodule Edenflowers.Email do
         Templates.subscription_set_up(%{
           subscription: subscription,
           pickup?: subscription.fulfillment_option.fulfillment_method == :pickup,
+          invoiced?: subscription.payment_method == :invoice,
+          # An invoice subscription has no first order yet: its first delivery is its next.
+          first_date: subscription.first_delivery_date || subscription.next_fulfillment_date,
           size: EdenflowersWeb.CoreComponents.variant_size_label(subscription.product_variant.size),
           interval: EdenflowersWeb.Checkout.Fields.interval_label(subscription.interval_weeks),
           price: Format.currency(subscription.price_per_order, subscription.locale),

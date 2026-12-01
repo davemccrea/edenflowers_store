@@ -22,7 +22,7 @@ defmodule EdenflowersWeb.Account.SubscriptionCardLive do
     user = socket.assigns.current_user
 
     case Orders.get_subscription(id, actor: user, load: [:unpaid_occurrence]) do
-      {:ok, %{state: state} = subscription} when state != :cancelled ->
+      {:ok, %{state: state, payment_method: :card} = subscription} when state != :cancelled ->
         # `replace_card` settles nothing already owed, so the unpaid Occurrence
         # still needs its payment link, even once the new card restarts it.
         socket =
@@ -36,7 +36,7 @@ defmodule EdenflowersWeb.Account.SubscriptionCardLive do
           do: {:ok, back_from_stripe(socket, params)},
           else: {:ok, socket}
 
-      _not_found_or_cancelled ->
+      _not_found_cancelled_or_invoiced ->
         {:ok,
          socket |> put_flash(:error, ~t"Your subscription couldn't be changed.") |> push_navigate(to: ~p"/account")}
     end

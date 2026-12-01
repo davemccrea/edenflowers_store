@@ -67,11 +67,12 @@ _Avoid_: Notice period, preparation time
 ### Subscriptions
 
 **Subscription**:
-A customer's standing request for a subscribable product every one, two or four weeks, for the same Recipient, delivered or picked up. It is not an order: it creates orders, and holds only the schedule, the delivery details and the saved card. The customer opts in on a subscribable product's page, choosing how often for that cart line, and sets it up by paying for the first order at checkout. It delivers on the weekday of that first order, which must be one the shop calendar opens, not a date Jennie opens outside them; later the customer can move it to another open weekday. The same product bought once is an ordinary order.
+A customer's standing request for a subscribable product every one, two or four weeks, for the same Recipient, delivered or picked up. It is not an order: it creates orders, and holds only the schedule, the delivery details and how it is paid. The customer opts in on a subscribable product's page, choosing how often for that cart line, and sets it up by paying for the first order at checkout, which saves their card. It delivers on the weekday of that first order, which must be one the shop calendar opens, not a date Jennie opens outside them; later the customer can move it to another open weekday. The same product bought once is an ordinary order.
+For a business, Jennie sets one up herself, paid by invoice with no card: its bouquet a draft subscribable product she makes for that business with one size at the agreed price, plus a fee she sets, on any weekday. The business sees and manages it on its account like any other.
 _Avoid_: Plan, membership, recurring order
 
 **Occurrence**:
-One order a Subscription creates: an ordinary placed Online Order, charged to the saved card, that Jennie makes like any other. It is made for its scheduled date whatever the shop calendar says. On a day she has closed, Jennie delivers it anyway or, once it's booked, moves its order to another day.
+One order a Subscription creates: an ordinary placed Online Order, charged to the saved card, that Jennie makes like any other. An invoice Subscription's is placed uncharged on invoice terms at Jennie's fee, with no customer email, for her to bill on an Invoice, several at once if she likes. It is made for its scheduled date whatever the shop calendar says. On a day she has closed, Jennie delivers it anyway or, once it's booked, moves its order to another day.
 _Avoid_: Renewal, instalment, delivery (a delivery is how any order reaches its Recipient)
 
 **Charge day**:
@@ -101,7 +102,7 @@ Money that moved for exactly one order, Course booking or Invoice; a refund or U
 _Avoid_: Transaction, charge, in-person payment, offline payment, manual payment
 
 **Invoice**:
-A bill owning its buyer details, billed lines and VAT, for weddings, bespoke work and private courses, or for Custom Orders on invoice terms with nothing paid: one, or several of the same customer account, such as a month of weekly deliveries, billed a line per order and VAT rate over a period of supply. A draft is editable and unnumbered and bills a fixed set of orders; issuing freezes the document and assigns its number, and only its own bank-transfer Payments settle it. Issued and not credited, an Invoice covers each of its orders' Balances and, until it is credited, those orders can't be cancelled or edited in a way that changes their amount per VAT rate, date or terms.
+A bill owning its buyer details, billed lines and VAT, for weddings, bespoke work and private courses, or for Custom Orders and invoice Subscriptions' Occurrences on invoice terms with nothing paid: one, or several of the same customer account, such as a month of weekly deliveries, billed a line per order and VAT rate over a period of supply. A draft is editable and unnumbered and bills a fixed set of orders; issuing freezes the document and assigns its number, and only its own bank-transfer Payments settle it. Issued and not credited, an Invoice covers each of its orders' Balances and, until it is credited, those orders can't be cancelled or edited in a way that changes their amount per VAT rate, date or terms.
 _Avoid_: Bill, Zervant invoice, payment request (a Payment Link is not an Invoice)
 
 **Credit note**:

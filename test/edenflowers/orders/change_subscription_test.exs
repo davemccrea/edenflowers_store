@@ -159,6 +159,28 @@ defmodule Edenflowers.Orders.ChangeSubscriptionTest do
                Orders.change_subscription(subscription, %{delivery_day: :monday}, actor: context.customer)
     end
 
+    test "Jennie may move it to a day the shop is closed", context do
+      friday = first_on_or_after(days_from_today(14), 5)
+      shop_calendar(available_days: [:friday])
+      subscription = subscription_for(context, delivery_day: :friday, next_fulfillment_date: friday)
+      admin = generate(admin_user())
+
+      assert Orders.change_subscription!(subscription, %{delivery_day: :sunday}, actor: admin).delivery_day == :sunday
+    end
+
+    test "the customer can't set a fee", context do
+      subscription =
+        subscription_for(context,
+          payment_method: :invoice,
+          fulfillment_fee_override: Decimal.new("5.00"),
+          stripe_customer_id: nil,
+          stripe_payment_method_id: nil
+        )
+
+      assert {:error, %Ash.Error.Forbidden{}} =
+               Orders.change_subscription(subscription, %{fulfillment_fee_override: "0"}, actor: context.customer)
+    end
+
     # The account and admin forms always send the day, so a changed size or
     # interval arrives with the day the subscription is already on.
     test "keeps a day the shop has since closed", context do

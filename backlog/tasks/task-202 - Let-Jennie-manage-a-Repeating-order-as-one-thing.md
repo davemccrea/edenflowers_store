@@ -1,10 +1,10 @@
 ---
 id: TASK-202
 title: 'Let Jennie create Subscriptions paid by invoice, replacing Repeating orders'
-status: ready-for-agent
+status: done
 assignee: []
 created_date: '2026-12-01 12:05'
-updated_date: '2026-12-01 12:35'
+updated_date: '2026-12-01 13:08'
 labels:
   - spec
   - admin
@@ -52,11 +52,11 @@ Jennie creates a Subscription for a business in the admin, paid by invoice inste
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Jennie creates an invoice subscription from the Subscriptions page for a customer account, with a draft product as its bouquet, a delivery fee and invoice terms, choosing whether the set-up email goes
-- [ ] #2 Its Occurrences are placed 2 days ahead on its invoice terms, uncharged, at its product's price and its fee, and can be billed together on one Invoice
-- [ ] #3 The business sees it on its account and can pause, resume, change the day to an open weekday, edit delivery details and cancel, but has no card actions
-- [ ] #4 OrderRepeat and everything only it used are removed
-- [ ] #5 ADR 0003 and CONTEXT.md describe invoice subscriptions and no longer describe Repeating orders
+- [x] #1 Jennie creates an invoice subscription from the Subscriptions page for a customer account, with a draft product as its bouquet, a delivery fee and invoice terms, choosing whether the set-up email goes
+- [x] #2 Its Occurrences are placed 2 days ahead on its invoice terms, uncharged, at its product's price and its fee, and can be billed together on one Invoice
+- [x] #3 The business sees it on its account and can pause, resume, change the day to an open weekday, edit delivery details and cancel, but has no card actions
+- [x] #4 OrderRepeat and everything only it used are removed
+- [x] #5 ADR 0003 and CONTEXT.md describe invoice subscriptions and no longer describe Repeating orders
 <!-- AC:END -->
 
 ## Comments
