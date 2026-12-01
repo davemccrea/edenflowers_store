@@ -210,8 +210,8 @@ msgstr "är inte klar att lämnas över"
 msgid "is cancelled"
 msgstr "är avbokad"
 
-msgid "is a gift voucher, paid in person"
-msgstr "är ett presentkort, betalt på plats"
+msgid "can't be given a payment link"
+msgstr "kan inte få en betalningslänk"
 
 msgid "must be on or before the date of supply"
 msgstr "måste vara samma dag som eller före leveransdatumet"

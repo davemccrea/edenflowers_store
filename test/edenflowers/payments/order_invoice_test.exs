@@ -198,6 +198,13 @@ defmodule Edenflowers.Payments.OrderInvoiceTest do
     assert order.invoiceable?
   end
 
+  test "an order on invoice terms is invoiced, never given a payment link", ctx do
+    order = place(ctx)
+
+    assert {:error, _} = Orders.open_payment_link(order, actor: ctx.admin)
+    assert {:error, _} = Orders.send_payment_reminder(order, actor: ctx.admin)
+  end
+
   test "an order on other terms, part-paid or already invoiced can't be invoiced", ctx do
     link_order = place(ctx, %{payment_terms: :payment_link})
     refute reload(link_order).invoiceable?

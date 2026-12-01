@@ -458,13 +458,49 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
               <dl :if={@payments != []} id="order-payments" class="border-base-content/12 mt-1.5 border-t pt-2 text-sm">
                 <.payment_row :for={payment <- @payments} payment={payment} locale={@locale} />
               </dl>
+              <ul :if={@order.invoice_orders != []} id="order-invoices" class="mt-4 space-y-1.5 text-sm">
+                <li
+                  :for={%{invoice: invoice} = link <- @order.invoice_orders}
+                  class="flex items-center justify-between gap-3"
+                >
+                  <span>
+                    <.link navigate={~p"/admin/invoices/#{invoice.id}"} class="link link-primary tabular-nums">
+                      {if invoice.number, do: ~t"Invoice #{number = invoice.number}", else: ~t"Invoice draft"}
+                    </.link>
+                    <span :if={link.other_order_count > 0} class="text-base-content/75">
+                      {dngettext(
+                        "admin",
+                        "with %{count} other order",
+                        "with %{count} other orders",
+                        link.other_order_count
+                      )}
+                    </span>
+                  </span>
+                  <span class="flex items-center gap-2">
+                    <span :if={link.amount} class="tabular-nums">{Format.currency(link.amount, @locale)}</span>
+                    <.badge tone={InvoicesLive.status_tone(invoice.status, invoice.overdue?)}>
+                      {InvoicesLive.status_label(invoice.status, invoice.overdue?)}
+                    </.badge>
+                  </span>
+                </li>
+              </ul>
 
               <.balance_panel
                 id="order-balance"
                 record={@order}
                 locale={@locale}
-                class="mt-4"
+                class="mt-8"
               >
+                <.button
+                  :if={@order.invoiceable?}
+                  type="button"
+                  phx-click="create_invoice"
+                  variant="primary"
+                  size="sm"
+                >
+                  <.icon name="hero-document-text" class="h-4 w-4" />
+                  {~t"Create invoice"}
+                </.button>
                 <.payment_link_buttons
                   :if={@order.to_collect? && !@order.gift_voucher_sale?}
                   order={@order}
@@ -476,49 +512,6 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
                 order={@order}
                 payment_message_urls={@payment_message_urls}
               />
-              <div
-                :if={@order.invoice_orders != [] || @order.invoiceable?}
-                id="order-invoices"
-                class="border-base-content/12 mt-4 border-t pt-3 text-sm"
-              >
-                <h3 class="text-base-content mb-2 font-semibold">{~t"Invoices"}</h3>
-                <ul :if={@order.invoice_orders != []} class="space-y-1.5">
-                  <li
-                    :for={%{invoice: invoice} = link <- @order.invoice_orders}
-                    class="flex items-center justify-between gap-3"
-                  >
-                    <span>
-                      <.link navigate={~p"/admin/invoices/#{invoice.id}"} class="link link-primary tabular-nums">
-                        {if invoice.number, do: ~t"Invoice #{number = invoice.number}", else: ~t"Invoice draft"}
-                      </.link>
-                      <span :if={link.other_order_count > 0} class="text-base-content/75">
-                        {dngettext(
-                          "admin",
-                          "with %{count} other order",
-                          "with %{count} other orders",
-                          link.other_order_count
-                        )}
-                      </span>
-                    </span>
-                    <span class="flex items-center gap-2">
-                      <span :if={link.amount} class="tabular-nums">{Format.currency(link.amount, @locale)}</span>
-                      <.badge tone={InvoicesLive.status_tone(invoice.status, invoice.overdue?)}>
-                        {InvoicesLive.status_label(invoice.status, invoice.overdue?)}
-                      </.badge>
-                    </span>
-                  </li>
-                </ul>
-                <.button
-                  :if={@order.invoiceable?}
-                  type="button"
-                  phx-click="create_invoice"
-                  variant="secondary"
-                  size="sm"
-                  class="mt-2"
-                >
-                  {~t"Create invoice"}
-                </.button>
-              </div>
               <div
                 :if={@order.receipt_email_failed_at || @order.order_details_email_failed_at}
                 id="order-email-failed"

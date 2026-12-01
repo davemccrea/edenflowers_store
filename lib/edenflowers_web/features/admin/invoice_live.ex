@@ -529,9 +529,9 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                 novalidate
                 phx-change="validate_payment"
                 phx-submit="record_payment"
-                class="border-base-content/12 mt-4 border-t pt-4"
+                class="mt-8"
               >
-                <h3 class="text-base-content mb-3 text-sm font-semibold">{~t"Record bank transfer"}</h3>
+                <h3 class="text-base-content mb-3 text-base font-semibold">{~t"Record bank transfer"}</h3>
                 <div class="grid grid-cols-2 gap-3">
                   <.input
                     field={@payment_form[:amount]}
@@ -558,7 +558,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
               </.form>
               <div
                 :if={@invoice.status != :cancelled && Enum.any?(@invoice.payments, & &1.undoable?)}
-                class="border-base-content/12 mt-4 border-t pt-3 text-sm"
+                class="mt-8 text-sm"
               >
                 <p class="text-base-content/75 mb-2">{~t"Entered a transfer by mistake?"}</p>
                 <ul class="space-y-2">

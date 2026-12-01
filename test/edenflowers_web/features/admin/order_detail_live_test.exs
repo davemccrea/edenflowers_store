@@ -572,16 +572,19 @@ defmodule EdenflowersWeb.Admin.OrderDetailLiveTest do
     refute_enqueued(worker: Edenflowers.Orders.Workers.SendReceiptEmail)
   end
 
-  test "a bank-transfer order can receive its own payment reminder", %{conn: conn} do
-    order = placed_order()
+  test "an order on invoice terms offers an invoice in place of a payment reminder or link", %{conn: conn} do
+    order = placed_order(origin: :custom, payment_intent_id: nil)
 
     {:ok, view, _html} = live(conn, ~p"/admin/orders/#{order.id}")
     assert has_element?(view, ~s|button[phx-value-kind="payment_reminder"]|, "Send payment reminder")
+    assert has_element?(view, ~s|button[phx-click="open_payment_link"]|)
 
     Ash.Seed.update!(order, %{payment_terms: :invoice})
 
     {:ok, view, _html} = live(conn, ~p"/admin/orders/#{order.id}")
-    assert has_element?(view, ~s|button[phx-value-kind="payment_reminder"]|)
+    assert has_element?(view, ~s|#order-balance button[phx-click="create_invoice"]|)
+    refute has_element?(view, ~s|button[phx-value-kind="payment_reminder"]|)
+    refute has_element?(view, ~s|button[phx-click="open_payment_link"]|)
   end
 
   test "the actions menu hides unavailable options", %{conn: conn} do

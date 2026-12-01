@@ -793,15 +793,28 @@ defmodule Edenflowers.Orders.Order do
               :boolean,
               fn records, _context ->
                 Enum.map(records, fn record ->
-                  record.fulfillment_status != :cancelled and not is_nil(record.customer_email) and
-                    record.to_collect? and not record.gift_voucher_sale?
+                  record.payment_link_offerable? and not is_nil(record.customer_email) and record.to_collect?
                 end)
               end do
-      load [:fulfillment_status, :customer_email, :to_collect?, :gift_voucher_sale?]
+      load [:payment_link_offerable?, :customer_email, :to_collect?]
 
       description "Whether Jennie can send a Payment reminder: a Balance to collect, an email to send it to, " <>
-                    "on a purchase that has not been cancelled. Never a Gift voucher sale, paid at the counter " <>
-                    "when Jennie sells it or at checkout online."
+                    "on an order she can offer a payment link for."
+    end
+
+    calculate :payment_link_offerable?,
+              :boolean,
+              fn records, _context ->
+                Enum.map(records, fn record ->
+                  record.fulfillment_status != :cancelled and record.payment_terms != :invoice and
+                    not record.gift_voucher_sale?
+                end)
+              end do
+      load [:fulfillment_status, :payment_terms, :gift_voucher_sale?]
+
+      description "Whether Jennie can offer the customer a payment link. Never on a cancelled order, one paid " <>
+                    "by invoice (it gets invoiced instead), or a Gift voucher sale, paid at the counter when " <>
+                    "Jennie sells it or at checkout online."
     end
 
     calculate :payment_status,

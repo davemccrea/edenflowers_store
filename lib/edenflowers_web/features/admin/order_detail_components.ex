@@ -744,7 +744,7 @@ defmodule EdenflowersWeb.Admin.OrderDetailComponents do
   attr :order, :map, required: true
   attr :locale, :string, required: true
 
-  # Reminding comes first: it's how most custom orders get paid.
+  # Reminding comes first: it's how most custom orders not paid by invoice get paid.
   def payment_link_buttons(assigns) do
     ~H"""
     <.button
@@ -760,12 +760,13 @@ defmodule EdenflowersWeb.Admin.OrderDetailComponents do
       {~t"Send payment reminder"}
     </.button>
     <.button
-      :if={!@order.payment_link_open? and !@order.cancelled?}
+      :if={@order.payment_link_offerable? and !@order.payment_link_open?}
       type="button"
       phx-click="open_payment_link"
       variant="secondary"
       size="sm"
     >
+      <.icon name="hero-link" class="h-4 w-4" />
       {~t"Get payment link"}
     </.button>
     """

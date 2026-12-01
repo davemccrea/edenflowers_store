@@ -783,7 +783,7 @@ defmodule EdenflowersWeb.Admin.CustomOrderLiveTest do
     later = place_custom_order(ctx, Map.put(invoiced, :fulfillment_date, Date.add(tomorrow(), 40)))
 
     {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{order.id}")
-    view |> element(~s|#order-invoices button[phx-click="create_invoice"]|) |> render_click()
+    view |> element(~s|#order-balance button[phx-click="create_invoice"]|) |> render_click()
 
     assert has_element?(view, ~s|#invoice-orders-form input[value="#{same_month.id}"][checked]|)
     assert has_element?(view, ~s|#invoice-orders-form input[value="#{later.id}"]:not([checked])|)

@@ -76,6 +76,7 @@ defmodule Edenflowers.Orders.Order.Admin do
     :pass_it_on_shown?,
     :pass_it_on_card_changeable?,
     :payment_reminder_sendable?,
+    :payment_link_offerable?,
     :fulfillment_confirmation_applicable?,
     :invoiceable?,
     :fulfillment_option,
@@ -738,14 +739,10 @@ defmodule Edenflowers.Orders.Order.Admin do
     end
 
     update :open_payment_link do
-      description "Gives an order that isn't cancelled a payment link, keeping the one it already has. For a " <>
-                    "custom order paid later, or an order edited after it was paid. Never a Gift voucher sale, " <>
-                    "paid at the counter when Jennie sells it or at checkout online."
+      description "Gives an order a payment link, keeping the one it already has, while payment_link_offerable?. " <>
+                    "For a custom order paid later, or an order edited after it was paid."
 
-      validate attribute_does_not_equal(:fulfillment_status, :cancelled), message: "is cancelled"
-
-      validate negate({Holds, calculation: :gift_voucher_sale?, message: "sells a gift voucher"}),
-        message: "is a gift voucher, paid in person"
+      validate {Holds, calculation: :payment_link_offerable?, message: "can't be given a payment link"}
 
       change set_context(%{skip_version_when_unchanged?: true})
       change PaymentChanges.OpenPaymentLink

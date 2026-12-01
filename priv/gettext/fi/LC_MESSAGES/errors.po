@@ -210,8 +210,8 @@ msgstr "ei ole valmis luovutettavaksi"
 msgid "is cancelled"
 msgstr "on peruttu"
 
-msgid "is a gift voucher, paid in person"
-msgstr "on lahjakortti, maksettu paikan päällä"
+msgid "can't be given a payment link"
+msgstr "ei voi saada maksulinkkiä"
 
 msgid "must be on or before the date of supply"
 msgstr "on oltava sama tai aiempi kuin toimituspäivä"

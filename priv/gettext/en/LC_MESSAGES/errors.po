@@ -220,7 +220,7 @@ msgstr ""
 msgid "is cancelled"
 msgstr ""
 
-msgid "is a gift voucher, paid in person"
+msgid "can't be given a payment link"
 msgstr ""
 
 msgid "must be on or before the date of supply"

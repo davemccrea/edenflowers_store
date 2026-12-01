@@ -629,7 +629,7 @@ defmodule EdenflowersWeb.Admin.Components do
     assigns = assign(assigns, :collect?, assigns.record.to_collect?)
 
     ~H"""
-    <div id={@id} class={["border-base-content/12 border-t pt-4", @class]}>
+    <div id={@id} class={@class}>
       <p class="text-base-content flex items-baseline justify-between gap-4 text-base font-semibold">
         {if @collect?, do: ~t"To collect", else: ~t"To refund"}
         <span class="tabular-nums">{Edenflowers.Format.currency(Decimal.abs(@record.balance), @locale)}</span>
