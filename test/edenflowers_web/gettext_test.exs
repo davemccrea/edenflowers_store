@@ -62,5 +62,37 @@ defmodule EdenflowersWeb.GettextTest do
     assert output =~ "Obsolete entries are excluded."
   end
 
+  # Guards nobody can trip from a page, and sample data, stay in English.
+  @untranslated_messages [
+    "Happy birthday!",
+    "Thinking of you!",
+    "Invoice payments belong only to the invoice",
+    "Invoice payments must be bank transfers",
+    "has already been set",
+    "is not payable",
+    "must be a non-negative amount in whole cents",
+    "must be a positive amount in whole cents",
+    "must be an amount in whole cents",
+    "must be stored once the order is placed",
+    "must belong to exactly one order, course registration or invoice",
+    "must fall on the delivery day",
+    "must name both the product and its variant, or neither",
+    "must name its gift voucher, and only a voucher payment can"
+  ]
+
+  test "every plain validation message in the domain has an errors translation" do
+    translated = MapSet.new(catalogue("priv/gettext/errors.pot").messages, &IO.iodata_to_binary(&1.msgid))
+
+    missing =
+      for path <- Path.wildcard(Path.join(@root, "lib/edenflowers/**/*.ex")),
+          [_all, message] <- Regex.scan(~r/(?:message: |add_error\(changeset, )"([^"#]+)"/, File.read!(path)),
+          message not in @untranslated_messages,
+          not MapSet.member?(translated, message),
+          uniq: true,
+          do: message
+
+    assert missing == [], "add these to errors.pot and each errors.po: #{inspect(missing)}"
+  end
+
   defp catalogue(path), do: @root |> Path.join(path) |> Expo.PO.parse_file!()
 end

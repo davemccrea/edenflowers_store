@@ -177,7 +177,7 @@ msgstr ""
 msgid "Amount"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:555
+#: lib/edenflowers_web/features/admin/drawers.ex:557
 #: lib/edenflowers_web/features/admin/gift_voucher_sale_live.ex:56
 #: lib/edenflowers_web/features/admin/invoice_live.ex:539
 #, elixir-autogen, elixir-format
@@ -189,7 +189,7 @@ msgstr ""
 msgid "Amount due"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:415
+#: lib/edenflowers_web/features/admin/drawers.ex:417
 #, elixir-autogen, elixir-format
 msgid "Amount received (€)"
 msgstr ""
@@ -206,7 +206,7 @@ msgid "At"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/drawers.ex:184
-#: lib/edenflowers_web/features/admin/drawers.ex:308
+#: lib/edenflowers_web/features/admin/drawers.ex:310
 #, elixir-autogen, elixir-format
 msgid "Attached: %{files}"
 msgstr ""
@@ -270,7 +270,7 @@ msgid "Can be bought as a subscription"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/course_booking_form_live.ex:64
-#: lib/edenflowers_web/features/admin/drawers.ex:355
+#: lib/edenflowers_web/features/admin/drawers.ex:357
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:120
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:310
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:69
@@ -449,7 +449,7 @@ msgstr ""
 msgid "Clear customer selection"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:638
+#: lib/edenflowers_web/features/admin/drawers.ex:640
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr ""
@@ -958,7 +958,7 @@ msgstr ""
 msgid "Email payment link"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:301
+#: lib/edenflowers_web/features/admin/drawers.ex:303
 #, elixir-autogen, elixir-format
 msgid "Email preview"
 msgstr ""
@@ -970,13 +970,13 @@ msgid "Email receipt"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/drawers.ex:84
-#: lib/edenflowers_web/features/admin/drawers.ex:584
+#: lib/edenflowers_web/features/admin/drawers.ex:586
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:403
 #, elixir-autogen, elixir-format
 msgid "Email the customer"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:454
+#: lib/edenflowers_web/features/admin/drawers.ex:456
 #, elixir-autogen, elixir-format
 msgid "Email the customer a receipt"
 msgstr ""
@@ -1251,7 +1251,7 @@ msgstr ""
 msgid "History"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:564
+#: lib/edenflowers_web/features/admin/drawers.ex:566
 #, elixir-autogen, elixir-format
 msgid "How"
 msgstr ""
@@ -1386,7 +1386,7 @@ msgstr ""
 msgid "Last order"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:339
+#: lib/edenflowers_web/features/admin/drawers.ex:341
 #, elixir-autogen, elixir-format
 msgid "Last sent %{time}."
 msgstr ""
@@ -1918,7 +1918,7 @@ msgstr ""
 msgid "Payment link emailed."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:403
+#: lib/edenflowers_web/features/admin/drawers.ex:405
 #, elixir-autogen, elixir-format
 msgid "Payment method"
 msgstr ""
@@ -2068,7 +2068,7 @@ msgstr ""
 msgid "Position in store (0 = first)"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:304
+#: lib/edenflowers_web/features/admin/drawers.ex:306
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr ""
@@ -2239,26 +2239,26 @@ msgstr ""
 msgid "Recipient phone (for the delivery)"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:607
+#: lib/edenflowers_web/features/admin/drawers.ex:609
 #, elixir-autogen, elixir-format
 msgid "Record %{amount} handed back to the customer?"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/components/components.ex:649
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:47
-#: lib/edenflowers_web/features/admin/drawers.ex:473
+#: lib/edenflowers_web/features/admin/drawers.ex:475
 #: lib/edenflowers_web/features/admin/invoice_live.ex:556
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:225
 #, elixir-autogen, elixir-format
 msgid "Record payment"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:469
+#: lib/edenflowers_web/features/admin/drawers.ex:471
 #, elixir-autogen, elixir-format
 msgid "Record this payment? A mistake can be undone afterwards."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:571
+#: lib/edenflowers_web/features/admin/drawers.ex:573
 #, elixir-autogen, elixir-format
 msgid "Records money you have already handed back."
 msgstr ""
@@ -2272,14 +2272,14 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/components/components.ex:649
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:66
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:492
-#: lib/edenflowers_web/features/admin/drawers.ex:594
+#: lib/edenflowers_web/features/admin/drawers.ex:596
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:224
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:873
 #, elixir-autogen, elixir-format
 msgid "Refund"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:606
+#: lib/edenflowers_web/features/admin/drawers.ex:608
 #, elixir-autogen, elixir-format
 msgid "Refund %{amount} to the customer's card with Stripe?"
 msgstr ""
@@ -3098,13 +3098,13 @@ msgstr ""
 msgid "Undo %{amount} refund"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:520
+#: lib/edenflowers_web/features/admin/drawers.ex:522
 #: lib/edenflowers_web/features/admin/invoice_live.ex:579
 #, elixir-autogen, elixir-format
 msgid "Undo the %{amount} payment by %{how}? This records the opposite amount."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:517
+#: lib/edenflowers_web/features/admin/drawers.ex:519
 #, elixir-autogen, elixir-format
 msgid "Undo the %{amount} refund by %{how}? This records the opposite amount."
 msgstr ""
@@ -4519,7 +4519,7 @@ msgstr ""
 msgid "Email as sent"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:577
+#: lib/edenflowers_web/features/admin/drawers.ex:579
 #, elixir-autogen, elixir-format
 msgid "Note (for your records)"
 msgstr ""
@@ -4770,7 +4770,7 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:429
+#: lib/edenflowers_web/features/admin/drawers.ex:431
 #: lib/edenflowers_web/features/admin/order_form_live.ex:387
 #, elixir-autogen, elixir-format
 msgid "Gift voucher code"
@@ -4786,7 +4786,7 @@ msgstr ""
 msgid "Another gift voucher has already paid for this, and only one can."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:467
+#: lib/edenflowers_web/features/admin/drawers.ex:469
 #, elixir-autogen, elixir-format
 msgid "Pay from this gift voucher? A voucher payment can't be undone."
 msgstr ""
@@ -4897,23 +4897,23 @@ msgstr ""
 msgid "Codes already sent keep their rate."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:260
+#: lib/edenflowers_web/features/admin/drawers.ex:261
 #, elixir-autogen, elixir-format
 msgid "Something went wrong. Try again in a moment."
 msgstr ""
 
 #. %{failure} is a line like "Could not remove the seat", its period dropped. %{reason} is the refusal in English, like "cancel the booking to remove its last seat".
-#: lib/edenflowers_web/features/admin/drawers.ex:281
+#: lib/edenflowers_web/features/admin/drawers.ex:282
 #, elixir-autogen, elixir-format
 msgid "%{failure}: %{reason}."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:454
+#: lib/edenflowers_web/features/admin/drawers.ex:456
 #, elixir-autogen, elixir-format
 msgid "Email gift voucher and receipt"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:459
+#: lib/edenflowers_web/features/admin/drawers.ex:461
 #, elixir-autogen, elixir-format
 msgid "The gift voucher and receipt can be emailed once it's paid in full."
 msgstr ""
@@ -6117,7 +6117,7 @@ msgstr ""
 
 #: lib/edenflowers/payments/changes/link_stripe_app_payment.ex:49
 #: lib/edenflowers/payments/changes/undo_payment.ex:71
-#: lib/edenflowers_web/features/admin/drawers.ex:448
+#: lib/edenflowers_web/features/admin/drawers.ex:450
 #, elixir-autogen, elixir-format
 msgid "Could not reach Stripe. Try again in a moment."
 msgstr ""
@@ -6127,27 +6127,27 @@ msgstr ""
 msgid "It has refunds, so it can't be unlinked."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:473
+#: lib/edenflowers_web/features/admin/drawers.ex:475
 #, elixir-autogen, elixir-format
 msgid "Link payment"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:468
+#: lib/edenflowers_web/features/admin/drawers.ex:470
 #, elixir-autogen, elixir-format
 msgid "Link this Stripe payment? It can be unlinked afterwards."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:445
+#: lib/edenflowers_web/features/admin/drawers.ex:447
 #, elixir-autogen, elixir-format
 msgid "No unlinked Stripe app payments from the last 7 days."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:494
+#: lib/edenflowers_web/features/admin/drawers.ex:496
 #, elixir-autogen, elixir-format
 msgid "Stripe app"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:438
+#: lib/edenflowers_web/features/admin/drawers.ex:440
 #, elixir-autogen, elixir-format
 msgid "Stripe payment"
 msgstr ""
@@ -6157,7 +6157,7 @@ msgstr ""
 msgid "That Stripe payment is already linked or didn't go through."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:514
+#: lib/edenflowers_web/features/admin/drawers.ex:516
 #, elixir-autogen, elixir-format
 msgid "Unlink the %{amount} Stripe app payment? It can then be linked to the right order or booking."
 msgstr ""
@@ -6388,4 +6388,14 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/subscription_log.ex:50
 #, elixir-autogen, elixir-format
 msgid "Set up, paid by invoice"
+msgstr ""
+
+#: lib/edenflowers/payments/changes/issue_invoice.ex:42
+#, elixir-autogen, elixir-format
+msgid "This invoice has already been issued."
+msgstr ""
+
+#: lib/edenflowers/payments/changes/issue_invoice.ex:41
+#, elixir-autogen, elixir-format
+msgid "This invoice no longer exists."
 msgstr ""

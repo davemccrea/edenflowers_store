@@ -167,3 +167,161 @@ msgstr ""
 
 msgid "cannot be before the invoice date"
 msgstr ""
+
+## Field refusals from subscription, order and invoice actions
+msgid "can't be in the past"
+msgstr ""
+
+msgid "can't be paused"
+msgstr ""
+
+msgid "can't be resumed"
+msgstr ""
+
+msgid "can't be changed"
+msgstr ""
+
+msgid "can't be cancelled"
+msgstr ""
+
+msgid "is priced from its first order's address"
+msgstr ""
+
+msgid "is paid by invoice, with no card"
+msgstr ""
+
+msgid "is no longer open"
+msgstr ""
+
+msgid "enter a phone number or an email"
+msgstr ""
+
+msgid "enter a phone number, an email or an Instagram handle"
+msgstr ""
+
+msgid "is not a delivery"
+msgstr ""
+
+msgid "is not a gift still to deliver"
+msgstr ""
+
+msgid "has no card to remove, or its recipient has opened it"
+msgstr ""
+
+msgid "is no longer waiting to be made"
+msgstr ""
+
+msgid "is no longer ready"
+msgstr ""
+
+msgid "is not ready to be handed over"
+msgstr ""
+
+msgid "is cancelled"
+msgstr ""
+
+msgid "is a gift voucher, paid in person"
+msgstr ""
+
+msgid "must be on or before the date of supply"
+msgstr ""
+
+## Refusals from order, payment, course and gift voucher actions, field or fieldless
+msgid "a Delivery run starts on its day"
+msgstr ""
+
+msgid "already has a card"
+msgstr ""
+
+msgid "already went with another order"
+msgstr ""
+
+msgid "can't be emailed a fulfillment confirmation"
+msgstr ""
+
+msgid "can't be emailed order details"
+msgstr ""
+
+msgid "can't be sent a payment reminder"
+msgstr ""
+
+msgid "can't be undone"
+msgstr ""
+
+msgid "can't change on a cancelled or used-up voucher"
+msgstr ""
+
+msgid "cancel the booking to remove its last seat"
+msgstr ""
+
+msgid "choose a payment link or in person"
+msgstr ""
+
+msgid "contains an item that is no longer available"
+msgstr ""
+
+msgid "doesn't sell a gift voucher"
+msgstr ""
+
+msgid "has already been opened, or its gift has been fulfilled or cancelled"
+msgstr ""
+
+msgid "has no email address"
+msgstr ""
+
+msgid "has no email to send it to"
+msgstr ""
+
+msgid "has passed"
+msgstr ""
+
+msgid "hasn't been opened, or has already been used"
+msgstr ""
+
+msgid "Invalid fulfillment option"
+msgstr ""
+
+msgid "is a gift voucher not yet paid in full"
+msgstr ""
+
+msgid "is already taken"
+msgstr ""
+
+msgid "is needed to schedule the payment"
+msgstr ""
+
+msgid "is not confirmed"
+msgstr ""
+
+msgid "is not paid yet"
+msgstr ""
+
+msgid "is paid from a Gift voucher's code"
+msgstr ""
+
+msgid "is recorded from Stripe"
+msgstr ""
+
+msgid "must be later than the current last day"
+msgstr ""
+
+msgid "nothing is owed"
+msgstr ""
+
+msgid "sells a gift voucher"
+msgstr ""
+
+msgid "Unable to create or update user account"
+msgstr ""
+
+msgid "has nothing to pay"
+msgstr ""
+
+msgid "Issued invoices cannot be changed"
+msgstr ""
+
+msgid "Only issued, uncredited invoices can receive payments"
+msgstr ""
+
+msgid "Invoice no longer exists"
+msgstr ""

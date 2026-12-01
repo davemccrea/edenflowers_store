@@ -157,3 +157,161 @@ msgstr "Anna verkko-osoite, joka alkaa merkkijonolla http:// tai https://"
 
 msgid "cannot be before the invoice date"
 msgstr "ei voi olla ennen laskun päivämäärää"
+
+## Field refusals from subscription, order and invoice actions
+msgid "can't be in the past"
+msgstr "ei voi olla menneisyydessä"
+
+msgid "can't be paused"
+msgstr "ei voi keskeyttää"
+
+msgid "can't be resumed"
+msgstr "ei voi jatkaa"
+
+msgid "can't be changed"
+msgstr "ei voi muuttaa"
+
+msgid "can't be cancelled"
+msgstr "ei voi lopettaa"
+
+msgid "is priced from its first order's address"
+msgstr "hinnoitellaan ensimmäisen tilauksen osoitteen mukaan"
+
+msgid "is paid by invoice, with no card"
+msgstr "maksetaan laskulla, ilman korttia"
+
+msgid "is no longer open"
+msgstr "ei ole enää avoin"
+
+msgid "enter a phone number or an email"
+msgstr "anna puhelinnumero tai sähköpostiosoite"
+
+msgid "enter a phone number, an email or an Instagram handle"
+msgstr "anna puhelinnumero, sähköpostiosoite tai Instagram-käyttäjänimi"
+
+msgid "is not a delivery"
+msgstr "ei ole toimitus"
+
+msgid "is not a gift still to deliver"
+msgstr "ei ole vielä toimitettava lahja"
+
+msgid "has no card to remove, or its recipient has opened it"
+msgstr "siinä ei ole poistettavaa korttia, tai vastaanottaja on avannut sen"
+
+msgid "is no longer waiting to be made"
+msgstr "ei enää odota valmistusta"
+
+msgid "is no longer ready"
+msgstr "ei ole enää valmis"
+
+msgid "is not ready to be handed over"
+msgstr "ei ole valmis luovutettavaksi"
+
+msgid "is cancelled"
+msgstr "on peruttu"
+
+msgid "is a gift voucher, paid in person"
+msgstr "on lahjakortti, maksettu paikan päällä"
+
+msgid "must be on or before the date of supply"
+msgstr "on oltava sama tai aiempi kuin toimituspäivä"
+
+## Refusals from order, payment, course and gift voucher actions, field or fieldless
+msgid "a Delivery run starts on its day"
+msgstr "toimituskierros alkaa omana päivänään"
+
+msgid "already has a card"
+msgstr "sillä on jo kortti"
+
+msgid "already went with another order"
+msgstr "on jo lähtenyt toisen tilauksen mukana"
+
+msgid "can't be emailed a fulfillment confirmation"
+msgstr "sille ei voi lähettää toimituksen tai noudon vahvistusta sähköpostitse"
+
+msgid "can't be emailed order details"
+msgstr "sille ei voi lähettää tilauksen tietoja sähköpostitse"
+
+msgid "can't be sent a payment reminder"
+msgstr "sille ei voi lähettää maksumuistutusta"
+
+msgid "can't be undone"
+msgstr "ei voi perua"
+
+msgid "can't change on a cancelled or used-up voucher"
+msgstr "ei voi muuttaa perutussa tai loppuun käytetyssä lahjakortissa"
+
+msgid "cancel the booking to remove its last seat"
+msgstr "peru varaus poistaaksesi sen viimeisen paikan"
+
+msgid "choose a payment link or in person"
+msgstr "valitse maksulinkki tai maksu paikan päällä"
+
+msgid "contains an item that is no longer available"
+msgstr "sisältää tuotteen, jota ei ole enää saatavilla"
+
+msgid "doesn't sell a gift voucher"
+msgstr "ei myy lahjakorttia"
+
+msgid "has already been opened, or its gift has been fulfilled or cancelled"
+msgstr "on jo avattu, tai sen lahja on toimitettu tai peruttu"
+
+msgid "has no email address"
+msgstr "sillä ei ole sähköpostiosoitetta"
+
+msgid "has no email to send it to"
+msgstr "sillä ei ole sähköpostiosoitetta, johon lähettää"
+
+msgid "has passed"
+msgstr "on jo mennyt"
+
+msgid "hasn't been opened, or has already been used"
+msgstr "ei ole avattu tai on jo käytetty"
+
+msgid "Invalid fulfillment option"
+msgstr "Virheellinen toimitustapa"
+
+msgid "is a gift voucher not yet paid in full"
+msgstr "on lahjakortti, jota ei ole vielä maksettu kokonaan"
+
+msgid "is already taken"
+msgstr "on jo käytössä"
+
+msgid "is needed to schedule the payment"
+msgstr "tarvitaan maksun ajoittamiseen"
+
+msgid "is not confirmed"
+msgstr "ei ole vahvistettu"
+
+msgid "is not paid yet"
+msgstr "ei ole vielä maksettu"
+
+msgid "is paid from a Gift voucher's code"
+msgstr "maksetaan lahjakortin koodilla"
+
+msgid "is recorded from Stripe"
+msgstr "kirjataan Stripestä"
+
+msgid "must be later than the current last day"
+msgstr "on oltava nykyistä viimeistä päivää myöhäisempi"
+
+msgid "nothing is owed"
+msgstr "mitään ei ole maksamatta"
+
+msgid "sells a gift voucher"
+msgstr "myy lahjakortin"
+
+msgid "Unable to create or update user account"
+msgstr "Asiakastiliä ei voitu luoda tai päivittää"
+
+msgid "has nothing to pay"
+msgstr "sillä ei ole mitään maksettavaa"
+
+msgid "Issued invoices cannot be changed"
+msgstr "Annettuja laskuja ei voi muuttaa"
+
+msgid "Only issued, uncredited invoices can receive payments"
+msgstr "Maksuja voi kirjata vain annetuille, hyvittämättömille laskuille"
+
+msgid "Invoice no longer exists"
+msgstr "Laskua ei ole enää olemassa"

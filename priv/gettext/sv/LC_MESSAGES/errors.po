@@ -157,3 +157,161 @@ msgstr "Ange en webbadress som börjar med http:// eller https://"
 
 msgid "cannot be before the invoice date"
 msgstr "får inte vara före fakturadatumet"
+
+## Field refusals from subscription, order and invoice actions
+msgid "can't be in the past"
+msgstr "får inte ligga bakåt i tiden"
+
+msgid "can't be paused"
+msgstr "kan inte pausas"
+
+msgid "can't be resumed"
+msgstr "kan inte återupptas"
+
+msgid "can't be changed"
+msgstr "kan inte ändras"
+
+msgid "can't be cancelled"
+msgstr "kan inte avslutas"
+
+msgid "is priced from its first order's address"
+msgstr "prissätts efter den första beställningens adress"
+
+msgid "is paid by invoice, with no card"
+msgstr "betalas mot faktura, utan kort"
+
+msgid "is no longer open"
+msgstr "är inte längre öppen"
+
+msgid "enter a phone number or an email"
+msgstr "ange ett telefonnummer eller en e-postadress"
+
+msgid "enter a phone number, an email or an Instagram handle"
+msgstr "ange ett telefonnummer, en e-postadress eller ett Instagram-namn"
+
+msgid "is not a delivery"
+msgstr "är inte en leverans"
+
+msgid "is not a gift still to deliver"
+msgstr "är inte en gåva som ännu ska levereras"
+
+msgid "has no card to remove, or its recipient has opened it"
+msgstr "har inget kort att ta bort, eller så har mottagaren öppnat det"
+
+msgid "is no longer waiting to be made"
+msgstr "väntar inte längre på att göras"
+
+msgid "is no longer ready"
+msgstr "är inte längre klar"
+
+msgid "is not ready to be handed over"
+msgstr "är inte klar att lämnas över"
+
+msgid "is cancelled"
+msgstr "är avbokad"
+
+msgid "is a gift voucher, paid in person"
+msgstr "är ett presentkort, betalt på plats"
+
+msgid "must be on or before the date of supply"
+msgstr "måste vara samma dag som eller före leveransdatumet"
+
+## Refusals from order, payment, course and gift voucher actions, field or fieldless
+msgid "a Delivery run starts on its day"
+msgstr "en leveransrunda startar på sin egen dag"
+
+msgid "already has a card"
+msgstr "har redan ett kort"
+
+msgid "already went with another order"
+msgstr "har redan följt med en annan beställning"
+
+msgid "can't be emailed a fulfillment confirmation"
+msgstr "kan inte få en bekräftelse på leverans eller avhämtning per e-post"
+
+msgid "can't be emailed order details"
+msgstr "kan inte få beställningsuppgifterna per e-post"
+
+msgid "can't be sent a payment reminder"
+msgstr "kan inte få en betalningspåminnelse"
+
+msgid "can't be undone"
+msgstr "kan inte ångras"
+
+msgid "can't change on a cancelled or used-up voucher"
+msgstr "kan inte ändras på ett spärrat eller förbrukat presentkort"
+
+msgid "cancel the booking to remove its last seat"
+msgstr "avboka bokningen för att ta bort dess sista plats"
+
+msgid "choose a payment link or in person"
+msgstr "välj betalningslänk eller betalning på plats"
+
+msgid "contains an item that is no longer available"
+msgstr "innehåller en artikel som inte längre finns"
+
+msgid "doesn't sell a gift voucher"
+msgstr "säljer inget presentkort"
+
+msgid "has already been opened, or its gift has been fulfilled or cancelled"
+msgstr "har redan öppnats, eller så har gåvan levererats eller avbokats"
+
+msgid "has no email address"
+msgstr "har ingen e-postadress"
+
+msgid "has no email to send it to"
+msgstr "har ingen e-postadress att skicka till"
+
+msgid "has passed"
+msgstr "har redan varit"
+
+msgid "hasn't been opened, or has already been used"
+msgstr "har inte öppnats eller har redan använts"
+
+msgid "Invalid fulfillment option"
+msgstr "Ogiltigt leverans- eller avhämtningssätt"
+
+msgid "is a gift voucher not yet paid in full"
+msgstr "är ett presentkort som inte är fullt betalt än"
+
+msgid "is already taken"
+msgstr "är redan upptagen"
+
+msgid "is needed to schedule the payment"
+msgstr "behövs för att schemalägga betalningen"
+
+msgid "is not confirmed"
+msgstr "är inte bekräftad"
+
+msgid "is not paid yet"
+msgstr "är inte betald än"
+
+msgid "is paid from a Gift voucher's code"
+msgstr "betalas med ett presentkorts kod"
+
+msgid "is recorded from Stripe"
+msgstr "registreras från Stripe"
+
+msgid "must be later than the current last day"
+msgstr "måste vara senare än nuvarande sista dag"
+
+msgid "nothing is owed"
+msgstr "inget är obetalt"
+
+msgid "sells a gift voucher"
+msgstr "säljer ett presentkort"
+
+msgid "Unable to create or update user account"
+msgstr "Kundkontot kunde inte skapas eller uppdateras"
+
+msgid "has nothing to pay"
+msgstr "har inget att betala"
+
+msgid "Issued invoices cannot be changed"
+msgstr "Utfärdade fakturor kan inte ändras"
+
+msgid "Only issued, uncredited invoices can receive payments"
+msgstr "Bara utfärdade, okrediterade fakturor kan ta emot betalningar"
+
+msgid "Invoice no longer exists"
+msgstr "Fakturan finns inte längre"

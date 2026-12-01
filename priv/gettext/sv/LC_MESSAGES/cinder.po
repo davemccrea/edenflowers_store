@@ -36,7 +36,7 @@ msgstr "visar %{start}–%{end} av %{total}"
 #: lib/cinder/filters/number_range.ex
 #, elixir-autogen
 msgid "to"
-msgstr ""
+msgstr "till"
 
 #: lib/cinder/renderers/pagination.ex
 #, elixir-autogen
@@ -86,32 +86,32 @@ msgstr "Filter"
 #: lib/cinder/collection.ex
 #, elixir-autogen, elixir-format
 msgid "Sort by:"
-msgstr ""
+msgstr "Sortera efter:"
 
 #: lib/cinder/filters/text.ex
 #, elixir-autogen, elixir-format
 msgid "Filter %{label}..."
-msgstr ""
+msgstr "Filtrera %{label}..."
 
 #: lib/cinder/filters/date_range.ex
 #, elixir-autogen, elixir-format
 msgid "From"
-msgstr ""
+msgstr "Från"
 
 #: lib/cinder/filters/number_range.ex
 #, elixir-autogen, elixir-format
 msgid "Max"
-msgstr ""
+msgstr "Max"
 
 #: lib/cinder/filters/number_range.ex
 #, elixir-autogen, elixir-format
 msgid "Min"
-msgstr ""
+msgstr "Min"
 
 #: lib/cinder/filters/autocomplete.ex
 #, elixir-autogen, elixir-format
 msgid "Search %{label}..."
-msgstr ""
+msgstr "Sök %{label}..."
 
 #: lib/cinder/renderers/pagination.ex
 #, elixir-autogen, elixir-format
@@ -121,13 +121,13 @@ msgstr "Visa {selector} per sida"
 #: lib/cinder/filters/date_range.ex
 #, elixir-autogen, elixir-format
 msgid "To"
-msgstr ""
+msgstr "Till"
 
 #: lib/cinder/filter_manager.ex
 #: lib/cinder/filters/select.ex
 #, elixir-autogen, elixir-format
 msgid "All %{label}"
-msgstr ""
+msgstr "Alla %{label}"
 
 #: lib/cinder/collection.ex
 #: lib/cinder/controls.ex
@@ -144,7 +144,7 @@ msgstr "Sök..."
 #: lib/cinder/filters/multi_select.ex
 #, elixir-autogen, elixir-format
 msgid "Select options..."
-msgstr ""
+msgstr "Välj alternativ..."
 
 #: lib/cinder/controls.ex
 #, elixir-autogen, elixir-format
@@ -160,7 +160,7 @@ msgstr "Laddar..."
 #: lib/cinder/filters/select.ex
 #, elixir-autogen, elixir-format
 msgid "No options available"
-msgstr ""
+msgstr "Inga alternativ"
 
 #: lib/cinder/collection.ex
 #: lib/cinder/filters/autocomplete.ex
@@ -171,22 +171,22 @@ msgstr "Inga resultat"
 #: lib/cinder/filters/multi_select.ex
 #, elixir-autogen, elixir-format
 msgid "%{count} selected"
-msgstr ""
+msgstr "%{count} valda"
 
 #: lib/cinder/filters/boolean.ex
 #, elixir-autogen, elixir-format
 msgid "False"
-msgstr ""
+msgstr "Nej"
 
 #: lib/cinder/filters/boolean.ex
 #, elixir-autogen, elixir-format
 msgid "True"
-msgstr ""
+msgstr "Ja"
 
 #: lib/cinder/filters/autocomplete.ex
 #, elixir-autogen, elixir-format
 msgid "Type to search more options..."
-msgstr ""
+msgstr "Skriv för att söka fler alternativ..."
 
 #: lib/cinder/collection.ex
 #, elixir-autogen, elixir-format
@@ -196,4 +196,4 @@ msgstr "Ett fel uppstod när data laddades"
 #: lib/cinder/renderers/pagination.ex
 #, elixir-autogen, elixir-format
 msgid "Page %{current}"
-msgstr ""
+msgstr "Sida %{current}"

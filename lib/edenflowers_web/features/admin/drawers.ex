@@ -252,13 +252,14 @@ defmodule EdenflowersWeb.Admin.Drawers do
   defp refusal_message(_form), do: nil
 
   # Recover fieldless messages added by `add_error(changeset, message)`, which
-  # AshPhoenix omits from formatted form errors. Use a generic message for
-  # failures such as database errors that have no customer-readable explanation.
+  # AshPhoenix omits from formatted form errors, translated like field errors.
+  # Use a generic message for failures such as database errors that have no
+  # customer-readable explanation.
   defp unformatted_message([]), do: nil
 
   defp unformatted_message(errors) do
     Enum.find_value(errors, ~t"Something went wrong. Try again in a moment.", fn
-      %Ash.Error.Changes.InvalidChanges{message: message} when is_binary(message) -> message
+      %Ash.Error.Changes.InvalidChanges{message: message} when is_binary(message) -> translate_error({message, []})
       _error -> nil
     end)
   end
@@ -282,7 +283,8 @@ defmodule EdenflowersWeb.Admin.Drawers do
     end
   end
 
-  defp error_text(%Ash.Error.Changes.InvalidChanges{message: message}) when is_binary(message), do: message
+  defp error_text(%Ash.Error.Changes.InvalidChanges{message: message}) when is_binary(message),
+    do: translate_error({message, []})
 
   defp error_text(error) do
     with impl when impl != nil <- AshPhoenix.FormData.Error.impl_for(error),

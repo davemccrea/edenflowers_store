@@ -38,8 +38,8 @@ defmodule Edenflowers.Payments.Changes.IssueInvoice do
     invoice = Invoice.get_locked(changeset.data.id, [])
 
     cond do
-      is_nil(invoice) -> Ash.Changeset.add_error(changeset, "Invoice no longer exists")
-      invoice.issued_at -> Ash.Changeset.add_error(changeset, "Invoice has already been issued")
+      is_nil(invoice) -> Ash.Changeset.add_error(changeset, ~t"This invoice no longer exists.")
+      invoice.issued_at -> Ash.Changeset.add_error(changeset, ~t"This invoice has already been issued.")
       true -> freeze(%{changeset | data: invoice}, invoice)
     end
   end
