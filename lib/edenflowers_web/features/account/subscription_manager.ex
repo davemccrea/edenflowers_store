@@ -477,6 +477,9 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
     <span :if={!@unpaid and !@booked and !@subscription.paid_by_invoice?} class="text-base-content/70 block text-sm">
       {~t"Charged #{date = Format.day_month(@subscription.charged_on, @locale)}"}
     </span>
+    <span :if={!@unpaid and !@booked and @subscription.paid_by_invoice?} class="text-base-content/70 block text-sm">
+      {~t"Billed by invoice"}
+    </span>
     """
   end
 
@@ -740,11 +743,11 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
             <.notice notice={@notice} row={:delivery} />
           </.detail_row>
 
-          <.detail_row
-            :if={@subscription.state not in [:cancelled, :payment_failed] and !@subscription.paid_by_invoice?}
-            label={~t"Card"}
-          >
-            <div class="flex items-center justify-between gap-4">
+          <.detail_row :if={@subscription.state not in [:cancelled, :payment_failed]} label={~t"Payment"}>
+            <p :if={@subscription.paid_by_invoice?} class="font-sans text-base" data-testid="subscription-payment-method">
+              {~t"By invoice"}
+            </p>
+            <div :if={!@subscription.paid_by_invoice?} class="flex items-center justify-between gap-4">
               <p class="font-sans text-base tabular-nums" data-testid="subscription-card">
                 <Fields.saved_card :if={@subscription.card_brand} card={@subscription} />
                 <span :if={!@subscription.card_brand}>{~t"Saved card"}</span>
@@ -817,6 +820,7 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
       <p :if={!@subscription.paid_by_invoice?} class="text-base-content/70 text-sm">
         {~t"Charged to your card on #{date = Format.weekday_date(@subscription.charged_on, @locale)}."}
       </p>
+      <p :if={@subscription.paid_by_invoice?} class="text-base-content/70 text-sm">{~t"Billed by invoice."}</p>
     <% end %>
     """
   end

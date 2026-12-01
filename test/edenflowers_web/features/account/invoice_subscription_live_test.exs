@@ -37,6 +37,7 @@ defmodule EdenflowersWeb.Account.InvoiceSubscriptionLiveTest do
     assert has_element?(view, "#subscription-#{subscription.id}-name", "Office bouquet")
     assert has_element?(view, "##{"subscription-" <> subscription.id}", "85")
     refute has_element?(view, "[data-testid=subscription-card]")
+    assert has_element?(view, "[data-testid=subscription-payment-method]", "By invoice")
     refute has_element?(view, "[data-testid=subscription-update-card]")
     refute has_element?(view, "#subscription-#{subscription.id}-size")
   end
