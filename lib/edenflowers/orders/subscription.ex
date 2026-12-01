@@ -383,7 +383,7 @@ defmodule Edenflowers.Orders.Subscription do
               {:array, :map},
               Edenflowers.Orders.Subscription.Calculations.ProjectedDeliveries do
       description "Its scheduled deliveries in the next 4 weeks that have no Occurrence yet, for Jennie to plan " <>
-                    "ahead: each as `%{date: scheduled, on: the day it goes, or nil when skipped, customer_can_change?}`. A paused or " <>
+                    "ahead: each as `%{date: scheduled, on: the day it goes, or nil when skipped}`. A paused or " <>
                     "held subscription has none until it's active again."
     end
 
@@ -591,7 +591,6 @@ defmodule Edenflowers.Orders.Subscription do
                   :price_per_order,
                   :fee_per_order,
                   :delivery_days,
-                  :projected_deliveries,
                   :booked_occurrence,
                   unpaid_occurrence: [:grand_total],
                   product_variant: :product
@@ -842,8 +841,8 @@ defmodule Edenflowers.Orders.Subscription do
     end
 
     update :skip_delivery do
-      description "Skips one scheduled delivery, placing no order for it; the next is unaffected. A customer " <>
-                    "can until its Change deadline; Jennie can until its order is placed."
+      description "Jennie skips one scheduled delivery until its order is placed, placing no order for it; the " <>
+                    "next is unaffected. Customers ask her."
 
       argument :date, :date, allow_nil?: false, description: "The scheduled delivery date to skip."
       accept []
@@ -963,8 +962,6 @@ defmodule Edenflowers.Orders.Subscription do
              :resume,
              :cancel,
              :change,
-             :skip_delivery,
-             :undo_delivery_change,
              :replace_card
            ]) do
       authorize_if expr(user_id == ^actor(:id))

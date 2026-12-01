@@ -49,7 +49,7 @@ msgid_plural "%{count} place(s) left"
 msgstr[0] "%{count} paikka jäljellä"
 msgstr[1] "%{count} paikkaa jäljellä"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:612
+#: lib/edenflowers_web/features/account/subscription_manager.ex:563
 #, elixir-autogen, elixir-format
 msgid "%{price} per delivery"
 msgstr "%{price} per toimitus"
@@ -92,7 +92,7 @@ msgstr "Valkoisten, persikanväristen ja ruosteenruskeiden kukkien kimppu kuivaa
 msgid "A lot depends on the flowers, but typically around 7–10 days."
 msgstr "Kestävyys riippuu paljon kukista, mutta yleensä ne kestävät noin 7–10 päivää."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:340
+#: lib/edenflowers_web/features/account/subscription_manager.ex:320
 #, elixir-autogen, elixir-format
 msgid "A new card doesn't pay for this delivery, so pay for it separately."
 msgstr "Uusi kortti ei maksa tätä toimitusta, joten maksa se erikseen."
@@ -161,14 +161,14 @@ msgid "Add-ons are sold with flowers. Add a bouquet to check out."
 msgstr "Lisätuotteita myydään vain kukkien kanssa. Lisää kimppu ostoskoriin jatkaaksesi kassalle."
 
 #: lib/edenflowers_web/components/layouts.ex:989
-#: lib/edenflowers_web/features/account/subscription_manager.ex:729
+#: lib/edenflowers_web/features/account/subscription_manager.ex:680
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:1114
 #: lib/edenflowers_web/features/marketing/contact_live.ex:76
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr "Osoite"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:441
+#: lib/edenflowers_web/features/account/subscription_manager.ex:421
 #, elixir-autogen, elixir-format
 msgid "After %{date}"
 msgstr "%{date} jälkeen"
@@ -459,7 +459,7 @@ msgstr "Peru vähintään %{days} päivää ennen kurssia, niin saat koko summan
 msgid "Cancel order"
 msgstr "Peru tilaus"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:564
+#: lib/edenflowers_web/features/account/subscription_manager.ex:544
 #, elixir-autogen, elixir-format
 msgid "Cancel subscription"
 msgstr "Peru kestotilaus"
@@ -524,8 +524,8 @@ msgstr "Arkkulaite vaaleanpunaisista neilikoista ja ruusuista puisella arkulla"
 msgid "Categories"
 msgstr "Kategoriat"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:627
-#: lib/edenflowers_web/features/account/subscription_manager.ex:715
+#: lib/edenflowers_web/features/account/subscription_manager.ex:578
+#: lib/edenflowers_web/features/account/subscription_manager.ex:666
 #: lib/edenflowers_web/features/store/gift_voucher_live.ex:322
 #, elixir-autogen, elixir-format
 msgid "Change"
@@ -560,12 +560,12 @@ msgid "Changing or stopping a subscription"
 msgstr "Kestotilauksen muuttaminen tai lopettaminen"
 
 #: lib/edenflowers_web/features/account/account_live.ex:487
-#: lib/edenflowers_web/features/account/subscription_manager.ex:478
+#: lib/edenflowers_web/features/account/subscription_manager.ex:458
 #, elixir-autogen, elixir-format
 msgid "Charged %{date}"
 msgstr "Veloitus %{date}"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:821
+#: lib/edenflowers_web/features/account/subscription_manager.ex:772
 #, elixir-autogen, elixir-format
 msgid "Charged to your card on %{date}."
 msgstr "Korttiasi veloitetaan %{date}."
@@ -624,7 +624,7 @@ msgid "Christening"
 msgstr "Ristiäiset"
 
 #: lib/edenflowers_web/components/card_drawer.ex:40
-#: lib/edenflowers_web/features/account/subscription_manager.ex:515
+#: lib/edenflowers_web/features/account/subscription_manager.ex:495
 #: lib/edenflowers_web/features/marketing/components/contact_drawer.ex:30
 #: lib/edenflowers_web/features/marketing/weddings_live.ex:241
 #, elixir-autogen, elixir-format
@@ -800,7 +800,7 @@ msgstr "Tummanpunainen ja vaaleanpunainen kimppu valkoista pukua vasten"
 msgid "Delivered"
 msgstr "Toimitettu"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:542
+#: lib/edenflowers_web/features/account/subscription_manager.ex:522
 #, elixir-autogen, elixir-format
 msgid "Deliveries"
 msgstr "Toimitukset"
@@ -810,7 +810,7 @@ msgstr "Toimitukset"
 msgid "Delivering to %{address}"
 msgstr "Toimitetaan osoitteeseen %{address}"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:697
+#: lib/edenflowers_web/features/account/subscription_manager.ex:648
 #, elixir-autogen, elixir-format
 msgid "Delivers to"
 msgstr "Toimitusosoite"
@@ -841,12 +841,12 @@ msgstr "Toimitusalue ja -ajat"
 msgid "Delivery date *"
 msgstr "Toimituspäivä *"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:667
+#: lib/edenflowers_web/features/account/subscription_manager.ex:618
 #, elixir-autogen, elixir-format
 msgid "Delivery day"
 msgstr "Toimituspäivä"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:737
+#: lib/edenflowers_web/features/account/subscription_manager.ex:688
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:321
 #, elixir-autogen, elixir-format
 msgid "Delivery instructions"
@@ -1364,7 +1364,7 @@ msgstr "Kuinka kauan säilytämme tietoja"
 msgid "How long will my flowers last, and how should I care for them?"
 msgstr "Kuinka kauan kukkani kestävät, ja miten niitä hoidetaan?"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:658
+#: lib/edenflowers_web/features/account/subscription_manager.ex:609
 #: lib/edenflowers_web/features/store/product_live.ex:384
 #, elixir-autogen, elixir-format
 msgid "How often"
@@ -1589,7 +1589,7 @@ msgid "Jennie, owner of Eden Flowers"
 msgstr "Jennie, Eden Flowersin omistaja"
 
 #: lib/edenflowers_web/features/account/account_live.ex:411
-#: lib/edenflowers_web/features/account/subscription_manager.ex:293
+#: lib/edenflowers_web/features/account/subscription_manager.ex:273
 #, elixir-autogen, elixir-format
 msgid "Keep it"
 msgstr "Pidä voimassa"
@@ -1626,12 +1626,12 @@ msgstr "Maksettavaa jäljellä"
 msgid "Let me know"
 msgstr "Ota yhteyttä"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:399
+#: lib/edenflowers_web/features/account/subscription_manager.ex:379
 #, elixir-autogen, elixir-format
 msgid "Manage"
 msgstr "Hallinnoi"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:396
+#: lib/edenflowers_web/features/account/subscription_manager.ex:376
 #, elixir-autogen, elixir-format
 msgid "Manage %{name}"
 msgstr "Hallinnoi: %{name}"
@@ -1727,7 +1727,7 @@ msgstr "Navigointivalikko"
 msgid "Need flowers before then? Get in touch and I'll gladly help."
 msgstr "Tarvitsetko kukkia jo sitä ennen? Ota yhteyttä, autan mielelläni."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:534
+#: lib/edenflowers_web/features/account/subscription_manager.ex:514
 #, elixir-autogen, elixir-format
 msgid "Need to change this one? Contact us."
 msgstr "Pitääkö tätä muuttaa? Ota yhteyttä."
@@ -1756,7 +1756,7 @@ msgid "Next"
 msgstr "Seuraava"
 
 #: lib/edenflowers_web/features/account/subscription_manager.ex:62
-#: lib/edenflowers_web/features/account/subscription_manager.ex:526
+#: lib/edenflowers_web/features/account/subscription_manager.ex:506
 #: lib/edenflowers_web/features/checkout/order_live.ex:118
 #, elixir-autogen, elixir-format
 msgid "Next delivery"
@@ -1768,12 +1768,12 @@ msgstr "Seuraava toimitus"
 msgid "Next slide"
 msgstr "Seuraava kuva"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:443
+#: lib/edenflowers_web/features/account/subscription_manager.ex:423
 #, elixir-autogen, elixir-format
 msgid "No deliveries or charges"
 msgstr "Ei toimituksia eikä veloituksia"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:843
+#: lib/edenflowers_web/features/account/subscription_manager.ex:794
 #, elixir-autogen, elixir-format
 msgid "No deliveries until the unpaid one is paid or your card is updated."
 msgstr "Ei toimituksia ennen kuin maksamaton toimitus on maksettu tai vaihdat kortin."
@@ -1808,7 +1808,7 @@ msgstr "Vastustaa oikeutettuun etuun perustuvaa käsittelyä tai suoramarkkinoin
 msgid "Office of the Data Protection Ombudsman"
 msgstr "Tietosuojavaltuutetun toimistolle"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:842
+#: lib/edenflowers_web/features/account/subscription_manager.ex:793
 #, elixir-autogen, elixir-format
 msgid "On hold"
 msgstr "Pysäytetty"
@@ -1823,8 +1823,8 @@ msgstr "Tarjouksen mukaan"
 msgid "On this page"
 msgstr "Tällä sivulla"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:452
-#: lib/edenflowers_web/features/account/subscription_manager.ex:849
+#: lib/edenflowers_web/features/account/subscription_manager.ex:432
+#: lib/edenflowers_web/features/account/subscription_manager.ex:800
 #, elixir-autogen, elixir-format
 msgid "One final delivery remains"
 msgstr "Yksi viimeinen toimitus on vielä tulossa"
@@ -1964,12 +1964,12 @@ msgstr "Maksettu tähän mennessä"
 msgid "Past"
 msgstr "Aiemmat"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:554
+#: lib/edenflowers_web/features/account/subscription_manager.ex:534
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr "Keskeytä"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:288
+#: lib/edenflowers_web/features/account/subscription_manager.ex:268
 #, elixir-autogen, elixir-format
 msgid "Pause it"
 msgstr "Keskeytä se"
@@ -1979,8 +1979,8 @@ msgstr "Keskeytä se"
 msgid "Pause or cancel anytime."
 msgstr "Keskeytä tai peru milloin tahansa."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:439
-#: lib/edenflowers_web/features/account/subscription_manager.ex:830
+#: lib/edenflowers_web/features/account/subscription_manager.ex:419
+#: lib/edenflowers_web/features/account/subscription_manager.ex:781
 #: lib/edenflowers_web/features/checkout/order_live.ex:316
 #, elixir-autogen, elixir-format
 msgid "Paused"
@@ -1994,8 +1994,8 @@ msgstr "Keskeytetty"
 msgid "Pay"
 msgstr "Maksa"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:358
-#: lib/edenflowers_web/features/account/subscription_manager.ex:420
+#: lib/edenflowers_web/features/account/subscription_manager.ex:338
+#: lib/edenflowers_web/features/account/subscription_manager.ex:400
 #, elixir-autogen, elixir-format
 msgid "Pay %{amount} now"
 msgstr "Maksa %{amount} nyt"
@@ -2031,7 +2031,7 @@ msgstr "Maksa tilauksesi"
 #: lib/edenflowers_web/features/account/account_live.ex:461
 #: lib/edenflowers_web/features/account/account_live.ex:595
 #: lib/edenflowers_web/features/account/subscription_card_live.ex:66
-#: lib/edenflowers_web/features/account/subscription_manager.ex:474
+#: lib/edenflowers_web/features/account/subscription_manager.ex:454
 #, elixir-autogen, elixir-format
 msgid "Pay now"
 msgstr "Maksa nyt"
@@ -2041,7 +2041,7 @@ msgstr "Maksa nyt"
 msgid "Pay on delivery"
 msgstr "Maksetaan toimituksen yhteydessä"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:746
+#: lib/edenflowers_web/features/account/subscription_manager.ex:697
 #: lib/edenflowers_web/features/checkout/components/fields.ex:132
 #: lib/edenflowers_web/features/checkout/order_live.ex:121
 #: lib/edenflowers_web/features/courses/course_live.ex:210
@@ -2053,7 +2053,7 @@ msgstr "Maksetaan toimituksen yhteydessä"
 msgid "Payment"
 msgstr "Maksu"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:412
+#: lib/edenflowers_web/features/account/subscription_manager.ex:392
 #: lib/edenflowers_web/features/checkout/order_live.ex:319
 #, elixir-autogen, elixir-format
 msgid "Payment failed"
@@ -2142,7 +2142,7 @@ msgstr "Noutopäivä *"
 msgid "Places"
 msgstr "Paikat"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:607
+#: lib/edenflowers_web/features/account/subscription_manager.ex:558
 #, elixir-autogen, elixir-format
 msgid "Plan"
 msgstr "Tilaus"
@@ -2323,12 +2323,12 @@ msgstr "Lähetä koodi uudelleen"
 msgid "Resend code in %{seconds}s"
 msgstr "Voit lähettää koodin uudelleen %{seconds} sekunnin kuluttua"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:554
+#: lib/edenflowers_web/features/account/subscription_manager.ex:534
 #, elixir-autogen, elixir-format
 msgid "Resume"
 msgstr "Jatka"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:835
+#: lib/edenflowers_web/features/account/subscription_manager.ex:786
 #, elixir-autogen, elixir-format
 msgid "Resume now for a delivery on %{date}."
 msgstr "Jatka nyt, niin seuraava toimitus on %{date}."
@@ -2389,8 +2389,8 @@ msgstr "Tallenna"
 msgid "Save card"
 msgstr "Tallenna kortti"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:691
-#: lib/edenflowers_web/features/account/subscription_manager.ex:741
+#: lib/edenflowers_web/features/account/subscription_manager.ex:642
+#: lib/edenflowers_web/features/account/subscription_manager.ex:692
 #, elixir-autogen, elixir-format
 msgid "Save changes"
 msgstr "Tallenna muutokset"
@@ -2401,7 +2401,7 @@ msgstr "Tallenna muutokset"
 msgid "Saved"
 msgstr "Tallennettu"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:753
+#: lib/edenflowers_web/features/account/subscription_manager.ex:704
 #, elixir-autogen, elixir-format
 msgid "Saved card"
 msgstr "Tallennettu kortti"
@@ -2579,7 +2579,7 @@ msgstr "Silkkikukkaköynnös valuu alas kakkupöydältä"
 msgid "Silk flower garland, to rent"
 msgstr "Silkkikukkaköynnös, vuokrattava"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:649
+#: lib/edenflowers_web/features/account/subscription_manager.ex:600
 #: lib/edenflowers_web/features/store/product_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Size"
@@ -2670,7 +2670,7 @@ msgid "Starts %{time}"
 msgstr "Alkaa klo %{time}"
 
 #: lib/edenflowers_web/features/account/subscription_manager.ex:62
-#: lib/edenflowers_web/features/account/subscription_manager.ex:526
+#: lib/edenflowers_web/features/account/subscription_manager.ex:506
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Tila"
@@ -2680,12 +2680,12 @@ msgstr "Tila"
 msgid "Stay signed in"
 msgstr "Pysy kirjautuneena"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:296
+#: lib/edenflowers_web/features/account/subscription_manager.ex:276
 #, elixir-autogen, elixir-format
 msgid "Stop subscription"
 msgstr "Lopeta kestotilaus"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:273
+#: lib/edenflowers_web/features/account/subscription_manager.ex:253
 #, elixir-autogen, elixir-format
 msgid "Stop your subscription?"
 msgstr "Lopetetaanko kestotilaus?"
@@ -2835,7 +2835,7 @@ msgstr "Alennus koskee ensimmäistä toimitustasi."
 msgid "The first instalment is a booking fee and is not refunded if you cancel later than four weeks before the wedding."
 msgstr "Ensimmäinen erä toimii varausmaksuna, eikä sitä palauteta, jos varaus perutaan myöhemmin kuin neljä viikkoa ennen häitä."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:816
+#: lib/edenflowers_web/features/account/subscription_manager.ex:767
 #, elixir-autogen, elixir-format
 msgid "The one after: %{date}, charged on %{charge_date}."
 msgstr "Sitä seuraava: %{date}, veloitus %{charge_date}."
@@ -2880,7 +2880,7 @@ msgstr "Tarkkoja toimitusaikoja ei ole."
 msgid "There was an error subscribing to the newsletter."
 msgstr "Uutiskirjeen tilaamisessa tapahtui virhe."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:279
+#: lib/edenflowers_web/features/account/subscription_manager.ex:259
 #, elixir-autogen, elixir-format
 msgid "There will be no more deliveries or charges."
 msgstr "Toimituksia ja veloituksia ei enää tule."
@@ -3020,7 +3020,7 @@ msgid "Two urn arrangements of coral roses and delphiniums"
 msgstr "Kaksi ruukkuasetelmaa korallinvärisistä ruusuista ja ritarinkannuksista"
 
 #: lib/edenflowers_web/features/account/account_live.ex:592
-#: lib/edenflowers_web/features/account/subscription_manager.ex:471
+#: lib/edenflowers_web/features/account/subscription_manager.ex:451
 #, elixir-autogen, elixir-format
 msgid "Unpaid"
 msgstr "Maksamatta"
@@ -3035,9 +3035,9 @@ msgstr "Voit milloin tahansa lopettaa uutiskirjeen tilauksen tai perua suostumuk
 msgid "Upcoming"
 msgstr "Tulossa"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:350
-#: lib/edenflowers_web/features/account/subscription_manager.ex:428
-#: lib/edenflowers_web/features/account/subscription_manager.ex:759
+#: lib/edenflowers_web/features/account/subscription_manager.ex:330
+#: lib/edenflowers_web/features/account/subscription_manager.ex:408
+#: lib/edenflowers_web/features/account/subscription_manager.ex:710
 #, elixir-autogen, elixir-format
 msgid "Update card"
 msgstr "Vaihda kortti"
@@ -3054,7 +3054,7 @@ msgstr "Päivitä ostoskori"
 msgid "Update your card"
 msgstr "Vaihda korttisi"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:339
+#: lib/edenflowers_web/features/account/subscription_manager.ex:319
 #, elixir-autogen, elixir-format
 msgid "Update your card to restart your subscription."
 msgstr "Vaihda korttisi, niin kestotilauksesi jatkuu."
@@ -3099,7 +3099,7 @@ msgstr "Näytä kuitti"
 msgid "Visit the shop"
 msgstr "Siirry kauppaan"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:282
+#: lib/edenflowers_web/features/account/subscription_manager.ex:262
 #, elixir-autogen, elixir-format
 msgid "Want a break instead?"
 msgstr "Haluatko mieluummin tauon?"
@@ -3109,7 +3109,7 @@ msgstr "Haluatko mieluummin tauon?"
 msgid "We cannot fulfil purchases without necessary contact and delivery details. Newsletter signup is optional."
 msgstr "Emme voi toteuttaa ostoja ilman tarvittavia yhteys- ja toimitustietoja. Uutiskirjeen tilaaminen on vapaaehtoista."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:331
+#: lib/edenflowers_web/features/account/subscription_manager.ex:311
 #, elixir-autogen, elixir-format
 msgid "We couldn't charge your card for %{date} (%{amount})."
 msgstr "Emme voineet veloittaa korttiasi toimituksesta %{date} (%{amount})."
@@ -3469,12 +3469,12 @@ msgstr "Nykyinen korttisi pysyy käytössä, kunnes tallennat uuden. Jos ongelma
 msgid "Your deliveries are charged to %{card} at the moment."
 msgstr "Toimitukset veloitetaan tällä hetkellä kortilta %{card}."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:335
+#: lib/edenflowers_web/features/account/subscription_manager.ex:315
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} (%{amount}) is still unpaid."
 msgstr "Toimituksesi %{date} (%{amount}) on vielä maksamatta."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:276
+#: lib/edenflowers_web/features/account/subscription_manager.ex:256
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} is already being prepared and will be your final delivery. There will be no deliveries or charges after that."
 msgstr "Toimitustasi %{date} valmistellaan jo, ja se on viimeinen toimituksesi. Sen jälkeen ei tule enää toimituksia eikä veloituksia."
@@ -3484,12 +3484,12 @@ msgstr "Toimitustasi %{date} valmistellaan jo, ja se on viimeinen toimituksesi. 
 msgid "Your delivery on %{date} is still unpaid, and a new card doesn't pay it."
 msgstr "Toimituksesi %{date} on vielä maksamatta, eikä uusi kortti maksa sitä."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:851
+#: lib/edenflowers_web/features/account/subscription_manager.ex:802
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} was already being prepared when you cancelled. There will be no deliveries or charges after that."
 msgstr "Toimitustasi %{date} valmisteltiin jo, kun peruit tilauksen. Sen jälkeen ei tule enää toimituksia eikä veloituksia."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:833
+#: lib/edenflowers_web/features/account/subscription_manager.ex:784
 #, elixir-autogen, elixir-format
 msgid "Your delivery on %{date} will still arrive."
 msgstr "Toimituksesi %{date} tulee silti."
@@ -3526,7 +3526,7 @@ msgstr "Viestiä ei voitu lähettää. Yritä uudelleen tai lähetä minulle sä
 msgid "Your newsletter preference couldn't be saved."
 msgstr "Uutiskirjeasetustasi ei voitu tallentaa."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:532
+#: lib/edenflowers_web/features/account/subscription_manager.ex:512
 #, elixir-autogen, elixir-format
 msgid "Your next delivery is already being prepared. You can make changes again from %{date}."
 msgstr "Seuraavaa toimitustasi valmistellaan jo. Voit taas tehdä muutoksia %{date}."
@@ -3561,8 +3561,8 @@ msgid "Your rights"
 msgstr "Oikeutesi"
 
 #: lib/edenflowers_web/features/account/subscription_card_live.ex:41
-#: lib/edenflowers_web/features/account/subscription_manager.ex:219
-#: lib/edenflowers_web/features/account/subscription_manager.ex:227
+#: lib/edenflowers_web/features/account/subscription_manager.ex:199
+#: lib/edenflowers_web/features/account/subscription_manager.ex:207
 #, elixir-autogen, elixir-format
 msgid "Your subscription couldn't be changed."
 msgstr "Kestotilaustasi ei voitu muuttaa."
@@ -3572,7 +3572,7 @@ msgstr "Kestotilaustasi ei voitu muuttaa."
 msgid "Your subscription is covered by our"
 msgstr "Kukkatilaukseesi sovelletaan"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:333
+#: lib/edenflowers_web/features/account/subscription_manager.ex:313
 #, elixir-autogen, elixir-format
 msgid "Your subscription is on hold because a payment didn't go through."
 msgstr "Kestotilauksesi on pysäytetty, koska maksu ei mennyt läpi."
@@ -3885,7 +3885,7 @@ msgstr "Kaaria ja portteja vihkimiseen sekä asetelmia ja köynnöksiä juhlapai
 msgid "Tell me your date, your venue and roughly how many guests you're expecting. If there are photos here you love, mention those too."
 msgstr "Kertokaa minulle päivämäärä, hääpaikka ja arvio vierasmäärästä. Jos täältä löytyy kuvia, joista pidätte, mainitkaa nekin."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:383
+#: lib/edenflowers_web/features/account/subscription_manager.ex:363
 #, elixir-autogen, elixir-format
 msgid "%{count} bouquet(s) so far"
 msgid_plural "%{count} bouquet(s) so far"
@@ -4478,22 +4478,22 @@ msgstr "Virheraportit: %{days} päivää."
 msgid "Our session cookie keeps your cart, language and sign-in for up to %{days} days."
 msgstr "Istuntoevästeemme säilyttää ostoskorisi, kielivalintasi ja kirjautumisesi enintään %{days} päivää."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:247
+#: lib/edenflowers_web/features/account/subscription_manager.ex:227
 #, elixir-autogen, elixir-format
 msgid "Changes saved. Your subscription is still paused. If you resume now, your updated plan starts with the delivery on %{date}."
 msgstr "Muutokset on tallennettu. Tilauksesi on edelleen tauolla. Jos jatkat tilausta nyt, muutokset tulevat voimaan %{date} toimituksesta alkaen."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:249
+#: lib/edenflowers_web/features/account/subscription_manager.ex:229
 #, elixir-autogen, elixir-format
 msgid "Changes saved. Your updated plan starts with the delivery on %{date}."
 msgstr "Muutokset on tallennettu. Ne tulevat voimaan %{date} toimituksesta alkaen."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:680
+#: lib/edenflowers_web/features/account/subscription_manager.ex:631
 #, elixir-autogen, elixir-format
 msgid "If you resume now, your updated plan starts with the delivery on %{date}."
 msgstr "Jos jatkat tilausta nyt, muutokset tulevat voimaan %{date} toimituksesta alkaen."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:682
+#: lib/edenflowers_web/features/account/subscription_manager.ex:633
 #, elixir-autogen, elixir-format
 msgid "Your updated plan starts with the delivery on %{date}."
 msgstr "Muutokset tulevat voimaan %{date} toimituksesta alkaen."
@@ -4594,72 +4594,42 @@ msgstr "Hei %{name}, Eden Flowers -tilauksesi %{reference} on nyt noudettavissa.
 msgid "Delivery details saved."
 msgstr "Toimitustiedot tallennettu."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:813
+#: lib/edenflowers_web/features/account/subscription_manager.ex:764
 #, elixir-autogen, elixir-format
 msgid "The one after: %{date}."
 msgstr "Sitä seuraava: %{date}."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:588
-#, elixir-autogen, elixir-format
-msgid "(moved)"
-msgstr "(siirretty)"
-
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:37
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:35
 #, elixir-autogen, elixir-format
 msgid "Choose another day within 6 days of the delivery."
 msgstr "Valitse toinen päivä 6 päivän sisällä toimituksesta."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:578
-#, elixir-autogen, elixir-format
-msgid "Coming deliveries"
-msgstr "Tulevat toimitukset"
-
-#: lib/edenflowers_web/features/account/subscription_manager.ex:174
-#, elixir-autogen, elixir-format
-msgid "Delivery back on its day."
-msgstr "Toimitus on taas omana päivänään."
-
-#: lib/edenflowers_web/features/account/subscription_manager.ex:164
-#, elixir-autogen, elixir-format
-msgid "Delivery skipped."
-msgstr "Toimitus ohitetaan."
-
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:28
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:26
 #, elixir-autogen, elixir-format
 msgid "Isn't one of its coming deliveries."
 msgstr "Ei ole yksi sen tulevista toimituksista."
 
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:31
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:29
 #, elixir-autogen, elixir-format
 msgid "It's too late to change this delivery."
 msgstr "Tätä toimitusta ei voi enää muuttaa."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:600
-#, elixir-autogen, elixir-format
-msgid "Skip"
-msgstr "Ohita"
-
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:40
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:38
 #, elixir-autogen, elixir-format
 msgid "That day is too soon."
 msgstr "Se päivä on liian pian."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:600
-#, elixir-autogen, elixir-format
-msgid "Undo"
-msgstr "Kumoa"
-
-#: lib/edenflowers_web/features/account/subscription_manager.ex:481
+#: lib/edenflowers_web/features/account/subscription_manager.ex:461
 #, elixir-autogen, elixir-format
 msgid "Billed by invoice"
 msgstr "Laskutetaan"
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:823
+#: lib/edenflowers_web/features/account/subscription_manager.ex:774
 #, elixir-autogen, elixir-format
 msgid "Billed by invoice."
 msgstr "Laskutetaan."
 
-#: lib/edenflowers_web/features/account/subscription_manager.ex:748
+#: lib/edenflowers_web/features/account/subscription_manager.ex:699
 #, elixir-autogen, elixir-format
 msgid "By invoice"
 msgstr "Laskulla"

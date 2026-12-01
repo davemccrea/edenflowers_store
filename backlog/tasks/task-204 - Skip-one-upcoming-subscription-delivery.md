@@ -4,7 +4,7 @@ title: Skip or move one upcoming subscription delivery
 status: done
 assignee: []
 created_date: '2026-12-01 12:23'
-updated_date: '2026-12-01 16:48'
+updated_date: '2026-12-01 20:34'
 labels:
   - spec
   - admin
@@ -26,14 +26,14 @@ A customer or Jennie skips a single upcoming delivery of any subscription, such 
 
 - Works for every subscription, card and invoice.
 - The subscription stores its skipped dates; the Occurrence job places nothing for a skipped date and moves to the next.
-- The customer can skip or undo from their account until the change deadline (3 days before, `change_deadline_days`); Jennie can until the Occurrence is placed.
+- Jennie can skip or undo until the Occurrence is placed. Customers ask her (customer skipping from the account was removed on 2026-12-01).
 - Only scheduled dates can be skipped. Changing the day or interval drops skipped dates that are no longer scheduled.
 - Skipped dates show as skipped in the coming-month view (its own spec) and on the subscription's page.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 A customer skips and un-skips a scheduled delivery from their account until the change deadline, and not after
+- [x] #1 Customers can't skip or un-skip a delivery from their account; they ask Jennie (changed 2026-12-01, see notes)
 - [x] #2 Jennie skips and un-skips a scheduled delivery from the admin until its Occurrence is placed
 - [x] #3 No Occurrence is placed or charged for a skipped date, and the next scheduled date is unaffected
 - [x] #4 Changing the day or interval drops skipped dates that are no longer scheduled
@@ -50,4 +50,6 @@ One-off changes live in `DeliveryChange` (subscription_id, date, moved_to; nil m
 UI: the Overview's not-yet-ordered rows and the subscription page's Coming deliveries have Skip, Move and Undo (`EdenflowersWeb.Admin.DeliveryChanges`); the account drawer lists Coming deliveries with Skip and Undo. Customers can move through the action, but the account offers only skip; moving stays with Jennie.
 
 Not logged in the subscription's history: paper trail records only attribute changes, and these change none.
+
+Customer skipping removed (David, 2026-12-01): it's enough that a customer can get in touch with Jennie, who skips or moves deliveries from the admin. The account drawer no longer lists Coming deliveries, customers lose the `:skip_delivery`/`:undo_delivery_change` policy, `DeliveryChangeOpen` drops its customer deadline, and `projected_deliveries` drops `customer_can_change?`.
 <!-- SECTION:NOTES:END -->

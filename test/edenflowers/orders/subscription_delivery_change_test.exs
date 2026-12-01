@@ -38,21 +38,17 @@ defmodule Edenflowers.Orders.SubscriptionDeliveryChangeTest do
      Order |> Ash.Query.filter(subscription_id == ^subscription.id) |> Ash.read!(authorize?: false)}
   end
 
-  test "a customer skips and puts back a delivery until its change deadline, and not after", ctx do
-    subscription = weekly(ctx.customer, 3)
+  test "a customer can't skip or put back their own delivery: they ask Jennie", ctx do
+    subscription = weekly(ctx.customer, 7)
     next = subscription.next_fulfillment_date
-    later = Date.add(next, 7)
 
-    assert {:ok, _} = Orders.skip_subscription_delivery(subscription, later, actor: ctx.customer)
-    assert {:ok, _} = Orders.skip_subscription_delivery(subscription, next, actor: ctx.customer)
-    assert {:ok, _} = Orders.undo_subscription_delivery_change(subscription, next, actor: ctx.customer)
+    assert {:error, %Ash.Error.Forbidden{}} =
+             Orders.skip_subscription_delivery(subscription, next, actor: ctx.customer)
 
-    closed = weekly(ctx.customer, 2)
+    {:ok, _} = Orders.skip_subscription_delivery(subscription, next, actor: ctx.admin)
 
-    assert {:error, error} =
-             Orders.skip_subscription_delivery(closed, closed.next_fulfillment_date, actor: ctx.customer)
-
-    assert Exception.message(error) =~ "too late"
+    assert {:error, %Ash.Error.Forbidden{}} =
+             Orders.undo_subscription_delivery_change(subscription, next, actor: ctx.customer)
   end
 
   test "Jennie skips a delivery until its order is placed, and only a scheduled one", ctx do
