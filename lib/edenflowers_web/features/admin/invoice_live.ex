@@ -32,7 +32,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
     :paper_trail_versions,
     :order,
     payments: [:undoable?],
-    credit_note: [:invoice, :paper_trail_versions]
+    credit_note: [:invoice, :paper_trail_versions, :sendable?]
   ]
   @impl true
   def mount(_params, _session, socket) do
@@ -208,7 +208,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   <.input
                     field={@form[:buyer_name]}
                     label={~t"Name"}
-                    required
+                    required={!business_customer?(@form)}
                     class="input w-full"
                     autocomplete="off"
                     autocapitalize="words"
@@ -217,7 +217,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                     field={@form[:buyer_email]}
                     type="email"
                     label={~t"Email"}
-                    required
+                    required={!business_customer?(@form)}
                     class="input w-full"
                     autocomplete="off"
                   />
@@ -232,7 +232,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                 <div class="mt-4">
                   <.input field={@form[:business_customer]} type="checkbox" label={~t"Business customer"} />
                 </div>
-                <div :if={@form[:business_customer].value in [true, "true"]} class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div :if={business_customer?(@form)} class="mt-4 grid gap-4 sm:grid-cols-2">
                   <.input field={@form[:company_name]} label={~t"Company name"} required class="input w-full" />
                   <.input field={@form[:business_id]} label={~t"Y-tunnus"} required class="input w-full" />
                   <div class="sm:col-span-2">
@@ -634,6 +634,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   size="sm"
                 >{~t"Download credit note"}</.button>
                 <.button
+                  :if={@invoice.credit_note.sendable?}
                   type="button"
                   phx-click="open_email"
                   phx-value-kind="credit_note"
@@ -721,7 +722,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
   def handle_event("open_email", %{"kind" => kind}, socket) when kind in ["invoice", "credit_note"] do
     record = email_record(String.to_existing_atom(kind), socket.assigns.invoice)
 
-    if record && (kind == "credit_note" || socket.assigns.invoice.sendable? == true),
+    if record && record.sendable? == true,
       do: {:noreply, EmailDrawer.open(socket, kind, record)},
       else: {:noreply, socket}
   end
@@ -1029,6 +1030,8 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
       customer_search_empty?: term != "" && customers == []
     )
   end
+
+  defp business_customer?(form), do: form[:business_customer].value in [true, "true"]
 
   defp customer_label(customer),
     do: [customer.buyer, customer.buyer_email] |> Enum.reject(&(&1 in [nil, ""])) |> Enum.join(" · ")

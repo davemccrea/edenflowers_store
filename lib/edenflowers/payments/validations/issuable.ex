@@ -1,8 +1,11 @@
 defmodule Edenflowers.Payments.Validations.Issuable do
   @moduledoc """
-  The fields an invoice must have filled before it can be issued: the buyer,
-  a business customer's company details, the date of supply and every field
-  of every line. A draft may leave any of them blank.
+  The fields an invoice must have filled before it can be issued: a private
+  customer's name and email, a business customer's company details, the date
+  of supply and every field of every line. A draft may leave any of them blank.
+
+  A business customer may have no contact person or email: some companies
+  give only their name, Y-tunnus and address. Such an invoice can't be emailed.
 
   `IssueInvoice` checks the locked draft with `errors/1`. The draft actions
   run it as a validation when asked with `check_issue?`, so the editor marks
@@ -13,7 +16,7 @@ defmodule Edenflowers.Payments.Validations.Issuable do
   @impl true
   def validate(changeset, _opts, _context) do
     invoice =
-      Map.new([:business_customer, :lines | required_fields(true)], fn field ->
+      Map.new([:business_customer, :lines | required_fields(true) ++ required_fields(false)], fn field ->
         {field, Ash.Changeset.get_attribute(changeset, field)}
       end)
 
@@ -34,7 +37,7 @@ defmodule Edenflowers.Payments.Validations.Issuable do
   end
 
   defp required_fields(true = _business_customer),
-    do: [:buyer_name, :buyer_email, :company_name, :business_id, :billing_address, :supply_date]
+    do: [:company_name, :business_id, :billing_address, :supply_date]
 
   defp required_fields(_business_customer), do: [:buyer_name, :buyer_email, :supply_date]
 

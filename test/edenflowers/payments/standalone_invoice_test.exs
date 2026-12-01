@@ -42,6 +42,30 @@ defmodule Edenflowers.Payments.StandaloneInvoiceTest do
     assert draft.business_id == "2944459-6"
   end
 
+  test "a business customer needs no contact or email, but then nothing can be emailed", %{admin: admin} do
+    company = %{
+      business_customer: true,
+      company_name: "Candex Finland Oy",
+      business_id: "3242766-6",
+      billing_address: "C/O Ecovis Finland Oy\nFirdonkatu 2 T 62\n00520 Helsinki"
+    }
+
+    {:ok, draft} =
+      Payments.create_invoice(attrs() |> Map.drop([:buyer_name, :buyer_email]) |> Map.merge(company), actor: admin)
+
+    assert {:ok, invoice} = Payments.issue_invoice(draft, actor: admin)
+    refute Ash.load!(invoice, :sendable?, authorize?: false).sendable?
+    assert {:error, _} = Payments.send_invoice(invoice, %{}, actor: admin)
+
+    {:ok, credit_note} = Payments.cancel_invoice(%{invoice_id: invoice.id, email_customer?: true}, actor: admin)
+    refute credit_note.__metadata__.emailed?
+    assert {:error, _} = Payments.send_credit_note(credit_note, %{}, actor: admin)
+
+    private = Map.delete(attrs(), :buyer_email)
+    {:ok, draft} = Payments.create_invoice(private, actor: admin)
+    assert {:error, _} = Payments.issue_invoice(draft, actor: admin)
+  end
+
   test "drafts are unnumbered, editable, and absent from receivables", %{admin: admin} do
     assert {:ok, draft} = Payments.create_invoice(%{}, actor: admin)
     assert draft.number == nil

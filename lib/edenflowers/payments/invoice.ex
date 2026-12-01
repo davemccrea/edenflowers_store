@@ -90,11 +90,12 @@ defmodule Edenflowers.Payments.Invoice do
     end
 
     attribute :buyer_name, :string do
-      description "The customer's name, as it was when invoiced."
+      description "The customer's name, as it was when invoiced. A business customer's contact person, if any."
     end
 
     attribute :buyer_email, Edenflowers.Types.Email do
-      description "Where it is sent: the customer's email when invoiced."
+      description "Where it is sent: the customer's email when invoiced. A business customer may have none, " <>
+                    "and then it can't be emailed."
     end
 
     attribute :business_customer, :boolean do
@@ -282,11 +283,13 @@ defmodule Edenflowers.Payments.Invoice do
       description "Whether it is open with some of its amount already paid, so what is left differs from its total."
     end
 
-    calculate :sendable?, :boolean, fn records, _context -> Enum.map(records, &(&1.status == :open)) end do
-      load [:status]
+    calculate :sendable?,
+              :boolean,
+              fn records, _context -> Enum.map(records, &(&1.status == :open and not is_nil(&1.buyer_email))) end do
+      load [:status, :buyer_email]
 
-      description "Whether Jennie can email it, for the first time or again: only while it is open. A paid " <>
-                    "invoice needs no email and a cancelled one has its Credit note instead. " <>
+      description "Whether Jennie can email it, for the first time or again: only while it is open and has an " <>
+                    "email. A paid invoice needs no email and a cancelled one has its Credit note instead. " <>
                     "Validations.Sendable refuses :send otherwise."
     end
 
@@ -401,7 +404,7 @@ defmodule Edenflowers.Payments.Invoice do
 
     read :previous_customers do
       description "Each invoice customer's latest issued invoice, newest first. A customer is one email (any " <>
-                    "case) as a private customer, or that email for one business and Y-tunnus. The term is " <>
+                    "case) as a private customer, or that email, or no email, for one business and Y-tunnus. The term is " <>
                     "matched on that latest invoice only, so an outdated name or company finds nothing rather " <>
                     "than prefilling stale details. Without a term, the most recent customers."
 
@@ -414,7 +417,8 @@ defmodule Edenflowers.Payments.Invoice do
                  not exists(
                    Edenflowers.Payments.Invoice,
                    not is_nil(issued_at) and number > parent(number) and
-                     buyer_email_key == parent(buyer_email_key) and
+                     (buyer_email_key == parent(buyer_email_key) or
+                        (is_nil(buyer_email_key) and is_nil(parent(buyer_email_key)))) and
                      business_customer == parent(business_customer) and
                      (business_id == parent(business_id) or (is_nil(business_id) and is_nil(parent(business_id))))
                  ) and
