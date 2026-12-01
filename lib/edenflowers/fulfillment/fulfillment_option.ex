@@ -194,7 +194,15 @@ defmodule Edenflowers.Fulfillment.FulfillmentOption do
   end
 
   validations do
-    validate present([:price_per_km, :free_dist_km, :max_dist_km]) do
+    validate present(:price_per_km) do
+      where attribute_equals(:rate_type, :dynamic)
+    end
+
+    validate present(:free_dist_km) do
+      where attribute_equals(:rate_type, :dynamic)
+    end
+
+    validate present(:max_dist_km) do
       where attribute_equals(:rate_type, :dynamic)
     end
 

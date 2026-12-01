@@ -672,7 +672,8 @@ defmodule Edenflowers.Orders.Subscription do
       argument :tax_rate_id, :uuid, description: "A new bouquet's VAT rate."
 
       validate present(:customer_email), where: [argument_equals(:customer_id, nil)]
-      validate present([:next_fulfillment_date, :fulfillment_fee_override])
+      validate present(:next_fulfillment_date)
+      validate present(:fulfillment_fee_override)
 
       validate compare(:next_fulfillment_date, greater_than_or_equal_to: &Edenflowers.ShopTime.today/0),
         message: "can't be in the past"

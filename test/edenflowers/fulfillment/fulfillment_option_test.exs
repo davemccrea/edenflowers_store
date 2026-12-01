@@ -19,12 +19,8 @@ defmodule Edenflowers.Fulfillment.FulfillmentOptionTest do
                |> Ash.Changeset.for_create(:create, %{name: "Home delivery", rate_type: :dynamic})
                |> Ash.create(authorize?: false)
 
-      assert "price_per_km,free_dist_km,max_dist_km" =
-               result
-               |> Map.get(:errors)
-               |> List.first()
-               |> Map.get(:vars)
-               |> Keyword.get(:keys)
+      fields = Enum.map(result.errors, & &1.field)
+      assert [:price_per_km, :free_dist_km, :max_dist_km] -- fields == []
     end
   end
 
