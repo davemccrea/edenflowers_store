@@ -105,7 +105,7 @@ Money that moved for exactly one order, Course booking or Invoice; a refund or U
 _Avoid_: Transaction, charge, in-person payment, offline payment, manual payment
 
 **Invoice**:
-A bill owning its buyer details, billed lines and VAT, for weddings, bespoke work and private courses, or for one Custom Order on invoice terms with nothing paid. A draft is editable and unnumbered; issuing freezes the document and assigns its number, and only its own bank-transfer Payments settle it. Issued and not credited, an Invoice for an order covers that much of the order's Balance and, until it is credited, the order can't be cancelled or edited in a way that changes its amount per VAT rate, date or terms.
+A bill owning its buyer details, billed lines and VAT, for weddings, bespoke work and private courses, or for Custom Orders on invoice terms with nothing paid: one, or several of the same customer (or, with no account, of the same Repeating order), such as a month of weekly deliveries, billed a line per order and VAT rate over a period of supply. A draft is editable and unnumbered and bills a fixed set of orders; issuing freezes the document and assigns its number, and only its own bank-transfer Payments settle it. Issued and not credited, an Invoice covers each of its orders' Balances and, until it is credited, those orders can't be cancelled or edited in a way that changes their amount per VAT rate, date or terms.
 _Avoid_: Bill, Zervant invoice, payment request (a Payment Link is not an Invoice)
 
 **Credit note**:

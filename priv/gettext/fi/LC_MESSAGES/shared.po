@@ -133,7 +133,7 @@ msgstr "Varret"
 msgid "Weight (g)"
 msgstr "Paino (g)"
 
-#: lib/edenflowers/format.ex:109
+#: lib/edenflowers/format.ex:113
 #, elixir-autogen, elixir-format
 msgid "at %{time}"
 msgstr "klo %{time}"
@@ -185,7 +185,7 @@ msgstr "Avaa navigointivalikko"
 msgid "The first %{km} km of delivery from Minimossen are free on marked bouquets."
 msgstr "Merkityille kimpuille toimituksen ensimmäiset %{km} km Minimossenista ovat ilmaisia."
 
-#: lib/edenflowers/format.ex:149
+#: lib/edenflowers/format.ex:153
 #, elixir-autogen, elixir-format
 msgid "Available from %{date}"
 msgstr "Saatavilla %{date} alkaen"

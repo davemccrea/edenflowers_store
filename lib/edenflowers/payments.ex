@@ -33,7 +33,7 @@ defmodule Edenflowers.Payments do
       define :search_invoice_customers, action: :previous_customers, args: [{:optional, :term}]
       define :find_invoice_customers, action: :find_customers, args: [{:optional, :term}]
       define :create_invoice, action: :create
-      define :create_invoice_for_order, action: :create_for_order, args: [:order_id]
+      define :create_invoice_for_orders, action: :create_for_orders, args: [:order_ids]
       define :update_invoice_draft, action: :update_draft
       define :destroy_invoice_draft, action: :destroy_draft
       define :issue_invoice, action: :issue
@@ -51,6 +51,8 @@ defmodule Edenflowers.Payments do
     end
 
     resource Edenflowers.Payments.Invoice.Version
+
+    resource Edenflowers.Payments.InvoiceOrder
 
     resource Edenflowers.Payments.CreditNote.Version
 

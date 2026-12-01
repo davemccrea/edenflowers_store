@@ -30,7 +30,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
     :payable?,
     :cancellable?,
     :paper_trail_versions,
-    :order,
+    :orders,
     payments: [:undoable?],
     credit_note: [:invoice, :paper_trail_versions, :sendable?]
   ]
@@ -263,6 +263,13 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                     help={issue_dates_hint(@form[:payment_term_days].value, @locale)}
                   />
                   <.input
+                    :if={@form[:supply_period_start].value}
+                    field={@form[:supply_period_start]}
+                    type="date"
+                    label={~t"First day of supply"}
+                    class="input w-44 xl:w-full"
+                  />
+                  <.input
                     field={@form[:supply_date]}
                     type="date"
                     label={~t"Date of supply or advance payment"}
@@ -436,7 +443,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   {Edenflowers.Payments.ReferenceNumber.format(@invoice.reference_number)}
                 </.sheet_fact>
                 <.sheet_fact :if={@invoice.supply_date} label={@invoice.supply_description || ~t"Date of supply"}>
-                  {Format.date(@invoice.supply_date, @locale)}
+                  {Format.date_period(@invoice.supply_period_start, @invoice.supply_date, @locale)}
                 </.sheet_fact>
                 <.sheet_fact :if={@invoice.customer_reference} label={~t"Customer reference"}>
                   {@invoice.customer_reference}
@@ -882,7 +889,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
 
   defp payment_label(payment, locale), do: ~t"Undone #{date = Format.date(payment.paid_at, locale)}"
 
-  defp back(%{order: %Edenflowers.Orders.Order{} = order}),
+  defp back(%{orders: [%Edenflowers.Orders.Order{} = order]}),
     do: {~t"Order #{order.order_reference}", ~p"/admin/orders/#{order.id}"}
 
   defp back(_invoice), do: {~t"Invoices", ~p"/admin/invoices"}

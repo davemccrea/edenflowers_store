@@ -136,6 +136,11 @@ defmodule Edenflowers.Payments.Invoice do
                     "were delivered or the service done, or for an advance, when it is paid. Issuing needs it."
     end
 
+    attribute :supply_period_start, :date do
+      description "The first day of supply when it bills several deliveries, printed as a period ending on " <>
+                    "supply_date. Nil for a single date of supply."
+    end
+
     attribute :supply_description, :string do
       description "Optional wording printed in place of the 'Date of supply' label, such as 'Wedding date'."
     end
@@ -178,9 +183,19 @@ defmodule Edenflowers.Payments.Invoice do
   end
 
   relationships do
-    belongs_to :order, Edenflowers.Orders.Order do
-      description "The order it bills, if any. Issued and not credited, it covers that order's Balance and " <>
-                    "locks the order. Nil for weddings, bespoke work and private courses."
+    has_many :invoice_orders, Edenflowers.Payments.InvoiceOrder do
+      description "Its links to the orders it bills, each with the Balance it billed once issued."
+    end
+
+    many_to_many :orders, Edenflowers.Orders.Order do
+      description "The orders it bills, if any. Issued and not credited, it covers their Balances and locks " <>
+                    "them. None for weddings, bespoke work and private courses."
+
+      through Edenflowers.Payments.InvoiceOrder
+      join_relationship :invoice_orders
+      source_attribute_on_join_resource :invoice_id
+      destination_attribute_on_join_resource :order_id
+      sort fulfillment_date: :asc
     end
 
     has_many :payments, Edenflowers.Payments.Payment do
@@ -369,6 +384,10 @@ defmodule Edenflowers.Payments.Invoice do
   end
 
   aggregates do
+    count :order_count, :invoice_orders do
+      description "How many orders it bills."
+    end
+
     sum :amount_paid, :payments, :amount do
       description "What has been paid on it in euros: the Payments recorded against it, refunds and Undos " <>
                     "taken off."
@@ -494,15 +513,22 @@ defmodule Edenflowers.Payments.Invoice do
       validate Validations.Issuable, where: argument_equals(:check_issue?, true)
     end
 
-    create :create_for_order do
-      description "Starts a draft invoice for an invoiceable? order, prefilled from it: its buyer, language and " <>
-                    "lines, a Delivery or Pickup fee line, the fulfillment date as the date of supply and the order " <>
-                    "number in its place. A cancelled order's draft bills its cancellation charge instead, split " <>
-                    "per VAT rate. Jennie adds the company details and edits the rest before issuing it."
+    create :create_for_orders do
+      description "Starts a draft invoice for invoiceable? orders, prefilled from the first: its buyer and " <>
+                    "language. One order gives its lines, a Delivery or Pickup fee line, the fulfillment date as " <>
+                    "the date of supply and the order number in its place. Several, all of the first's account " <>
+                    "(or Repeating order, without one), give one line per order and VAT rate and their dates as " <>
+                    "the period of supply. A cancelled order bills its cancellation charge instead, split per VAT " <>
+                    "rate. Jennie adds the company details and edits the rest before issuing it. The orders it " <>
+                    "bills are fixed: to change them she deletes the draft."
 
-      accept [:order_id]
-      validate present(:order_id)
-      change Changes.PrefillFromOrder
+      argument :order_ids, {:array, :uuid} do
+        allow_nil? false
+        constraints min_length: 1
+      end
+
+      change Changes.PrefillFromOrders
+      change manage_relationship(:order_ids, :orders, type: :append)
     end
 
     update :update_draft do
@@ -519,6 +545,7 @@ defmodule Edenflowers.Payments.Invoice do
         :payment_term_days,
         :locale,
         :lines,
+        :supply_period_start,
         :supply_date,
         :supply_description
       ]
@@ -658,6 +685,10 @@ defmodule Edenflowers.Payments.Invoice do
 
   validations do
     validate attribute_in(:locale, @locales)
+
+    validate compare(:supply_period_start, less_than_or_equal_to: :supply_date),
+      where: present([:supply_period_start, :supply_date]),
+      message: "must be on or before the date of supply"
   end
 
   policies do
@@ -682,8 +713,8 @@ defmodule Edenflowers.Payments.Invoice do
     end
   end
 
-  # The invoice register, one invoice's page, and the order whose payment
-  # section lists it all follow the same change.
+  # The invoice register and one invoice's page follow the same change. The
+  # order pages that list it follow its own topic.
   pub_sub do
     module EdenflowersWeb.Endpoint
 
@@ -694,10 +725,6 @@ defmodule Edenflowers.Payments.Invoice do
     publish_all :create, Events.admin_invoice(:id)
     publish_all :update, Events.admin_invoice(:id)
     publish_all :destroy, Events.admin_invoice(:id)
-
-    publish_all :create, Events.admin_order(:order_id)
-    publish_all :update, Events.admin_order(:order_id)
-    publish_all :destroy, Events.admin_order(:order_id)
   end
 
   # Each send, for the invoice history: sent_at keeps only the latest, and Jennie
@@ -707,7 +734,7 @@ defmodule Edenflowers.Payments.Invoice do
     store_action_name? true
     ignore_attributes [:inserted_at, :updated_at]
     # Creating one is logged from the invoice itself; only sends are versioned.
-    ignore_actions [:create, :create_for_order, :destroy_draft]
+    ignore_actions [:create, :create_for_orders, :destroy_draft]
     on_actions [:send]
     # sent_at is to the second, so a resend within the same second changes nothing but still went out.
     only_when_changed? false
@@ -725,13 +752,5 @@ defmodule Edenflowers.Payments.Invoice do
     repo Edenflowers.Repo
     table "invoices"
     migration_types amount: :decimal
-
-    custom_indexes do
-      index [:order_id], concurrently: true
-    end
-
-    references do
-      reference :order, on_delete: :restrict
-    end
   end
 end

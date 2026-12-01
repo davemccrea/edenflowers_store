@@ -39,10 +39,12 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
     case Orders.get_order_for_admin(id, actor: socket.assigns.current_user) do
       {:ok, %Order{} = order} ->
         if connected?(socket) do
+          # Its invoices change without the order: issuing, payments and credit notes.
           PubSub.subscribe([
             Events.admin_order(order.id),
             Events.admin_orders(),
             Events.admin_pass_it_on()
+            | Enum.map(order.invoice_orders, &Events.admin_invoice(&1.invoice_id))
           ])
         end
 
@@ -55,6 +57,7 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
          |> assign_order(order)
          |> assign(:fulfillment_form, nil)
          |> assign(cancelling: nil, cancel_form: nil)
+         |> assign(:invoice_candidates, nil)
          |> assign(email_form: nil, email_kind: nil, preview: nil)
          |> assign(:settlement_mode, :settle)
          |> PhotoUpload.allow([@photo_field])
@@ -187,6 +190,51 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
           locale={@locale}
           preview={@preview}
         />
+        <.admin_drawer
+          :if={@order.invoiceable?}
+          id="invoice-orders-drawer"
+          title={~t"Create invoice"}
+          stale={@stale}
+          on_close={JS.push("close_invoice_orders")}
+        >
+          <form
+            :if={@invoice_candidates}
+            id="invoice-orders-form"
+            phx-submit="create_invoice_for_orders"
+            class="flex min-h-0 flex-1 flex-col"
+          >
+            <.drawer_body>
+              <p class="text-base-content/75 text-sm">
+                {~t"Bill this customer's other orders on invoice terms on the same invoice, or leave them for later."}
+              </p>
+              <fieldset class="space-y-2">
+                <legend class="text-base-content mb-2 text-sm font-semibold">{~t"Orders"}</legend>
+                <label class="flex items-center gap-3 text-sm">
+                  <input type="checkbox" class="checkbox checkbox-sm" checked disabled />
+                  <.invoice_candidate order={@order} locale={@locale} />
+                </label>
+                <label :for={candidate <- @invoice_candidates} class="flex items-center gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    class="checkbox checkbox-sm"
+                    name="order_ids[]"
+                    value={candidate.id}
+                    checked={same_month?(candidate, @order)}
+                  />
+                  <.invoice_candidate order={candidate} locale={@locale} />
+                </label>
+              </fieldset>
+            </.drawer_body>
+            <.drawer_footer>
+              <.button type="submit" variant="primary">{~t"Create invoice"}</.button>
+              <.button
+                type="button"
+                phx-click={JS.exec("phx-hide", to: "#invoice-orders-drawer") |> JS.push("close_invoice_orders")}
+                variant="ghost"
+              >{~t"Discard"}</.button>
+            </.drawer_footer>
+          </form>
+        </.admin_drawer>
         <.email_drawer
           stale={@stale}
           form={@email_form}
@@ -438,18 +486,31 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
                 payment_message_urls={@payment_message_urls}
               />
               <div
-                :if={@order.invoices != [] || @order.invoiceable?}
+                :if={@order.invoice_orders != [] || @order.invoiceable?}
                 id="order-invoices"
                 class="border-base-content/12 mt-4 border-t pt-3 text-sm"
               >
                 <h3 class="text-base-content mb-2 font-semibold">{~t"Invoices"}</h3>
-                <ul :if={@order.invoices != []} class="space-y-1.5">
-                  <li :for={invoice <- @order.invoices} class="flex items-center justify-between gap-3">
-                    <.link navigate={~p"/admin/invoices/#{invoice.id}"} class="link link-primary tabular-nums">
-                      {if invoice.number, do: ~t"Invoice #{number = invoice.number}", else: ~t"Invoice draft"}
-                    </.link>
+                <ul :if={@order.invoice_orders != []} class="space-y-1.5">
+                  <li
+                    :for={%{invoice: invoice} = link <- @order.invoice_orders}
+                    class="flex items-center justify-between gap-3"
+                  >
+                    <span>
+                      <.link navigate={~p"/admin/invoices/#{invoice.id}"} class="link link-primary tabular-nums">
+                        {if invoice.number, do: ~t"Invoice #{number = invoice.number}", else: ~t"Invoice draft"}
+                      </.link>
+                      <span :if={link.other_order_count > 0} class="text-base-content/75">
+                        {dngettext(
+                          "admin",
+                          "with %{count} other order",
+                          "with %{count} other orders",
+                          link.other_order_count
+                        )}
+                      </span>
+                    </span>
                     <span class="flex items-center gap-2">
-                      <span :if={invoice.number} class="tabular-nums">{Format.currency(invoice.amount, @locale)}</span>
+                      <span :if={link.amount} class="tabular-nums">{Format.currency(link.amount, @locale)}</span>
                       <.badge tone={InvoicesLive.status_tone(invoice.status, invoice.overdue?)}>
                         {InvoicesLive.status_label(invoice.status, invoice.overdue?)}
                       </.badge>
@@ -753,14 +814,25 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
   end
 
   def handle_event("create_invoice", _params, socket) do
-    case Payments.create_invoice_for_order(socket.assigns.order.id, actor: socket.assigns.current_user) do
-      {:ok, invoice} ->
-        {:noreply, push_navigate(socket, to: ~p"/admin/invoices/#{invoice.id}")}
+    %{order: order, current_user: actor} = socket.assigns
 
-      {:error, _} ->
-        {:noreply, put_flash(socket, :error, ~t"This order can't be invoiced now.")}
+    case Orders.list_orders_invoiceable_with!(order.id, actor: actor) do
+      [] ->
+        {:noreply, create_invoice(socket, [])}
+
+      candidates ->
+        {:noreply,
+         socket
+         |> assign(:invoice_candidates, candidates)
+         |> push_event("js-exec", %{to: "#invoice-orders-drawer", attr: "phx-show"})}
     end
   end
+
+  def handle_event("create_invoice_for_orders", params, socket),
+    do: {:noreply, create_invoice(socket, Map.get(params, "order_ids", []))}
+
+  def handle_event("close_invoice_orders", _params, socket),
+    do: {:noreply, assign(socket, :invoice_candidates, nil)}
 
   def handle_event("validate_voucher_last_day", %{"voucher" => params}, socket) do
     {:noreply,
@@ -826,6 +898,7 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
 
   def handle_info(%Phoenix.Socket.Broadcast{event: event} = notification, socket) do
     socket = PubSub.mark_stale(socket, notification)
+    follow_new_invoice(notification.payload)
 
     message =
       if notification.topic == Events.topic(Events.admin_order(socket.assigns.order.id)),
@@ -838,6 +911,39 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
   end
 
   def handle_info(_message, socket), do: {:noreply, socket}
+
+  # An invoice made after the page opened is followed from when it links this order,
+  # so issuing, payments and its credit note keep reaching the page.
+  defp follow_new_invoice(%{data: %Payments.InvoiceOrder{invoice_id: id}, action: %{type: :create}}),
+    do: PubSub.subscribe([Events.admin_invoice(id)])
+
+  defp follow_new_invoice(_payload), do: :ok
+
+  defp create_invoice(socket, other_order_ids) do
+    order_ids = [socket.assigns.order.id | other_order_ids]
+
+    case Payments.create_invoice_for_orders(order_ids, actor: socket.assigns.current_user) do
+      {:ok, invoice} -> push_navigate(socket, to: ~p"/admin/invoices/#{invoice.id}")
+      {:error, _} -> put_flash(socket, :error, ~t"These orders can't be invoiced now.")
+    end
+  end
+
+  defp same_month?(%{fulfillment_date: a}, %{fulfillment_date: b}), do: {a.year, a.month} == {b.year, b.month}
+
+  attr :order, Order, required: true
+  attr :locale, :string, required: true
+
+  defp invoice_candidate(assigns) do
+    ~H"""
+    <span class="flex flex-1 items-center justify-between gap-3">
+      <span>
+        <span class="tabular-nums">{Format.date(@order.fulfillment_date, @locale)}</span>
+        <span class="text-base-content/75">{~t"Order #{@order.order_reference}"}</span>
+      </span>
+      <span class="tabular-nums">{Format.currency(@order.balance, @locale)}</span>
+    </span>
+    """
+  end
 
   defp repeat_interval(1), do: ~t"Every week"
   defp repeat_interval(2), do: ~t"Every 2 weeks"

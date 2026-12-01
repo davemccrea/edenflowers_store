@@ -137,7 +137,7 @@ msgstr ""
 msgid "Weight (g)"
 msgstr ""
 
-#: lib/edenflowers/format.ex:109
+#: lib/edenflowers/format.ex:113
 #, elixir-autogen, elixir-format
 msgid "at %{time}"
 msgstr ""
@@ -189,7 +189,7 @@ msgstr ""
 msgid "The first %{km} km of delivery from Minimossen are free on marked bouquets."
 msgstr ""
 
-#: lib/edenflowers/format.ex:149
+#: lib/edenflowers/format.ex:153
 #, elixir-autogen, elixir-format
 msgid "Available from %{date}"
 msgstr ""

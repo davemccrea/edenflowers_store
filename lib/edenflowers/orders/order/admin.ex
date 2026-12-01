@@ -87,7 +87,7 @@ defmodule Edenflowers.Orders.Order.Admin do
     :voucher_card_to_hand_over?,
     promotion: [gift_order: [:committed?]],
     pass_it_on_card: [:gift_order_linkable?, :card_status, :placed_orders],
-    invoices: [:status, :overdue?],
+    invoice_orders: [:other_order_count, invoice: [:status, :overdue?]],
     line_items: [:subtotal, :total],
     gift_voucher_line: [
       gift_voucher: [
@@ -318,6 +318,14 @@ defmodule Edenflowers.Orders.Order.Admin do
       # Unpaid custom orders still have to be made (ADR 0001).
       filter expr(fulfillable? and (is_nil(^arg(:date)) or fulfillment_date == ^arg(:date)))
       prepare build(sort: [fulfillment_date: :asc, route_position: :asc_nils_last, ordered_at: :asc, id: :asc])
+    end
+
+    read :invoiceable_with do
+      description "The other orders Jennie may invoice on one invoice with `order_id`, soonest first: " <>
+                    "invoiceable? orders of its account or, without one, of its Repeating order."
+
+      argument :order_id, :uuid, allow_nil?: false
+      prepare Edenflowers.Orders.Order.Preparations.InvoiceableWith
     end
 
     read :admin_show do

@@ -40,6 +40,27 @@ defmodule Edenflowers.SeedsTest do
     mikael = preview_order("Mikael Lindholm")
     assert mikael.pass_it_on_card.card_status == :not_opened
     assert mikael.pass_it_on_card.placed_orders == []
+
+    assert [combined] =
+             Edenflowers.Payments.Invoice
+             |> Ash.Query.filter(order_count > 1)
+             |> Ash.read!(authorize?: false, load: [:order_count, :overdue?, :partly_paid?])
+
+    assert {combined.order_count, combined.overdue?, combined.partly_paid?} == {4, true, true}
+    assert Date.before?(combined.supply_period_start, combined.supply_date)
+
+    # Kukka's weekly order's copy, next week's party and the New Year reception, but none already invoiced.
+    assert length(Orders.list_orders_invoiceable_with!(first_repeat("Mikael Lindqvist").id, authorize?: false)) == 3
+
+    assert [_copy] = Orders.list_orders_invoiceable_with!(first_repeat("Café Ruusu").id, authorize?: false)
+  end
+
+  defp first_repeat(name) do
+    Order
+    |> Ash.Query.filter(customer_name == ^name and not is_nil(order_repeat_id))
+    |> Ash.Query.sort(fulfillment_date: :asc)
+    |> Ash.Query.limit(1)
+    |> Ash.read_one!(authorize?: false)
   end
 
   defp preview_order(name) do

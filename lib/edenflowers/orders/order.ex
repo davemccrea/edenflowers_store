@@ -358,11 +358,19 @@ defmodule Edenflowers.Orders.Order do
       sort paid_at: :asc
     end
 
-    has_many :invoices, Edenflowers.Payments.Invoice do
-      description "The invoices Jennie made for this order, drafts and credited ones included, newest first. " <>
-                    "Money paid on them is the invoice's, never the order's."
-
+    has_many :invoice_orders, Edenflowers.Payments.InvoiceOrder do
+      description "Its links to the invoices that bill it, each with the Balance it billed once issued."
       sort inserted_at: :desc
+    end
+
+    many_to_many :invoices, Edenflowers.Payments.Invoice do
+      description "The invoices Jennie made for this order, alone or with other orders, drafts and credited " <>
+                    "ones included. Money paid on them is the invoice's, never the order's."
+
+      through Edenflowers.Payments.InvoiceOrder
+      join_relationship :invoice_orders
+      source_attribute_on_join_resource :order_id
+      destination_attribute_on_join_resource :invoice_id
     end
   end
 
@@ -966,9 +974,11 @@ defmodule Edenflowers.Orders.Order do
   end
 
   aggregates do
-    sum :amount_invoiced, :invoices, :amount do
-      description "What its issued, uncredited invoices bill in euros, which its Balance leaves to them to collect."
-      filter expr(covers_order?)
+    sum :amount_invoiced, :invoice_orders, :amount do
+      description "What its issued, uncredited invoices bill for it in euros, which its Balance leaves to them " <>
+                    "to collect."
+
+      filter expr(invoice.covers_order?)
       default Decimal.new("0")
     end
 

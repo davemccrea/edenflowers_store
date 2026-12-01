@@ -65,7 +65,7 @@ msgid "Delivery date"
 msgstr ""
 
 #: lib/edenflowers/orders/receipt_labels.ex:33
-#: lib/edenflowers/payments/changes/prefill_from_order.ex:95
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:157
 #, elixir-autogen, elixir-format
 msgid "Delivery fee"
 msgstr ""
@@ -126,7 +126,7 @@ msgid "Pickup date"
 msgstr ""
 
 #: lib/edenflowers/orders/receipt_labels.ex:34
-#: lib/edenflowers/payments/changes/prefill_from_order.ex:96
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:158
 #, elixir-autogen, elixir-format
 msgid "Pickup fee"
 msgstr ""
@@ -304,12 +304,14 @@ msgstr ""
 msgid "Payee"
 msgstr ""
 
-#: lib/edenflowers/payments/changes/prefill_from_order.ex:76
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:133
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:138
 #, elixir-autogen, elixir-format
 msgid "Cancellation charge, order #%{number}"
 msgstr ""
 
-#: lib/edenflowers/payments/changes/prefill_from_order.ex:69
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:102
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:135
 #, elixir-autogen, elixir-format
 msgid "Order #%{number}"
 msgstr ""

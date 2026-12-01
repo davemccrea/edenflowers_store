@@ -17,6 +17,7 @@ defmodule Edenflowers.EventsTest do
   alias Edenflowers.Orders.Subscription
   alias Edenflowers.Payments.CreditNote
   alias Edenflowers.Payments.Invoice
+  alias Edenflowers.Payments.InvoiceOrder
   alias Edenflowers.Pricing.Promotion
   alias Edenflowers.Pricing.WelcomeOffer
 
@@ -44,8 +45,9 @@ defmodule Edenflowers.EventsTest do
     {User, [Events.admin_customers(), Events.admin_customer(:id)]},
     {Promotion, [Events.admin_promotions(), Events.admin_promotion(:id), Events.admin_pass_it_on()]},
     {WelcomeOffer, [Events.admin_welcome_offer()]},
-    {Invoice, [Events.admin_invoices(), Events.admin_invoice(:id), Events.admin_order(:order_id)]},
-    {CreditNote, [Events.admin_invoices(), Events.admin_invoice(:invoice_id), Events.admin_order(:order_id)]},
+    {Invoice, [Events.admin_invoices(), Events.admin_invoice(:id)]},
+    {InvoiceOrder, [Events.admin_order(:order_id)]},
+    {CreditNote, [Events.admin_invoices(), Events.admin_invoice(:invoice_id)]},
     {Expense, [Events.admin_expenses(), Events.admin_expense(:id)]},
     {FulfillmentOption, [Events.admin_fulfillment_options(), Events.admin_fulfillment_option(:id)]},
     {ShopCalendar, [Events.shop_calendar_changed()]},

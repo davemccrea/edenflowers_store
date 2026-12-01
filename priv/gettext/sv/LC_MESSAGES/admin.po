@@ -175,7 +175,7 @@ msgstr "Belopp"
 
 #: lib/edenflowers_web/features/admin/drawers.ex:562
 #: lib/edenflowers_web/features/admin/gift_voucher_sale_live.ex:56
-#: lib/edenflowers_web/features/admin/invoice_live.ex:532
+#: lib/edenflowers_web/features/admin/invoice_live.ex:539
 #, elixir-autogen, elixir-format
 msgid "Amount (€)"
 msgstr "Belopp (€)"
@@ -280,8 +280,8 @@ msgid "Cancel booking"
 msgstr "Avboka bokningen"
 
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:902
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:180
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:181
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:183
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "Cancel order"
 msgstr "Avbeställ"
@@ -370,8 +370,8 @@ msgstr "Kortet nekades, vilande tills betalningslänken är betald"
 msgid "Card replaced"
 msgstr "Kortet bytt"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:121
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:339
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:124
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:387
 #: lib/edenflowers_web/features/admin/overview_live.ex:1392
 #, elixir-autogen, elixir-format
 msgid "Card to write"
@@ -409,13 +409,13 @@ msgstr "Ändra"
 msgid "Changed"
 msgstr "Ändrad"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:306
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:354
 #, elixir-autogen, elixir-format
 msgid "Check the delivery photo below, then send it again from the menu."
 msgstr "Kontrollera leveransbilden nedan och skicka sedan bekräftelsen igen från menyn."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:308
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:484
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:356
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:545
 #, elixir-autogen, elixir-format
 msgid "Check the error, then send it again from the menu."
 msgstr "Kontrollera felet och skicka sedan bekräftelsen igen från menyn."
@@ -492,8 +492,8 @@ msgstr "Bekräftelse mailad"
 msgid "Confirmation emailed."
 msgstr "Bekräftelsen har mailats."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:901
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:988
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1007
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1094
 #, elixir-autogen, elixir-format
 msgid "Confirmation queued."
 msgstr "Bekräftelsen ligger i kö."
@@ -539,7 +539,7 @@ msgstr "Bekräftelsen kunde inte mailas."
 msgid "Could not email the payment link."
 msgstr "Betalningslänken kunde inte mailas."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:993
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1099
 #, elixir-autogen, elixir-format
 msgid "Could not queue the confirmation."
 msgstr "Bekräftelsen kunde inte läggas i kö."
@@ -565,12 +565,12 @@ msgid "Could not save the profile picture."
 msgstr "Det gick inte att spara profilbilden."
 
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:402
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:994
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1100
 #, elixir-autogen, elixir-format
 msgid "Could not send the email. Try again in a moment."
 msgstr "E-postmeddelandet kunde inte skickas. Försök igen om en stund."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:992
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1098
 #, elixir-autogen, elixir-format
 msgid "Could not send the receipt. Try again in a moment."
 msgstr "Kvittot kunde inte skickas. Försök igen om en stund."
@@ -580,7 +580,7 @@ msgstr "Kvittot kunde inte skickas. Försök igen om en stund."
 msgid "Could not translate. Try again in a moment."
 msgstr "Det gick inte att översätta. Försök igen om en stund."
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:910
+#: lib/edenflowers_web/features/admin/invoice_live.ex:917
 #: lib/edenflowers_web/features/admin/payment_actions.ex:207
 #, elixir-autogen, elixir-format
 msgid "Could not undo the payment."
@@ -596,20 +596,20 @@ msgstr "Det gick inte att ladda upp bilden."
 msgid "Could not upload the picture."
 msgstr "Det gick inte att ladda upp bilden."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:303
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:869
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:351
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:975
 #, elixir-autogen, elixir-format
 msgid "Couldn't email the confirmation."
 msgstr "Bekräftelsen kunde inte mailas."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:481
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:881
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:542
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:987
 #, elixir-autogen, elixir-format
 msgid "Couldn't email the order details."
 msgstr "Beställningen kunde inte mailas."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:478
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:873
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:539
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:979
 #, elixir-autogen, elixir-format
 msgid "Couldn't email the receipt."
 msgstr "Kvittot kunde inte mailas."
@@ -659,7 +659,7 @@ msgstr "Valuta"
 
 #: lib/edenflowers_web/features/admin/customers_live.ex:55
 #: lib/edenflowers_web/features/admin/invoices_live.ex:54
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:491
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:552
 #: lib/edenflowers_web/features/admin/order_form_live.ex:114
 #: lib/edenflowers_web/features/admin/order_log.ex:215
 #: lib/edenflowers_web/features/admin/orders_live.ex:108
@@ -687,7 +687,7 @@ msgstr "Kunder"
 #: lib/edenflowers_web/features/admin/courses_live.ex:80
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:109
 #: lib/edenflowers_web/features/admin/expenses_live.ex:122
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:235
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:283
 #: lib/edenflowers_web/features/admin/order_form_live.ex:204
 #: lib/edenflowers_web/features/admin/order_log.ex:207
 #, elixir-autogen, elixir-format
@@ -760,7 +760,7 @@ msgstr "Leveransavgift efter avstånd"
 msgid "Delivery for today %{order_order_reference}"
 msgstr "Leverans för idag %{order_order_reference}"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:291
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:339
 #: lib/edenflowers_web/features/admin/order_form_live.ex:268
 #: lib/edenflowers_web/features/admin/order_log.ex:210
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:179
@@ -792,9 +792,9 @@ msgstr "Leveransbilden saknas."
 #: lib/edenflowers_web/features/admin/components/translation_fields.ex:139
 #: lib/edenflowers_web/features/admin/components/translation_fields.ex:157
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:154
-#: lib/edenflowers_web/features/admin/invoice_live.ex:309
-#: lib/edenflowers_web/features/admin/invoice_live.ex:326
-#: lib/edenflowers_web/features/admin/invoice_live.ex:450
+#: lib/edenflowers_web/features/admin/invoice_live.ex:316
+#: lib/edenflowers_web/features/admin/invoice_live.ex:333
+#: lib/edenflowers_web/features/admin/invoice_live.ex:457
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1007
 #, elixir-autogen, elixir-format
 msgid "Description"
@@ -864,7 +864,7 @@ msgstr "Ladda ner"
 msgid "Draft"
 msgstr "Utkast"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:161
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:164
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Redigera"
@@ -1075,8 +1075,8 @@ msgstr "Hitta en befintlig kund"
 msgid "Finnish"
 msgstr "Finska"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:351
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:365
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:399
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:413
 #: lib/edenflowers_web/features/admin/order_form_live.ex:371
 #: lib/edenflowers_web/features/admin/order_form_live.ex:377
 #: lib/edenflowers_web/features/admin/order_log.ex:220
@@ -1135,7 +1135,7 @@ msgid "Fulfilled"
 msgstr "Klar"
 
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:151
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:219
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:267
 #: lib/edenflowers_web/features/admin/orders_live.ex:143
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:125
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:211
@@ -1160,7 +1160,7 @@ msgstr "Bekräftelsen på leverans eller hämtning kunde inte skickas"
 msgid "Fulfillment date"
 msgstr "Leveransdatum"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:412
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:460
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1087
 #: lib/edenflowers_web/features/admin/order_log.ex:211
 #, elixir-autogen, elixir-format
@@ -1172,7 +1172,7 @@ msgstr "Leveransavgift"
 msgid "Fulfillment option not found."
 msgstr "Leveransalternativet hittades inte."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:97
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:100
 #, elixir-autogen, elixir-format
 msgid "Fulfillment:"
 msgstr "Leverans:"
@@ -1227,8 +1227,8 @@ msgid "Hide photo %{n} from the store's gallery"
 msgstr "Dölj bild %{n} i butikens bildgalleri"
 
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:175
-#: lib/edenflowers_web/features/admin/invoice_live.ex:662
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:539
+#: lib/edenflowers_web/features/admin/invoice_live.ex:669
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:600
 #: lib/edenflowers_web/features/admin/promotion_form_live.ex:195
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:259
 #, elixir-autogen, elixir-format
@@ -1262,7 +1262,7 @@ msgstr "I lager"
 msgid "In the store"
 msgstr "I butiken"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:417
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:465
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1097
 #, elixir-autogen, elixir-format
 msgid "Includes VAT"
@@ -1301,14 +1301,14 @@ msgstr "Artikel %{number}"
 msgid "Item with your own price"
 msgstr "Artikel med eget pris"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:304
+#: lib/edenflowers_web/features/admin/invoice_live.ex:311
 #: lib/edenflowers_web/features/admin/order_form_live.ex:166
 #: lib/edenflowers_web/features/admin/order_log.ex:235
 #, elixir-autogen, elixir-format
 msgid "Items"
 msgstr "Artiklar"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:400
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:448
 #, elixir-autogen, elixir-format
 msgid "Items subtotal"
 msgstr "Delsumma varor"
@@ -1328,7 +1328,7 @@ msgstr "JPG, PNG eller WebP, högst 2 MB."
 msgid "Keep booking"
 msgstr "Behåll bokningen"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:182
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:185
 #, elixir-autogen, elixir-format
 msgid "Keep order"
 msgstr "Behåll beställningen"
@@ -1400,13 +1400,13 @@ msgid "Make photo %{n} main"
 msgstr "Gör bild %{n} till huvudbild"
 
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:304
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:153
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:156
 #, elixir-autogen, elixir-format
 msgid "Mark as collected"
 msgstr "Markera som hämtad"
 
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:304
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:153
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:156
 #, elixir-autogen, elixir-format
 msgid "Mark as delivered"
 msgstr "Markera som levererad"
@@ -1434,7 +1434,7 @@ msgid "Message on Instagram"
 msgstr "Skicka meddelande på Instagram"
 
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:162
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:256
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:304
 #: lib/edenflowers_web/features/admin/order_form_live.ex:198
 #: lib/edenflowers_web/features/admin/order_log.ex:208
 #: lib/edenflowers_web/features/admin/orders_live.ex:163
@@ -1458,7 +1458,7 @@ msgstr "Minsta varukorgssumma"
 msgid "Minimum cart total (€)"
 msgstr "Minsta varukorgssumma (€)"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:535
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:596
 #, elixir-autogen, elixir-format
 msgid "Missing recipient phone"
 msgstr "Mottagarens telefon saknas"
@@ -1595,7 +1595,7 @@ msgstr "Inga fler beställningar görs eller debiteras. Det här kan inte ångra
 msgid "No sizes"
 msgstr "Inga storlekar"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:316
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:364
 #, elixir-autogen, elixir-format
 msgid "Nobody was home. The order was left here."
 msgstr "Ingen var hemma. Beställningen lämnades här."
@@ -1621,7 +1621,7 @@ msgstr "Inte sparat. Kontrollera de markerade fälten nedan."
 msgid "Not subscribed"
 msgstr "Prenumererar inte"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:641
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:702
 #, elixir-autogen, elixir-format
 msgid "Note saved."
 msgstr "Anteckningen har sparats."
@@ -1679,7 +1679,7 @@ msgstr "Kontorsmaterial"
 msgid "One size"
 msgstr "En storlek"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:366
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:414
 #: lib/edenflowers_web/features/admin/order_form_live.ex:372
 #, elixir-autogen, elixir-format
 msgid "Only you see this."
@@ -1710,8 +1710,9 @@ msgstr "Öppna kvittot i Papra"
 msgid "Options"
 msgstr "Alternativ"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:886
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:51
+#: lib/edenflowers_web/features/admin/invoice_live.ex:893
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:53
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:941
 #, elixir-autogen, elixir-format
 msgid "Order %{order_order_reference}"
 msgstr "Beställning %{order_order_reference}"
@@ -1721,7 +1722,7 @@ msgstr "Beställning %{order_order_reference}"
 msgid "Order %{reference} cancelled by the customer"
 msgstr "Kunden avbokade beställning %{reference}"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:701
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:762
 #, elixir-autogen, elixir-format
 msgid "Order cancelled."
 msgstr "Beställningen har annullerats."
@@ -1736,22 +1737,22 @@ msgstr "Beställningen mailad"
 msgid "Order details failed"
 msgstr "Beställningen kunde inte mailas"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:985
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1091
 #, elixir-autogen, elixir-format
 msgid "Order details sent."
 msgstr "Beställningen har mailats."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:897
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1003
 #, elixir-autogen, elixir-format
 msgid "Order marked as collected."
 msgstr "Beställningen har markerats som hämtad."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:896
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1002
 #, elixir-autogen, elixir-format
 msgid "Order marked as delivered."
 msgstr "Beställningen har markerats som levererad."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:66
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:69
 #: lib/edenflowers_web/features/admin/order_form_live.ex:585
 #, elixir-autogen, elixir-format
 msgid "Order not found."
@@ -1778,7 +1779,8 @@ msgstr "Beställd"
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:117
 #: lib/edenflowers_web/features/admin/customers_live.ex:66
 #: lib/edenflowers_web/features/admin/gift_voucher_sale_live.ex:33
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:79
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:82
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:211
 #: lib/edenflowers_web/features/admin/order_form_live.ex:597
 #: lib/edenflowers_web/features/admin/orders_live.ex:27
 #: lib/edenflowers_web/features/admin/orders_live.ex:41
@@ -1852,8 +1854,8 @@ msgstr "Pausad"
 #: lib/edenflowers_web/features/admin/course_booking_form_live.ex:100
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:154
 #: lib/edenflowers_web/features/admin/expenses_live.ex:89
-#: lib/edenflowers_web/features/admin/invoice_live.ex:487
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:389
+#: lib/edenflowers_web/features/admin/invoice_live.ex:494
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:437
 #: lib/edenflowers_web/features/admin/order_form_live.ex:388
 #: lib/edenflowers_web/features/admin/order_form_live.ex:433
 #: lib/edenflowers_web/features/admin/orders_live.ex:72
@@ -1942,7 +1944,7 @@ msgid "Payment reminder emailed"
 msgstr "Betalningspåminnelse mailad"
 
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:398
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:989
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1095
 #, elixir-autogen, elixir-format
 msgid "Payment reminder sent."
 msgstr "Betalningspåminnelse skickad."
@@ -1952,7 +1954,7 @@ msgstr "Betalningspåminnelse skickad."
 msgid "Payment undone."
 msgstr "Betalningen ångrad."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:105
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:108
 #, elixir-autogen, elixir-format
 msgid "Payment:"
 msgstr "Betalning:"
@@ -2063,8 +2065,8 @@ msgstr "Pris"
 msgid "Price (€)"
 msgstr "Pris (€)"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:311
-#: lib/edenflowers_web/features/admin/invoice_live.ex:348
+#: lib/edenflowers_web/features/admin/invoice_live.ex:318
+#: lib/edenflowers_web/features/admin/invoice_live.ex:355
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1018
 #, elixir-autogen, elixir-format
 msgid "Price each (€)"
@@ -2156,9 +2158,9 @@ msgstr "Kampanjer"
 msgid "Published"
 msgstr "Publicerad"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:310
-#: lib/edenflowers_web/features/admin/invoice_live.ex:337
-#: lib/edenflowers_web/features/admin/invoice_live.ex:451
+#: lib/edenflowers_web/features/admin/invoice_live.ex:317
+#: lib/edenflowers_web/features/admin/invoice_live.ex:344
+#: lib/edenflowers_web/features/admin/invoice_live.ex:458
 #: lib/edenflowers_web/features/admin/order_form_live.ex:961
 #: lib/edenflowers_web/features/admin/order_form_live.ex:993
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1034
@@ -2181,12 +2183,12 @@ msgstr "Kvitto mailat"
 msgid "Receipt failed"
 msgstr "Kvittot kunde inte mailas"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:987
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1093
 #, elixir-autogen, elixir-format
 msgid "Receipt sent."
 msgstr "Kvittot har skickats."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:521
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:582
 #: lib/edenflowers_web/features/admin/order_form_live.ex:290
 #: lib/edenflowers_web/features/admin/order_log.ex:212
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:246
@@ -2219,7 +2221,7 @@ msgstr "Registrera %{amount} som återbetalt till kunden?"
 #: lib/edenflowers_web/features/admin/components/components.ex:627
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:47
 #: lib/edenflowers_web/features/admin/drawers.ex:480
-#: lib/edenflowers_web/features/admin/invoice_live.ex:549
+#: lib/edenflowers_web/features/admin/invoice_live.ex:556
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:225
 #, elixir-autogen, elixir-format
 msgid "Record payment"
@@ -2298,7 +2300,7 @@ msgstr "Ta bort %{size}"
 msgid "Remove a seat"
 msgstr "Ta bort en plats"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:378
+#: lib/edenflowers_web/features/admin/invoice_live.ex:385
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1055
 #, elixir-autogen, elixir-format
 msgid "Remove item %{number}"
@@ -2430,7 +2432,7 @@ msgstr "Du ser beställningar för samma dag direkt."
 msgid "Save"
 msgstr "Spara"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:369
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:417
 #, elixir-autogen, elixir-format
 msgid "Save note"
 msgstr "Spara anteckningen"
@@ -2553,7 +2555,7 @@ msgstr "Skicka kvittot"
 #: lib/edenflowers_web/features/admin/email_drawer.ex:118
 #: lib/edenflowers_web/features/admin/email_drawer.ex:144
 #: lib/edenflowers_web/features/admin/email_drawer.ex:162
-#: lib/edenflowers_web/features/admin/invoice_live.ex:876
+#: lib/edenflowers_web/features/admin/invoice_live.ex:883
 #, elixir-autogen, elixir-format
 msgid "Send reminder"
 msgstr "Skicka påminnelse"
@@ -2764,7 +2766,7 @@ msgstr "Undervisningsspråk"
 msgid "Text payment link"
 msgstr "Sms:a betalningslänk"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:230
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:278
 #, elixir-autogen, elixir-format
 msgid "Text ready for pickup"
 msgstr "Sms: klar att hämtas"
@@ -2914,7 +2916,7 @@ msgid "This weekday is normally closed. Booking it anyway."
 msgstr "Den här veckodagen är normalt stängd. Bokas ändå."
 
 #: lib/edenflowers_web/features/admin/courses_live.ex:83
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:251
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:299
 #: lib/edenflowers_web/features/admin/order_form_live.ex:220
 #, elixir-autogen, elixir-format
 msgid "Time"
@@ -2936,14 +2938,14 @@ msgstr "Att ta betalt"
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:572
 #: lib/edenflowers_web/features/admin/invoice_live.ex:113
 #: lib/edenflowers_web/features/admin/invoices_live.ex:90
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:116
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:119
 #: lib/edenflowers_web/features/admin/overview_live.ex:1407
 #, elixir-autogen, elixir-format
 msgid "To collect %{amount}"
 msgstr "Att ta betalt %{amount}"
 
 #: lib/edenflowers_web/features/admin/components/components.ex:983
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:329
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:377
 #: lib/edenflowers_web/features/admin/orders_live.ex:91
 #, elixir-autogen, elixir-format
 msgid "To make"
@@ -2959,7 +2961,7 @@ msgstr "Att återbetala"
 
 #: lib/edenflowers_web/features/admin/components/components.ex:584
 #: lib/edenflowers_web/features/admin/course_detail_live.ex:573
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:117
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:120
 #, elixir-autogen, elixir-format
 msgid "To refund %{amount}"
 msgstr "Att återbetala %{amount}"
@@ -3002,13 +3004,13 @@ msgid "Tomorrow"
 msgstr "I morgon"
 
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:157
-#: lib/edenflowers_web/features/admin/invoice_live.ex:313
-#: lib/edenflowers_web/features/admin/invoice_live.ex:367
-#: lib/edenflowers_web/features/admin/invoice_live.ex:454
+#: lib/edenflowers_web/features/admin/invoice_live.ex:320
+#: lib/edenflowers_web/features/admin/invoice_live.ex:374
+#: lib/edenflowers_web/features/admin/invoice_live.ex:461
 #: lib/edenflowers_web/features/admin/minimossen_card.ex:266
 #: lib/edenflowers_web/features/admin/minimossen_card.ex:317
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:185
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:416
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:464
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1096
 #: lib/edenflowers_web/features/admin/orders_live.ex:156
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:217
@@ -3053,7 +3055,7 @@ msgstr "Slå på"
 msgid "Undid %{amount} · %{how}"
 msgstr "Ångrade %{amount} · %{how}"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:574
+#: lib/edenflowers_web/features/admin/invoice_live.ex:581
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:733
 #: lib/edenflowers_web/features/admin/overview_live.ex:130
 #, elixir-autogen, elixir-format
@@ -3071,7 +3073,7 @@ msgid "Undo %{amount} refund"
 msgstr "Ångra återbetalning på %{amount}"
 
 #: lib/edenflowers_web/features/admin/drawers.ex:527
-#: lib/edenflowers_web/features/admin/invoice_live.ex:572
+#: lib/edenflowers_web/features/admin/invoice_live.ex:579
 #, elixir-autogen, elixir-format
 msgid "Undo the %{amount} payment by %{how}? This records the opposite amount."
 msgstr "Ångra betalningen på %{amount} med %{how}? Det motsatta beloppet registreras."
@@ -3180,10 +3182,10 @@ msgid "Utilities"
 msgstr "Driftskostnader"
 
 #: lib/edenflowers_web/features/admin/course_form_live.ex:129
-#: lib/edenflowers_web/features/admin/invoice_live.ex:312
-#: lib/edenflowers_web/features/admin/invoice_live.ex:359
-#: lib/edenflowers_web/features/admin/invoice_live.ex:453
-#: lib/edenflowers_web/features/admin/invoice_live.ex:462
+#: lib/edenflowers_web/features/admin/invoice_live.ex:319
+#: lib/edenflowers_web/features/admin/invoice_live.ex:366
+#: lib/edenflowers_web/features/admin/invoice_live.ex:460
+#: lib/edenflowers_web/features/admin/invoice_live.ex:469
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1027
 #: lib/edenflowers_web/features/admin/product_form_live.ex:221
 #, elixir-autogen, elixir-format
@@ -3235,14 +3237,14 @@ msgstr "Visa betalningen på %{amount} i Stripe"
 msgid "View all orders"
 msgstr "Visa alla beställningar"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:509
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:570
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:240
 #, elixir-autogen, elixir-format
 msgid "View customer's orders"
 msgstr "Visa kundens beställningar"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:310
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:485
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:358
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:546
 #, elixir-autogen, elixir-format
 msgid "View errors"
 msgstr "Visa fel"
@@ -3254,7 +3256,7 @@ msgstr "Visa fel"
 msgid "View in store"
 msgstr "Visa i butiken"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:323
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:371
 #, elixir-autogen, elixir-format
 msgid "View photo"
 msgstr "Visa bilden"
@@ -3291,7 +3293,7 @@ msgstr "Vad kunderna betalar"
 msgid "WhatsApp payment link"
 msgstr "Skicka betalningslänk på WhatsApp"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:231
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:279
 #, elixir-autogen, elixir-format
 msgid "WhatsApp ready for pickup"
 msgstr "WhatsApp: klar att hämtas"
@@ -3632,7 +3634,7 @@ msgid "Hosting"
 msgstr "Drift"
 
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:117
-#: lib/edenflowers_web/features/admin/invoice_live.ex:432
+#: lib/edenflowers_web/features/admin/invoice_live.ex:439
 #: lib/edenflowers_web/features/admin/invoices_live.ex:80
 #, elixir-autogen, elixir-format
 msgid "Due date"
@@ -3646,7 +3648,7 @@ msgid "Needs review"
 msgstr "Behöver granskas"
 
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:58
-#: lib/edenflowers_web/features/admin/invoice_live.ex:881
+#: lib/edenflowers_web/features/admin/invoice_live.ex:888
 #, elixir-autogen, elixir-format
 msgid "Paid %{date}"
 msgstr "Betald %{date}"
@@ -3800,7 +3802,7 @@ msgid "Company name"
 msgstr "Företagets namn"
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:237
-#: lib/edenflowers_web/features/admin/invoice_live.ex:422
+#: lib/edenflowers_web/features/admin/invoice_live.ex:429
 #, elixir-autogen, elixir-format
 msgid "Y-tunnus"
 msgstr "FO-nummer"
@@ -3810,24 +3812,24 @@ msgstr "FO-nummer"
 msgid "Business details changed"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:949
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:449
+#: lib/edenflowers_web/features/admin/invoice_live.ex:956
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:501
 #, elixir-autogen, elixir-format
 msgid "Invoice %{number}"
 msgstr ""
 
 #: lib/edenflowers_web/components/layouts.ex:280
-#: lib/edenflowers_web/features/admin/invoice_live.ex:888
+#: lib/edenflowers_web/features/admin/invoice_live.ex:895
 #: lib/edenflowers_web/features/admin/invoices_live.ex:17
 #: lib/edenflowers_web/features/admin/invoices_live.ex:29
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:445
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:493
 #: lib/edenflowers_web/features/admin/search_live.ex:377
 #, elixir-autogen, elixir-format
 msgid "Invoices"
 msgstr "Fakturor"
 
 #: lib/edenflowers_web/features/admin/email_drawer.ex:163
-#: lib/edenflowers_web/features/admin/invoice_live.ex:877
+#: lib/edenflowers_web/features/admin/invoice_live.ex:884
 #, elixir-autogen, elixir-format
 msgid "Send invoice"
 msgstr ""
@@ -3837,13 +3839,13 @@ msgstr ""
 msgid "Credit note %{number} already cancels this invoice."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:815
+#: lib/edenflowers_web/features/admin/invoice_live.ex:822
 #, elixir-autogen, elixir-format
 msgid "Could not email the credit note. Try again in a moment."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/email_drawer.ex:106
-#: lib/edenflowers_web/features/admin/invoice_live.ex:645
+#: lib/edenflowers_web/features/admin/invoice_live.ex:652
 #, elixir-autogen, elixir-format
 msgid "Send credit note"
 msgstr ""
@@ -3898,7 +3900,7 @@ msgstr "Avbokningsavgift (€)"
 msgid "Cancellation charge"
 msgstr "Avbokningsavgift"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:608
+#: lib/edenflowers_web/features/admin/invoice_live.ex:615
 #, elixir-autogen, elixir-format
 msgid "A full credit note reverses this unpaid invoice and its VAT."
 msgstr ""
@@ -3908,33 +3910,33 @@ msgstr ""
 msgid "Ask the accountant to correct a paid invoice."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:837
+#: lib/edenflowers_web/features/admin/invoice_live.ex:844
 #, elixir-autogen, elixir-format
 msgid "Bank transfer recorded."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:814
+#: lib/edenflowers_web/features/admin/invoice_live.ex:821
 #, elixir-autogen, elixir-format
 msgid "Could not email the invoice. It remains issued; try sending again."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:624
-#: lib/edenflowers_web/features/admin/invoice_live.ex:627
+#: lib/edenflowers_web/features/admin/invoice_live.ex:631
+#: lib/edenflowers_web/features/admin/invoice_live.ex:634
 #, elixir-autogen, elixir-format
 msgid "Credit note"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:808
+#: lib/edenflowers_web/features/admin/invoice_live.ex:815
 #, elixir-autogen, elixir-format
 msgid "Credit note emailed."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:854
+#: lib/edenflowers_web/features/admin/invoice_live.ex:861
 #, elixir-autogen, elixir-format
 msgid "Credit note issued."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:620
+#: lib/edenflowers_web/features/admin/invoice_live.ex:627
 #, elixir-autogen, elixir-format
 msgid "Credit the entire unpaid invoice? This cannot be undone."
 msgstr ""
@@ -3945,8 +3947,8 @@ msgstr ""
 msgid "Credited"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:289
-#: lib/edenflowers_web/features/admin/invoice_live.ex:441
+#: lib/edenflowers_web/features/admin/invoice_live.ex:296
+#: lib/edenflowers_web/features/admin/invoice_live.ex:448
 #, elixir-autogen, elixir-format
 msgid "Customer reference"
 msgstr ""
@@ -3956,12 +3958,12 @@ msgstr ""
 msgid "Download PDF"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:635
+#: lib/edenflowers_web/features/admin/invoice_live.ex:642
 #, elixir-autogen, elixir-format
 msgid "Download credit note"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:780
+#: lib/edenflowers_web/features/admin/invoice_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Draft saved."
 msgstr ""
@@ -3971,40 +3973,40 @@ msgstr ""
 msgid "Email invoice"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:583
+#: lib/edenflowers_web/features/admin/invoice_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "For corrections to a paid or partly paid invoice, contact the accountant."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:431
+#: lib/edenflowers_web/features/admin/invoice_live.ex:438
 #, elixir-autogen, elixir-format
 msgid "Invoice date"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:799
-#: lib/edenflowers_web/features/admin/invoice_live.ex:949
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:449
+#: lib/edenflowers_web/features/admin/invoice_live.ex:806
+#: lib/edenflowers_web/features/admin/invoice_live.ex:956
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:501
 #, elixir-autogen, elixir-format
 msgid "Invoice draft"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:808
+#: lib/edenflowers_web/features/admin/invoice_live.ex:815
 #, elixir-autogen, elixir-format
 msgid "Invoice emailed."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:780
+#: lib/edenflowers_web/features/admin/invoice_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Invoice issued. It is ready to email."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:69
-#: lib/edenflowers_web/features/admin/invoice_live.ex:936
+#: lib/edenflowers_web/features/admin/invoice_live.ex:943
 #, elixir-autogen, elixir-format
 msgid "Invoice not found."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:621
+#: lib/edenflowers_web/features/admin/invoice_live.ex:628
 #, elixir-autogen, elixir-format
 msgid "Issue full credit note"
 msgstr ""
@@ -4024,7 +4026,7 @@ msgstr ""
 msgid "Issue this invoice? Its number, buyer details and amounts will be frozen."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:516
+#: lib/edenflowers_web/features/admin/invoice_live.ex:523
 #, elixir-autogen, elixir-format
 msgid "Last sent"
 msgstr ""
@@ -4035,12 +4037,12 @@ msgstr ""
 msgid "New invoice"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:539
+#: lib/edenflowers_web/features/admin/invoice_live.ex:546
 #, elixir-autogen, elixir-format
 msgid "Payment date"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:849
+#: lib/edenflowers_web/features/admin/invoice_live.ex:856
 #, elixir-autogen, elixir-format
 msgid "Payment reversed."
 msgstr ""
@@ -4050,13 +4052,13 @@ msgstr ""
 msgid "Payments are recorded against this invoice. Ask the accountant about this correction."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:527
+#: lib/edenflowers_web/features/admin/invoice_live.ex:534
 #, elixir-autogen, elixir-format
 msgid "Record bank transfer"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/email_drawer.ex:164
-#: lib/edenflowers_web/features/admin/invoice_live.ex:878
+#: lib/edenflowers_web/features/admin/invoice_live.ex:885
 #, elixir-autogen, elixir-format
 msgid "Resend invoice"
 msgstr ""
@@ -4067,7 +4069,7 @@ msgstr ""
 msgid "Save draft"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:691
+#: lib/edenflowers_web/features/admin/invoice_live.ex:698
 #, elixir-autogen, elixir-format
 msgid "Total incl. VAT"
 msgstr ""
@@ -4083,14 +4085,14 @@ msgstr "faktura"
 msgid "Bank transfer"
 msgstr "Banköverföring"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:789
-#: lib/edenflowers_web/features/admin/invoice_live.ex:840
-#: lib/edenflowers_web/features/admin/invoice_live.ex:896
+#: lib/edenflowers_web/features/admin/invoice_live.ex:796
+#: lib/edenflowers_web/features/admin/invoice_live.ex:847
+#: lib/edenflowers_web/features/admin/invoice_live.ex:903
 #, elixir-autogen, elixir-format
 msgid "Check the fields marked below and try again."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:388
+#: lib/edenflowers_web/features/admin/invoice_live.ex:395
 #, elixir-autogen, elixir-format
 msgid "Add item"
 msgstr ""
@@ -4106,12 +4108,12 @@ msgstr ""
 msgid "Email credit note"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:321
+#: lib/edenflowers_web/features/admin/invoice_live.ex:328
 #, elixir-autogen, elixir-format
 msgid "Item"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:390
+#: lib/edenflowers_web/features/admin/invoice_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "Prices include VAT."
 msgstr ""
@@ -4143,7 +4145,7 @@ msgstr "Faktura utfärdad"
 
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:116
 #: lib/edenflowers_web/features/admin/course_log.ex:57
-#: lib/edenflowers_web/features/admin/invoice_live.ex:613
+#: lib/edenflowers_web/features/admin/invoice_live.ex:620
 #: lib/edenflowers_web/features/admin/invoice_log.ex:48
 #: lib/edenflowers_web/features/admin/order_log.ex:188
 #, elixir-autogen, elixir-format
@@ -4152,18 +4154,18 @@ msgstr "Orsak"
 
 #: lib/edenflowers/payments/invoice_financials.ex:38
 #: lib/edenflowers/payments/invoice_financials.ex:42
-#: lib/edenflowers_web/features/admin/invoice_live.ex:398
-#: lib/edenflowers_web/features/admin/invoice_live.ex:980
+#: lib/edenflowers_web/features/admin/invoice_live.ex:405
+#: lib/edenflowers_web/features/admin/invoice_live.ex:987
 #, elixir-autogen, elixir-format
 msgid "Complete the items to see the total."
 msgstr "Fyll i raderna för att se totalsumman."
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:593
+#: lib/edenflowers_web/features/admin/invoice_live.ex:600
 #, elixir-autogen, elixir-format
 msgid "Correct this invoice"
 msgstr "Rätta den här fakturan"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:513
+#: lib/edenflowers_web/features/admin/invoice_live.ex:520
 #: lib/edenflowers_web/features/admin/invoices_live.ex:61
 #: lib/edenflowers_web/features/admin/overview_live.ex:481
 #: lib/edenflowers_web/features/admin/search_live.ex:428
@@ -4196,22 +4198,22 @@ msgstr ""
 msgid "The invoice total must be more than zero."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:438
+#: lib/edenflowers_web/features/admin/invoice_live.ex:445
 #, elixir-autogen, elixir-format
 msgid "Date of supply"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:268
+#: lib/edenflowers_web/features/admin/invoice_live.ex:275
 #, elixir-autogen, elixir-format
 msgid "Date of supply or advance payment"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:1011
+#: lib/edenflowers_web/features/admin/invoice_live.ex:1018
 #, elixir-autogen, elixir-format
 msgid "Dated the day it is issued."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:1009
+#: lib/edenflowers_web/features/admin/invoice_live.ex:1016
 #, elixir-autogen, elixir-format
 msgid "Dated the day it is issued. Issued today, it is due %{date}."
 msgstr ""
@@ -4221,12 +4223,14 @@ msgstr ""
 msgid "Payment term (days)"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:295
+#: lib/edenflowers_web/features/admin/invoice_live.ex:302
 #, elixir-autogen, elixir-format
 msgid "Wedding date"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:467
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:196
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:229
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:528
 #, elixir-autogen, elixir-format
 msgid "Create invoice"
 msgstr ""
@@ -4247,22 +4251,12 @@ msgstr ""
 msgid "Invoiced"
 msgstr ""
 
-#: lib/edenflowers/payments/changes/prefill_from_order.ex:60
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:90
 #, elixir-autogen, elixir-format
 msgid "Only an order on invoice terms with nothing paid and a balance to collect can be invoiced."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:761
-#, elixir-autogen, elixir-format
-msgid "This order can't be invoiced now."
-msgstr ""
-
-#: lib/edenflowers/payments/changes/issue_invoice.ex:83
-#, elixir-autogen, elixir-format
-msgid "This order can't be invoiced now: it has a payment or an invoice, or isn't on invoice terms."
-msgstr ""
-
-#: lib/edenflowers/payments/changes/issue_invoice.ex:87
+#: lib/edenflowers/payments/changes/issue_invoice.ex:101
 #, elixir-autogen, elixir-format
 msgid "The invoice comes to %{invoiced}, but the order has %{balance} to collect. Make them match."
 msgstr ""
@@ -4272,49 +4266,49 @@ msgstr ""
 msgid "Credit the invoice first: this edit changes what it bills for each VAT rate."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:504
+#: lib/edenflowers_web/features/admin/invoice_live.ex:511
 #, elixir-autogen, elixir-format
 msgid "Balance due"
 msgstr "Att betala"
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:200
-#: lib/edenflowers_web/features/admin/invoice_live.ex:414
+#: lib/edenflowers_web/features/admin/invoice_live.ex:421
 #, elixir-autogen, elixir-format
 msgid "Bill to"
 msgstr "Faktureras"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:556
+#: lib/edenflowers_web/features/admin/invoice_live.ex:563
 #, elixir-autogen, elixir-format
 msgid "Entered a transfer by mistake?"
 msgstr "Registrerade du en betalning av misstag?"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:430
+#: lib/edenflowers_web/features/admin/invoice_live.ex:437
 #, elixir-autogen, elixir-format
 msgid "Invoice number"
 msgstr "Fakturanummer"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:491
+#: lib/edenflowers_web/features/admin/invoice_live.ex:498
 #, elixir-autogen, elixir-format
 msgid "Invoice total"
 msgstr "Fakturans summa"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:452
+#: lib/edenflowers_web/features/admin/invoice_live.ex:459
 #, elixir-autogen, elixir-format
 msgid "Price each"
 msgstr "À-pris"
 
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:122
-#: lib/edenflowers_web/features/admin/invoice_live.ex:435
+#: lib/edenflowers_web/features/admin/invoice_live.ex:442
 #, elixir-autogen, elixir-format
 msgid "Reference number"
 msgstr "Referensnummer"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:684
+#: lib/edenflowers_web/features/admin/invoice_live.ex:691
 #, elixir-autogen, elixir-format
 msgid "Total excl. VAT"
 msgstr "Totalt exkl. moms"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:687
+#: lib/edenflowers_web/features/admin/invoice_live.ex:694
 #, elixir-autogen, elixir-format
 msgid "VAT %{rate}%"
 msgstr "Moms %{rate}%"
@@ -4324,7 +4318,7 @@ msgstr "Moms %{rate}%"
 msgid "Search customer or reference…"
 msgstr "Sök kund eller referens…"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:883
+#: lib/edenflowers_web/features/admin/invoice_live.ex:890
 #, elixir-autogen, elixir-format
 msgid "Undone %{date}"
 msgstr "Ångrad %{date}"
@@ -4477,12 +4471,12 @@ msgstr ""
 msgid "Delete this draft? This cannot be undone."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:827
+#: lib/edenflowers_web/features/admin/invoice_live.ex:834
 #, elixir-autogen, elixir-format
 msgid "Draft deleted."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:830
+#: lib/edenflowers_web/features/admin/invoice_live.ex:837
 #, elixir-autogen, elixir-format
 msgid "This invoice is no longer a draft, so it can't be deleted."
 msgstr ""
@@ -4527,12 +4521,12 @@ msgstr "Skicka vidare-kort"
 msgid "Card %{code} has already been opened, or went with another order."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:650
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:711
 #, elixir-autogen, elixir-format
 msgid "Card linked."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:660
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:721
 #, elixir-autogen, elixir-format
 msgid "Card removed."
 msgstr ""
@@ -4612,7 +4606,7 @@ msgstr ""
 msgid "Remove card %{code} from this gift?"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:983
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1089
 #, elixir-autogen, elixir-format
 msgid "The card can't change now: the gift has been delivered or cancelled, or its recipient opened the card."
 msgstr ""
@@ -4680,7 +4674,7 @@ msgstr ""
 msgid "Change last day"
 msgstr "Ändra sista dagen"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:991
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1097
 #, elixir-autogen, elixir-format
 msgid "Could not send the gift voucher. Check the address and try again."
 msgstr "Presentkortet kunde inte skickas. Kontrollera adressen och försök igen."
@@ -4701,7 +4695,7 @@ msgstr "Maila presentkortet"
 msgid "Gift voucher emailed"
 msgstr "Presentkortet mailat"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:986
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1092
 #, elixir-autogen, elixir-format
 msgid "Gift voucher sent."
 msgstr "Presentkortet skickat."
@@ -4711,7 +4705,7 @@ msgstr "Presentkortet skickat."
 msgid "Last day"
 msgstr "Sista dag"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:781
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:853
 #, elixir-autogen, elixir-format
 msgid "Last day changed."
 msgstr "Sista dagen ändrad."
@@ -4825,12 +4819,12 @@ msgstr ""
 msgid "New voucher"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:280
+#: lib/edenflowers_web/features/admin/invoice_live.ex:287
 #, elixir-autogen, elixir-format
 msgid "Additional details"
 msgstr "Ytterligare uppgifter"
 
-#: lib/edenflowers_web/features/admin/invoice_live.ex:294
+#: lib/edenflowers_web/features/admin/invoice_live.ex:301
 #, elixir-autogen, elixir-format
 msgid "Label for the date of supply"
 msgstr ""
@@ -4917,6 +4911,7 @@ msgstr ""
 msgid "Delivery day"
 msgstr "Leveransdag"
 
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:234
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "Discard"
@@ -5085,7 +5080,7 @@ msgstr "Den ursprungliga gåvan är inte kopplad"
 msgid "All unfinished"
 msgstr "Alla ej överlämnade"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:143
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:146
 #, elixir-autogen, elixir-format
 msgid "Mark as ready"
 msgstr "Markera som klar"
@@ -5101,18 +5096,18 @@ msgid "Marked ready"
 msgstr "Markerad som klar"
 
 # %{at} is the local date and time when Jennie marked the order prepared.
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:225
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:273
 #, elixir-autogen, elixir-format
 msgid "Marked ready %{at}"
 msgstr "Markerad som klar %{at}"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:566
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:627
 #: lib/edenflowers_web/features/admin/overview_live.ex:1418
 #, elixir-autogen, elixir-format
 msgid "Order marked as ready."
 msgstr "Beställningen har markerats som klar."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:576
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:637
 #: lib/edenflowers_web/features/admin/overview_live.ex:209
 #, elixir-autogen, elixir-format
 msgid "Order returned to To make."
@@ -5140,7 +5135,7 @@ msgstr "Klar att hämtas"
 msgid "Returned to To make"
 msgstr "Återställd till Att göra"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:975
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:1081
 #: lib/edenflowers_web/features/admin/overview_live.ex:1424
 #, elixir-autogen, elixir-format
 msgid "The order has changed. Check its status and try again."
@@ -5305,7 +5300,7 @@ msgstr[1] "%{count} platser"
 msgid "Expires %{date}"
 msgstr "Upphör %{date}"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:264
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:312
 #: lib/edenflowers_web/features/admin/search_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "Gift for"
@@ -6177,35 +6172,35 @@ msgstr "Kunde inte lägga nästa upprepning av beställning %{reference}"
 msgid "Doesn't repeat"
 msgstr "Upprepas inte"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:843
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:949
 #: lib/edenflowers_web/features/admin/order_form_live.ex:247
 #, elixir-autogen, elixir-format
 msgid "Every 2 weeks"
 msgstr "Varannan vecka"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:844
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:950
 #: lib/edenflowers_web/features/admin/order_form_live.ex:247
 #, elixir-autogen, elixir-format
 msgid "Every 4 weeks"
 msgstr "Var fjärde vecka"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:842
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:948
 #: lib/edenflowers_web/features/admin/order_form_live.ex:247
 #, elixir-autogen, elixir-format
 msgid "Every week"
 msgstr "Varje vecka"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:247
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:295
 #, elixir-autogen, elixir-format
 msgid "Next order: %{date}"
 msgstr "Nästa beställning: %{date}"
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:670
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:731
 #, elixir-autogen, elixir-format
 msgid "Order no longer repeats."
 msgstr "Beställningen upprepas inte längre."
 
-#: lib/edenflowers_web/features/admin/order_detail_live.ex:243
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:291
 #: lib/edenflowers_web/features/admin/order_form_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Repeat"
@@ -6230,3 +6225,45 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Unpaid expenses"
 msgstr "Obetalda utgifter"
+
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:208
+#, elixir-autogen, elixir-format
+msgid "Bill this customer's other orders on invoice terms on the same invoice, or leave them for later."
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/invoice_live.ex:269
+#, elixir-autogen, elixir-format
+msgid "First day of supply"
+msgstr ""
+
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:93
+#, elixir-autogen, elixir-format
+msgid "Only orders of the same customer, or of the same Repeating order, can be invoiced together."
+msgstr ""
+
+#: lib/edenflowers/payments/changes/issue_invoice.ex:97
+#, elixir-autogen, elixir-format
+msgid "Order %{number} can't be invoiced now: it has a payment or an invoice, or isn't on invoice terms."
+msgstr ""
+
+#: lib/edenflowers/payments/changes/issue_invoice.ex:105
+#, elixir-autogen, elixir-format
+msgid "The invoice comes to %{invoiced}, but its orders have %{balance} to collect. Make them match."
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:927
+#, elixir-autogen, elixir-format
+msgid "These orders can't be invoiced now."
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/order_detail_live.ex:504
+#, elixir-autogen, elixir-format
+msgid "with %{count} other order"
+msgid_plural "with %{count} other orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/edenflowers/payments/changes/issue_invoice.ex:109
+#, elixir-autogen, elixir-format
+msgid "The invoice's amounts per VAT rate differ from its orders'. Make them match, or delete the draft and create it again."
+msgstr ""

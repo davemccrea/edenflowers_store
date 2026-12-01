@@ -94,6 +94,10 @@ defmodule Edenflowers.Format do
     Localize.Date.to_string!(date, locale: locale, format: "d.M.yyyy")
   end
 
+  @doc ~s(A period of dates, e.g. "3.11.2026–24.11.2026", or just the last date when there is no first.)
+  def date_period(nil, last, locale), do: date(last, locale)
+  def date_period(first, last, locale), do: date(first, locale) <> "–" <> date(last, locale)
+
   @doc ~s(Localized clock time, e.g. "10:00" / "10.00".)
   @spec time(Time.t() | nil, Localize.Locale.locale_id()) :: String.t() | nil
   def time(nil, _locale), do: nil

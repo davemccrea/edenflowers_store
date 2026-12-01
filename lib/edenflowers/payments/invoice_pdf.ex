@@ -103,7 +103,8 @@ defmodule Edenflowers.Payments.InvoicePdf do
       number: invoice.number,
       invoice_date: Format.date(invoice.invoice_date, locale),
       due_date: Format.date(invoice.due_date, locale),
-      supply_date: if(invoice.supply_date, do: Format.date(invoice.supply_date, locale)),
+      supply_date:
+        if(invoice.supply_date, do: Format.date_period(invoice.supply_period_start, invoice.supply_date, locale)),
       supply_description: invoice.supply_description,
       late_interest_rate: percent(seller["late_interest_rate"], locale),
       customer_reference: invoice.customer_reference,

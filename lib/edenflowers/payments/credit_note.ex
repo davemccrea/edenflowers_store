@@ -70,11 +70,6 @@ defmodule Edenflowers.Payments.CreditNote do
     calculate :sendable?, :boolean, expr(not is_nil(invoice.buyer_email)) do
       description "Whether it can be emailed: only when the Invoice it cancels has an email to send it to."
     end
-
-    calculate :order_id, :uuid, expr(invoice.order_id) do
-      description "The order whose invoice this credit note cancels, for the order page's topic."
-      allow_nil? true
-    end
   end
 
   identities do
@@ -167,9 +162,6 @@ defmodule Edenflowers.Payments.CreditNote do
 
     publish_all :create, Events.admin_invoice(:invoice_id)
     publish_all :update, Events.admin_invoice(:invoice_id)
-
-    publish_all :create, Events.admin_order(:order_id)
-    publish_all :update, Events.admin_order(:order_id)
   end
 
   paper_trail do

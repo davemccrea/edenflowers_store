@@ -1452,26 +1452,56 @@ Payments.create_invoice!(
   actor: jennie
 )
 
-# This company's standing order is overdue and partly paid by bank transfer.
-# Its sent invoice makes the next send a reminder.
-overdue =
-  issue_and_send.(%{
-    buyer_name: "Mikael Lindqvist",
-    buyer_email: "office@kukka.fi",
-    business_customer: true,
-    company_name: "Kukka Oy Ab",
-    business_id: "2944459-6",
-    billing_address: "Kauppakatu 1\n65100 Vaasa",
-    customer_reference: "PO 2026-114",
-    locale: "fi",
-    supply_date: fulfillment_date_for.(-40),
-    supply_description: "Aulan kukat, syyskuu",
-    lines: [invoice_line.("Aulan kukkasidonta, 4 viikkoa", "320.00", "25.5")]
+# Kukka Oy Ab has weekly lobby flowers on invoice terms. Jennie entered the
+# first four weeks' by hand, one order a week, and billed them together: one
+# line per order and VAT rate, and their dates as the period of supply. The invoice
+# is overdue and partly paid by bank transfer, and its sent email makes the
+# next send a reminder. Orders are created today and backdated, because
+# Jennie can't place one in the past.
+kukka = %{
+  customer_name: "Mikael Lindqvist",
+  customer_email: "office@kukka.fi",
+  locale: "fi",
+  payment_terms: :invoice
+}
+
+lobby_flowers = [custom_line.("Aulan kukat", "80.00"), catalogue_line.("Dark Chocolate Truffles", nil, 1)]
+
+delivered_days_ago = fn attrs, days_ago ->
+  attrs
+  |> Map.put(:days_out, 0)
+  |> place_custom.()
+  |> Orders.mark_order_ready!(actor: jennie)
+  |> Orders.mark_order_fulfilled!(actor: jennie)
+  |> Ash.Seed.update!(%{
+    ordered_at: DateTime.add(DateTime.utc_now(), -(days_ago + 3), :day),
+    fulfillment_date: fulfillment_date_for.(-days_ago)
   })
+end
 
-overdue = Ash.Seed.update!(overdue, %{invoice_date: Date.add(today, -38), due_date: Date.add(today, -24)})
+last_month =
+  for days_ago <- [47, 40, 33, 26], do: delivered_days_ago.(Map.put(kukka, :line_items, lobby_flowers), days_ago)
 
-Payments.record_invoice_payment!(overdue, "120.00", %{paid_on: Date.add(today, -20)}, actor: jennie)
+overdue =
+  last_month
+  |> Enum.map(& &1.id)
+  |> Payments.create_invoice_for_orders!(actor: jennie)
+  |> Payments.update_invoice_draft!(
+    %{
+      business_customer: true,
+      company_name: "Kukka Oy Ab",
+      business_id: "2944459-6",
+      billing_address: "Kauppakatu 1\n65100 Vaasa",
+      customer_reference: "PO 2026-114"
+    },
+    actor: jennie
+  )
+  |> Payments.issue_invoice!(actor: jennie)
+  |> Payments.send_invoice!(actor: jennie)
+
+overdue = Ash.Seed.update!(overdue, %{invoice_date: Date.add(today, -24), due_date: Date.add(today, -10)})
+
+Payments.record_invoice_payment!(overdue, "120.00", %{paid_on: Date.add(today, -5)}, actor: jennie)
 
 # This invoice is paid in full by bank transfer.
 paid =
@@ -1495,8 +1525,9 @@ credited =
 
 Payments.cancel_invoice!(%{invoice_id: credited.id, reason: "Laskutettu väärälle asiakkaalle"}, actor: jennie)
 
-# This custom order is for the same company on invoice terms. It is delivered
-# today and invoiced, so the order is locked until the invoice is credited.
+# This order for the same company is delivered today and invoiced on its own,
+# so it is locked until the invoice is credited. Create invoice prefilled the
+# company details from the company's latest invoice.
 invoiced_order =
   place_custom.(%{
     customer_name: "Mikael Lindqvist",
@@ -1509,20 +1540,50 @@ invoiced_order =
   |> Orders.mark_order_ready!(actor: jennie)
   |> Orders.mark_order_fulfilled!(actor: jennie)
 
-Payments.create_invoice_for_order!(invoiced_order.id, actor: jennie)
+Payments.create_invoice_for_orders!([invoiced_order.id], actor: jennie)
 |> Payments.issue_invoice!(actor: jennie)
 |> Payments.send_invoice!(actor: jennie)
 
-# Next week's order is not invoiced yet. Create invoice prefills the company
-# details from its latest invoice.
-place_custom.(%{
-  customer_name: "Mikael Lindqvist",
-  customer_email: "office@kukka.fi",
-  locale: "fi",
-  days_out: 7,
+# The daily job places a Repeating order's next order 14 days ahead. This runs
+# it now for every date already due.
+place_due_repeats = fn order ->
+  Ash.load!(order, :order_repeat, authorize?: false).order_repeat
+  |> Stream.iterate(&Ash.update!(&1, %{}, action: :place_next, actor: Actors.system_actor()))
+  |> Enum.find(&(Date.diff(&1.next_on, today) > 14))
+end
+
+# From this month the lobby flowers repeat weekly, so the next two weeks'
+# orders are placed. With next week's party flowers, Create invoice on any of
+# them offers the others, ticking those in its month; the New Year reception
+# falls in another month, so it starts unticked.
+kukka
+|> Map.merge(%{days_out: 1, repeat_every_weeks: 1, line_items: lobby_flowers})
+|> place_custom.()
+|> place_due_repeats.()
+
+place_custom.(
+  Map.merge(kukka, %{
+    days_out: 7,
+    line_items: [custom_line.("Joulujuhlan pöytäkukat", "380.00"), catalogue_line.("Bouquet 1", :large, 2)]
+  })
+)
+
+place_custom.(Map.merge(kukka, %{days_out: 40, line_items: [custom_line.("Uudenvuoden vastaanoton kukat", "260.00")]}))
+
+# This café gave only a phone number, so it has no account. Its weekly table
+# flowers can still share an invoice, because they belong to one Repeating
+# order. The invoice needs its company details, and can be printed but not emailed.
+%{
+  customer_name: "Café Ruusu",
+  customer_phone_number: "06 3177 200",
+  locale: "sv-FI",
   payment_terms: :invoice,
-  line_items: [custom_line.("Joulujuhlan pöytäkukat", "380.00"), catalogue_line.("Bouquet 1", :large, 2)]
-})
+  days_out: 2,
+  repeat_every_weeks: 1,
+  line_items: [custom_line.("Bordsblommor, 6 vaser", "54.00")]
+}
+|> place_custom.()
+|> place_due_repeats.()
 
 # These tags represent links Jennie has shared, giving the share drawer chips
 # to pick and remove. Production starts with none.

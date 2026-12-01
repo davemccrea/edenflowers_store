@@ -809,10 +809,48 @@ defmodule EdenflowersWeb.Admin.CustomOrderLiveTest do
     end
   end
 
+  test "invoicing an order offers the customer's other orders, ticking those of the same month", ctx do
+    invoiced = %{payment_terms: :invoice, customer_email: "office@kukka.fi"}
+    order = place_custom_order(ctx, invoiced)
+    same_month = place_custom_order(ctx, invoiced)
+    later = place_custom_order(ctx, Map.put(invoiced, :fulfillment_date, Date.add(tomorrow(), 40)))
+
+    {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{order.id}")
+    view |> element(~s|#order-invoices button[phx-click="create_invoice"]|) |> render_click()
+
+    assert has_element?(view, ~s|#invoice-orders-form input[value="#{same_month.id}"][checked]|)
+    assert has_element?(view, ~s|#invoice-orders-form input[value="#{later.id}"]:not([checked])|)
+
+    assert {:error, {:live_redirect, %{to: "/admin/invoices/" <> invoice_id}}} =
+             view |> form("#invoice-orders-form", %{"order_ids" => [same_month.id]}) |> render_submit()
+
+    {:ok, draft} = Edenflowers.Payments.get_invoice(invoice_id, actor: ctx.admin)
+    {:ok, _invoice} = Edenflowers.Payments.issue_invoice(draft, actor: ctx.admin)
+
+    {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{same_month.id}")
+    assert has_element?(view, "#order-invoices", "with 1 other order")
+    assert has_element?(view, "#order-invoices", "85,00")
+  end
+
+  test "an order page follows an invoice made after it opened, through to its credit note", ctx do
+    order = place_custom_order(ctx, %{payment_terms: :invoice, customer_email: "office@kukka.fi"})
+    {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{order.id}")
+
+    {:ok, draft} = Edenflowers.Payments.create_invoice_for_orders([order.id], actor: ctx.admin)
+    {:ok, invoice} = Edenflowers.Payments.issue_invoice(draft, actor: ctx.admin)
+
+    # Saving a note reloads the order and clears the warning about changes made elsewhere.
+    view |> form("#florist-note-form", note: %{florist_note: "Reception desk"}) |> render_submit()
+    refute has_element?(view, "#editor-stale-notice")
+
+    {:ok, _} = Edenflowers.Payments.cancel_invoice(%{invoice_id: invoice.id}, actor: ctx.admin)
+    assert has_element?(view, "#editor-stale-notice")
+  end
+
   describe "editing an invoiced order" do
     setup ctx do
       order = place_custom_order(ctx, %{payment_terms: :invoice, customer_email: "office@kukka.fi"})
-      {:ok, draft} = Edenflowers.Payments.create_invoice_for_order(order.id, actor: ctx.admin)
+      {:ok, draft} = Edenflowers.Payments.create_invoice_for_orders([order.id], actor: ctx.admin)
       {:ok, _invoice} = Edenflowers.Payments.issue_invoice(draft, actor: ctx.admin)
       %{order: order}
     end
