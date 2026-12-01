@@ -105,21 +105,6 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLiveTest do
     refute has_element?(view, "[data-item-id]", "Ada Lovelace")
   end
 
-  test "filters subscriptions by state", %{conn: conn} do
-    admin = generate(admin_user()) |> with_token()
-    conn = log_in(conn, admin)
-
-    {:ok, ada} = Edenflowers.Accounts.upsert_user("ada@example.com", "Ada Lovelace", authorize?: false)
-    {:ok, grace} = Edenflowers.Accounts.upsert_user("grace@example.com", "Grace Hopper", authorize?: false)
-    generate(subscription(user_id: ada.id))
-    generate(subscription(user_id: grace.id, state: :paused))
-
-    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions?state=paused")
-
-    assert has_element?(view, "[data-item-id]", "Grace Hopper")
-    refute has_element?(view, "[data-item-id]", "Ada Lovelace")
-  end
-
   test "sorts sizes small to large, not alphabetically", %{conn: conn} do
     admin = generate(admin_user()) |> with_token()
     conn = log_in(conn, admin)
@@ -156,7 +141,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLiveTest do
     assert row_names(html, names) == names
   end
 
-  # The filter offers whatever the state machine holds, so a new state must get a label.
+  # The status badge shows whatever the state machine holds, so a new state must get a label.
   test "labels every subscription state" do
     for state <- AshStateMachine.Info.state_machine_all_states(Edenflowers.Orders.Subscription) do
       assert is_binary(EdenflowersWeb.Admin.Components.subscription_state_label(state))

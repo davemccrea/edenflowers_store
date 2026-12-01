@@ -11,13 +11,9 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
   alias Edenflowers.Events
   alias Edenflowers.Format
   alias Edenflowers.Orders.Subscription
-  alias EdenflowersWeb.Admin.DefaultTableView
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Checkout.Fields
   alias EdenflowersWeb.Layouts
-
-  # The subscriptions still being delivered, or about to be once their payment is fixed.
-  @default_view %{"state" => "active,payment_failed"}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -31,7 +27,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
 
   @impl true
   def handle_params(params, uri, socket) do
-    {:noreply, DefaultTableView.handle_params(params, uri, socket, @default_view)}
+    {:noreply, Cinder.UrlSync.handle_params(params, uri, socket)}
   end
 
   @impl true
@@ -63,7 +59,6 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
           theme={EdenflowersWeb.Admin.CinderTheme}
           click={fn subscription -> JS.navigate(~p"/admin/subscriptions/#{subscription.id}") end}
         >
-          <:filter field="state" type={:multi_select} label={~t"Status"} prompt={~t"All"} options={state_options()} />
           <:col :let={subscription} field="user.name" search sort label={~t"Customer"}>
             <.link
               navigate={~p"/admin/subscriptions/#{subscription.id}"}
@@ -115,10 +110,6 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
     do: {:noreply, Cinder.refresh_table(socket, "subscriptions-table")}
 
   def handle_info(_message, socket), do: {:noreply, socket}
-
-  defp state_options do
-    Enum.map(AshStateMachine.Info.state_machine_all_states(Subscription), &{subscription_state_label(&1), &1})
-  end
 
   defp search_subscriptions(query, _searchable_columns, search_term) do
     require Ash.Query
