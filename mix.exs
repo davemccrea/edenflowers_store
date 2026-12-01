@@ -108,7 +108,7 @@ defmodule Edenflowers.MixProject do
       # Internationalisation
       {:gettext, "~> 1.0"},
       {:gettext_sigils, "~> 0.5"},
-      {:localize, "~> 1.7.1"},
+      {:localize, "~> 1.11.0"},
       {:localize_web, "~> 1.3"},
       # Telemetry
       {:telemetry_metrics, "~> 1.0"},
