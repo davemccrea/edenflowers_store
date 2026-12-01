@@ -200,7 +200,10 @@ defmodule EdenflowersWeb.Admin.SearchLive do
         <span class={detail_class()}><.match text={to_string(subscription.user.email)} term={@term} /></span>
       </:who>
       <:facts :let={subscription}>{facts(subscription_facts(subscription, @locale))}</:facts>
-      <:status :let={subscription}><.subscription_state_badge state={subscription.state} /></:status>
+      <:status :let={subscription}>
+        <.subscription_state_badge state={subscription.state} />
+        <.subscription_payment_badge subscription={subscription} />
+      </:status>
       <:see_all navigate={~p"/admin/subscriptions?#{%{search: @term}}"}>
         {~t"See all matching subscriptions"}
       </:see_all>
@@ -413,7 +416,7 @@ defmodule EdenflowersWeb.Admin.SearchLive do
 
   defp subscription_facts(subscription, locale) do
     [
-      variant_size_label(subscription.product_variant.size),
+      subscription_bouquet(subscription),
       Fields.interval_label(subscription.interval_weeks),
       subscription.next_delivery_date &&
         ~t"Next delivery #{date = Format.date(subscription.next_delivery_date, locale)}"

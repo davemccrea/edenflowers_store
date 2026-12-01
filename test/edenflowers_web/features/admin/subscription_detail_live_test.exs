@@ -282,6 +282,43 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLiveTest do
     assert changed.delivery_day == :sunday
   end
 
+  test "Jennie moves an invoice subscription to a new address in the Change drawer, even inside the cutoff", %{
+    conn: conn,
+    customer: customer
+  } do
+    subscription =
+      generate(
+        subscription(
+          user_id: customer.id,
+          next_fulfillment_date: Edenflowers.ShopTime.today() |> Date.add(2),
+          payment_method: :invoice,
+          fulfillment_fee_override: Decimal.new("5.00"),
+          stripe_customer_id: nil,
+          stripe_payment_method_id: nil,
+          delivery_address: "Hovrättsesplanaden 1, Vasa"
+        )
+      )
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{subscription.id}")
+    view |> element(~s|button[phx-click="open_change"]|) |> render_click()
+
+    view
+    |> form("#change-subscription-form",
+      change: %{delivery_address: "Storalånggatan 2, Vasa", delivery_instructions: "Reception"}
+    )
+    |> render_submit()
+
+    changed = reload(subscription)
+    assert changed.delivery_address == "Storalånggatan 2, Vasa"
+    assert changed.delivery_instructions == "Reception"
+    assert changed.next_fulfillment_date == subscription.next_fulfillment_date
+
+    card = generate(subscription(user_id: customer.id))
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{card.id}")
+    view |> element(~s|button[phx-click="open_change"]|) |> render_click()
+    refute has_element?(view, "#change-subscription-form [name='change[delivery_address]']")
+  end
+
   test "Jennie can change the size and how often, even inside the customer's cutoff", %{
     conn: conn,
     customer: customer

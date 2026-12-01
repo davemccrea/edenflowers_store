@@ -57,7 +57,6 @@ defmodule EdenflowersWeb.Admin.SubscriptionLog do
   defp event(%{version_action_name: :pause}), do: ~t"Paused"
   defp event(%{version_action_name: :resume}), do: ~t"Resumed"
   defp event(%{version_action_name: :change}), do: ~t"Changed"
-  defp event(%{version_action_name: :change_delivery_details}), do: ~t"Delivery details changed"
   defp event(%{version_action_name: :skip_delivery}), do: ~t"Delivery skipped"
   defp event(%{version_action_name: :move_delivery}), do: ~t"Delivery moved"
   defp event(%{version_action_name: :undo_delivery_change}), do: ~t"Delivery put back on its day"

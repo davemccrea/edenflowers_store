@@ -806,14 +806,35 @@ defmodule Edenflowers.Orders.Subscription do
     # delivery day also moves that next date; see Reschedule.
     update :change do
       description "Changes the size, interval or delivery day from the next Occurrence on, moving the next date " <>
-                    "to fit, and Jennie an invoice subscription's fee. A customer can only before the Change " <>
-                    "deadline, to one of its delivery_days; Jennie can anytime, to any weekday."
+                    "to fit, and an invoice subscription's address and instructions; Jennie also its fee. A " <>
+                    "customer can only before the Change deadline, to one of its delivery_days and an address " <>
+                    "its delivery option reaches; Jennie can anytime, to any weekday and address. A card " <>
+                    "subscription's fee is priced from its first order's address, so only an invoice one can move."
 
-      accept [:product_variant_id, :interval_weeks, :delivery_day, :fulfillment_fee_override]
+      accept [
+        :product_variant_id,
+        :interval_weeks,
+        :delivery_day,
+        :fulfillment_fee_override,
+        :delivery_address,
+        :delivery_instructions
+      ]
+
       validate {Holds, calculation: :plan_changeable?, message: "can't be changed"}
       validate attribute_in(:interval_weeks, @intervals)
       validate Validations.SubscriptionVariant
       validate Validations.SubscriptionDeliveryDay
+
+      validate attribute_equals(:payment_method, :invoice),
+        message: "is priced from its first order's address",
+        where: [changing(:delivery_address)]
+
+      validate attribute_equals(:payment_method, :invoice),
+        message: "is priced from its first order's address",
+        where: [changing(:delivery_instructions)]
+
+      validate present(:delivery_address), where: [changing(:delivery_address)]
+      validate Validations.DeliverableAddress, where: [attribute_equals(:payment_method, :invoice)]
       validate Validations.SubscriptionChangesOpen
       change Changes.Reschedule
       change Changes.DropUnscheduledDeliveryChanges
@@ -849,20 +870,6 @@ defmodule Edenflowers.Orders.Subscription do
       accept []
       validate Validations.DeliveryChangeOpen
       change {Changes.ChangeDelivery, kind: :undo}
-      require_atomic? false
-    end
-
-    update :change_delivery_details do
-      description "Changes where an invoice subscription delivers and how, from the next Occurrence on. A " <>
-                    "customer can only before the Change deadline; Jennie can anytime. A card subscription's fee " <>
-                    "is priced from its first order's address, so only an invoice one can move."
-
-      accept [:delivery_address, :delivery_instructions]
-      validate {Holds, calculation: :plan_changeable?, message: "can't be changed"}
-      validate attribute_equals(:payment_method, :invoice), message: "is priced from its first order's address"
-      validate present(:delivery_address), where: [changing(:delivery_address)]
-      validate Validations.SubscriptionChangesOpen
-      validate Validations.DeliverableAddress, where: [attribute_equals(:payment_method, :invoice)]
       require_atomic? false
     end
 
@@ -942,7 +949,6 @@ defmodule Edenflowers.Orders.Subscription do
                      :resume,
                      :cancel,
                      :change,
-                     :change_delivery_details,
                      :skip_delivery,
                      :move_delivery,
                      :undo_delivery_change
@@ -957,7 +963,6 @@ defmodule Edenflowers.Orders.Subscription do
              :resume,
              :cancel,
              :change,
-             :change_delivery_details,
              :skip_delivery,
              :undo_delivery_change,
              :replace_card

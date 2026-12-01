@@ -141,7 +141,6 @@ defmodule Edenflowers.Orders do
       define :resume_subscription, action: :resume
       define :cancel_subscription, action: :cancel
       define :change_subscription, action: :change
-      define :change_subscription_delivery_details, action: :change_delivery_details
       define :skip_subscription_delivery, action: :skip_delivery, args: [:date]
       define :move_subscription_delivery, action: :move_delivery, args: [:date, :to]
       define :undo_subscription_delivery_change, action: :undo_delivery_change, args: [:date]

@@ -11,7 +11,6 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
   alias Edenflowers.Events
   alias Edenflowers.Format
   alias Edenflowers.Orders.Subscription
-  alias Edenflowers.Translations
   alias EdenflowersWeb.Admin.DefaultTableView
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Checkout.Fields
@@ -76,11 +75,8 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
           <:col :let={subscription} field="user.email" label={~t"Email"} class="max-sm:hidden">
             <span class="text-base-content/75">{subscription.user.email}</span>
           </:col>
-          <:col :let={subscription} field="product_variant.size_rank" sort label={~t"Size"} class="max-sm:hidden">
-            <%!-- An invoice subscription's bouquet has one size, so its product says more. --%>
-            {if subscription.paid_by_invoice?,
-              do: Translations.translate(subscription.product_variant.product).name,
-              else: variant_size_label(subscription.product_variant.size)}
+          <:col :let={subscription} field="product_variant.size_rank" sort label={~t"Bouquet"} class="max-sm:hidden">
+            {subscription_bouquet(subscription)}
           </:col>
           <:col :let={subscription} field="interval_weeks" sort label={~t"Interval"} class="max-sm:hidden">
             {Fields.interval_label(subscription.interval_weeks)}
@@ -100,7 +96,10 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
             sort
             label={~t"Status"}
           >
-            <.subscription_state_badge state={subscription.state} />
+            <span class="inline-flex flex-wrap gap-1">
+              <.subscription_state_badge state={subscription.state} />
+              <.subscription_payment_badge subscription={subscription} />
+            </span>
           </:col>
         </Cinder.collection>
       </.admin_page>

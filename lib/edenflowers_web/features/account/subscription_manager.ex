@@ -150,7 +150,7 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
      change_subscription(
        socket,
        :delivery,
-       &Orders.change_subscription_delivery_details(&1, changes, &2),
+       &Orders.change_subscription(&1, changes, &2),
        fn _ -> ~t"Delivery details saved." end
      )}
   end

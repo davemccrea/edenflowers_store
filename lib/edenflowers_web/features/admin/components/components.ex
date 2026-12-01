@@ -464,6 +464,28 @@ defmodule EdenflowersWeb.Admin.Components do
     """
   end
 
+  attr :subscription, :map, required: true, doc: "with `paid_by_invoice?` loaded"
+
+  @doc "Marks a subscription a business pays by invoice; card is the usual case, so it shows nothing."
+  def subscription_payment_badge(assigns) do
+    ~H"""
+    <.badge :if={@subscription.paid_by_invoice?} tone={:tag}>{~t"Invoice"}</.badge>
+    """
+  end
+
+  @doc """
+  What a subscription delivers: the product and size, or just the product for
+  an invoice subscription, whose own bouquet comes in one size. Needs
+  `paid_by_invoice?` and `product_variant: :product` loaded.
+  """
+  def subscription_bouquet(%{paid_by_invoice?: true} = subscription),
+    do: Edenflowers.Translations.translate(subscription.product_variant.product).name
+
+  def subscription_bouquet(subscription) do
+    "#{Edenflowers.Translations.translate(subscription.product_variant.product).name} · " <>
+      variant_size_label(subscription.product_variant.size)
+  end
+
   def subscription_state_label(:active), do: ~t"Active"
   def subscription_state_label(:paused), do: ~t"Paused"
   def subscription_state_label(:payment_failed), do: ~t"Payment failed"

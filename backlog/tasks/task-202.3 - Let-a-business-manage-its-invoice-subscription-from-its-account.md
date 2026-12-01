@@ -4,7 +4,7 @@ title: Let a business manage its invoice subscription from its account
 status: done
 assignee: []
 created_date: '2026-12-01 12:23'
-updated_date: '2026-12-01 13:08'
+updated_date: '2026-12-01 17:35'
 labels: []
 dependencies:
   - TASK-202.1
@@ -33,5 +33,5 @@ ordinal: 372000
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-The account's SubscriptionManager shows an invoice subscription without size picker, card row, Update card links or "charged on" lines. New `Subscription :change_delivery_details` (address and instructions, invoice subscriptions only, Change deadline applies) with a Change form in the Delivers to row. Pause, resume, day change (open weekdays only) and cancel (with the usual confirmation email) work unchanged. The card page redirects an invoice subscription away and `replace_card` refuses it.
+The account's SubscriptionManager shows an invoice subscription without size picker, card row, Update card links or "charged on" lines. `Subscription :change` takes its address and instructions (invoice subscriptions only, reachable by its delivery option for a customer, Change deadline applies), with a Change form in the Delivers to row; Jennie edits them in the admin Change drawer. They were first a separate `:change_delivery_details` action, folded into `:change` so plan, fee and address change together. Pause, resume, day change (open weekdays only) and cancel (with the usual confirmation email) work unchanged. The card page redirects an invoice subscription away and `replace_card` refuses it.
 <!-- SECTION:FINAL_SUMMARY:END -->

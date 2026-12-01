@@ -153,6 +153,22 @@ defmodule Edenflowers.Orders.SubscriptionDeliveryChangeTest do
     assert second.on == Date.add(next, 8)
   end
 
+  test "changing only the address keeps the next date and its skips and moves", ctx do
+    subscription = weekly(ctx.customer, 7)
+    next = subscription.next_fulfillment_date
+    {:ok, _} = Orders.skip_subscription_delivery(subscription, next, actor: ctx.admin)
+    {:ok, _} = Orders.move_subscription_delivery(subscription, Date.add(next, 7), Date.add(next, 8), actor: ctx.admin)
+
+    {:ok, changed} =
+      Orders.change_subscription(subscription, %{delivery_address: "Storalånggatan 2, Vasa"}, actor: ctx.admin)
+
+    changed = Ash.load!(changed, :delivery_changes, authorize?: false)
+
+    assert changed.delivery_address == "Storalånggatan 2, Vasa"
+    assert changed.next_fulfillment_date == next
+    assert length(changed.delivery_changes) == 2
+  end
+
   test "a new interval drops changes to dates no longer scheduled", ctx do
     subscription = weekly(ctx.customer, 7)
     next = subscription.next_fulfillment_date

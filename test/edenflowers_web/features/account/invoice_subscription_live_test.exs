@@ -96,7 +96,7 @@ defmodule EdenflowersWeb.Account.InvoiceSubscriptionLiveTest do
     card = generate(subscription(user_id: user.id))
 
     assert {:error, _} =
-             Orders.change_subscription_delivery_details(card, %{delivery_address: "Elsewhere 1"}, actor: user)
+             Orders.change_subscription(card, %{delivery_address: "Elsewhere 1"}, actor: user)
   end
 
   test "it skips one coming delivery and puts it back", %{conn: conn, subscription: subscription} do

@@ -353,6 +353,21 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
               label={~t"Fee per order"}
               class="input w-full"
             />
+            <.input
+              :if={@subscription.paid_by_invoice? and @subscription.fulfillment_option.fulfillment_method == :delivery}
+              field={@change_form[:delivery_address]}
+              type="text"
+              label={~t"Delivery address"}
+              class="input w-full"
+              autocomplete="off"
+            />
+            <.input
+              :if={@subscription.paid_by_invoice? and @subscription.fulfillment_option.fulfillment_method == :delivery}
+              field={@change_form[:delivery_instructions]}
+              type="textarea"
+              label={~t"Delivery instructions"}
+              class="textarea w-full"
+            />
           </.drawer_body>
           <.drawer_footer>
             <.button type="submit" variant="primary">{~t"Save changes"}</.button>
@@ -439,7 +454,9 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
           "product_variant_id" => subscription.product_variant_id,
           "interval_weeks" => subscription.interval_weeks,
           "delivery_day" => subscription.delivery_day,
-          "fulfillment_fee_override" => subscription.fulfillment_fee_override
+          "fulfillment_fee_override" => subscription.fulfillment_fee_override,
+          "delivery_address" => subscription.delivery_address,
+          "delivery_instructions" => subscription.delivery_instructions
         }
       )
       |> to_form()

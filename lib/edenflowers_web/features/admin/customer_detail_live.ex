@@ -95,9 +95,9 @@ defmodule EdenflowersWeb.Admin.CustomerDetailLive do
           class="mb-8"
           click={fn subscription -> JS.navigate(~p"/admin/subscriptions/#{subscription.id}") end}
         >
-          <:col :let={subscription} field="product_variant.size_rank" sort label={~t"Size"}>
+          <:col :let={subscription} field="product_variant.size_rank" sort label={~t"Bouquet"}>
             <.link navigate={~p"/admin/subscriptions/#{subscription.id}"} class="touch-target font-semibold hover:underline">
-              {variant_size_label(subscription.product_variant.size)}
+              {subscription_bouquet(subscription)}
             </.link>
           </:col>
           <:col :let={subscription} field="interval_weeks" sort label={~t"Interval"} class="max-sm:hidden">
@@ -110,7 +110,10 @@ defmodule EdenflowersWeb.Admin.CustomerDetailLive do
             <.blank :if={!subscription.next_delivery_date} />
           </:col>
           <:col :let={subscription} field="state_rank" sort label={~t"Status"}>
-            <.subscription_state_badge state={subscription.state} />
+            <span class="inline-flex flex-wrap gap-1">
+              <.subscription_state_badge state={subscription.state} />
+              <.subscription_payment_badge subscription={subscription} />
+            </span>
           </:col>
         </Cinder.collection>
 

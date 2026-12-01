@@ -1119,7 +1119,8 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
               >
                 {subscription.user.name || ~t"Unnamed customer"}
               </.link>
-              <span>{projected_item(subscription)}</span>
+              <.subscription_payment_badge subscription={subscription} />
+              <span>{subscription_bouquet(subscription)}</span>
               <span>{Translations.translate(subscription.fulfillment_option).name}</span>
             </div>
             <DeliveryChanges.controls
@@ -1501,15 +1502,6 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         reduce: %{} do
       by_date -> Map.update(by_date, delivery.on || delivery.date, [entry], &(&1 ++ [entry]))
     end
-  end
-
-  # An invoice subscription's bouquet has one size, so its product says more.
-  defp projected_item(%{paid_by_invoice?: true} = subscription),
-    do: Translations.translate(subscription.product_variant.product).name
-
-  defp projected_item(subscription) do
-    "#{Translations.translate(subscription.product_variant.product).name} · " <>
-      variant_size_label(subscription.product_variant.size)
   end
 
   # Deliveries go out on a run, so they come first; the read already sorts each by time and distance.

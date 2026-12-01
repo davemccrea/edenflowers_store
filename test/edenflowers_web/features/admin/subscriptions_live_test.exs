@@ -20,6 +20,29 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLiveTest do
     assert has_element?(view, "[data-item-id]", "Active")
   end
 
+  test "marks only the subscriptions paid by invoice", %{conn: conn} do
+    conn = log_in(conn, generate(admin_user()) |> with_token())
+    {:ok, card_customer} = Edenflowers.Accounts.upsert_user("ada@example.com", "Ada Lovelace", authorize?: false)
+    {:ok, business} = Edenflowers.Accounts.upsert_user("office@example.com", "Vasa Office Oy", authorize?: false)
+    card = generate(subscription(user_id: card_customer.id))
+
+    invoiced =
+      generate(
+        subscription(
+          user_id: business.id,
+          payment_method: :invoice,
+          fulfillment_fee_override: Decimal.new("5.00"),
+          stripe_customer_id: nil,
+          stripe_payment_method_id: nil
+        )
+      )
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions")
+
+    assert has_element?(view, "[data-item-id='#{invoiced.id}']", "Invoice")
+    refute has_element?(view, "[data-item-id='#{card.id}']", "Invoice")
+  end
+
   test "names the size in Jennie's language", %{conn: conn} do
     admin = generate(admin_user()) |> with_token()
 
