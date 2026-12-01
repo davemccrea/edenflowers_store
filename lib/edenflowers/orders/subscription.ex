@@ -752,7 +752,7 @@ defmodule Edenflowers.Orders.Subscription do
     update :create_occurrence do
       description "On the Charge day, creates the next Occurrence, charges the saved card and moves the next date " <>
                     "on one interval. A refused card leaves the order unpaid with a Payment Link and holds the " <>
-                    "subscription at payment_failed. Run hourly by Oban; safe to retry."
+                    "subscription at payment_failed. Run every 5 minutes by Oban; safe to retry."
 
       accept []
       transaction? false
@@ -1007,7 +1007,7 @@ defmodule Edenflowers.Orders.Subscription do
         queue :default
         max_attempts 20
         lock_for_update? false
-        scheduler_cron "0 * * * *"
+        scheduler_cron "*/5 * * * *"
         worker_module_name Edenflowers.Orders.Workers.CreateOccurrence
         scheduler_module_name Edenflowers.Orders.Schedulers.CreateOccurrence
         default_actor system_actor()
