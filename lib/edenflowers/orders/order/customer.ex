@@ -40,6 +40,26 @@ defmodule Edenflowers.Orders.Order.Customer do
               )
     end
 
+    read :viewable do
+      description "The order with this id, if the viewer may see its order page, receipt and pickup event: a " <>
+                    "guest by the browser that placed it, a Customer by their account, or an admin. Anyone else " <>
+                    "gets not found, even for an order still in checkout. Its policy is the access check."
+
+      argument :id, :uuid, allow_nil?: false
+
+      argument :visitor_id, :uuid do
+        description "The visitor_id from the browser's signed session."
+      end
+
+      argument :guest_order_id, :uuid do
+        description "The guest_order_id from the browser's signed session, set when Stripe sent it back from paying."
+      end
+
+      get? true
+
+      filter expr(id == ^arg(:id))
+    end
+
     update :cancel_by_customer do
       description "A customer cancelling their own Online Order from their account, before the Change deadline and " <>
                     "only when paid by card: refunds it all through Stripe, puts stock back and notifies the shop."

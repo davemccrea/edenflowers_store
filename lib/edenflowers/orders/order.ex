@@ -1206,7 +1206,17 @@ defmodule Edenflowers.Orders.Order do
       authorize_if expr(user_id == ^actor(:id))
     end
 
+    # A guest by the browser that placed the order, a Customer by their account.
+    # Admins pass by their bypass above.
+    policy action(:viewable) do
+      authorize_if expr(not is_nil(^arg(:guest_order_id)) and id == ^arg(:guest_order_id))
+      authorize_if expr(not is_nil(^arg(:visitor_id)) and visitor_id == ^arg(:visitor_id))
+      authorize_if expr(user_id == ^actor(:id))
+    end
+
     policy action_type(:read) do
+      # :viewable answers to its own policy above, which grants a guest's placed order.
+      authorize_if action(:viewable)
       authorize_if expr(state in ^@checkout_states)
       authorize_if expr(state == :placed and user_id == ^actor(:id))
     end

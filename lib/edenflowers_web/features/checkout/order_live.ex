@@ -23,18 +23,18 @@ defmodule EdenflowersWeb.Checkout.OrderLive do
   def mount(%{"id" => id}, session, socket) do
     user = socket.assigns.current_user
 
-    case get_order(id, session, user) do
+    case Orders.get_viewable_order(id, session["visitor_id"], session["guest_order_id"],
+           actor: user,
+           load: [:receipt_available?, :committed?]
+         ) do
       {:ok, %{state: :placed} = order} ->
         {:ok, assign_order(socket, order)}
 
       # Stripe can redirect here before its webhook has placed the order. The
       # order already carries everything this page shows, so it renders straight
-      # away and only the payment line waits. Anyone can read an order still in
-      # checkout, so only its owner may wait for it.
+      # away and only the payment line waits.
       {:ok, %{state: :payment} = order} ->
-        if owner?(order, session, user),
-          do: {:ok, wait_for_placement(socket, order)},
-          else: not_found(socket, id, user)
+        {:ok, wait_for_placement(socket, order)}
 
       _ ->
         not_found(socket, id, user)
@@ -220,27 +220,6 @@ defmodule EdenflowersWeb.Checkout.OrderLive do
   end
 
   defp track_order_completed(socket, _order), do: socket
-
-  # A guest is granted the order their browser's cart became: by guest_order_id once
-  # `CheckoutCompleteController` released it, or by visitor_id when the webhook placed
-  # it first. Everyone else goes through the order's read policy.
-  def get_order(id, session, user) do
-    load = [:receipt_available?, :committed?]
-
-    case Orders.get_order_by_id(id, authorize?: false, load: load) do
-      {:ok, order} ->
-        if guest_order?(order, session), do: {:ok, order}, else: Orders.get_order_by_id(id, actor: user, load: load)
-
-      error ->
-        error
-    end
-  end
-
-  defp owner?(order, session, user), do: guest_order?(order, session) or (user != nil and order.user_id == user.id)
-
-  defp guest_order?(order, session) do
-    order.id == session["guest_order_id"] or (order.visitor_id != nil and order.visitor_id == session["visitor_id"])
-  end
 
   defp assign_order(socket, order) do
     {:ok, order} =

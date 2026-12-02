@@ -19,6 +19,7 @@ defmodule Edenflowers.Orders do
       # Lookups
       define :get_order_by_id, action: :read, get_by: [:id]
       define :get_order_for_checkout, action: :for_checkout, get_by: [:id]
+      define :get_viewable_order, action: :viewable, args: [:id, :visitor_id, :guest_order_id]
       define :get_storefront_cart, action: :for_storefront, args: [:visitor_id], not_found_error?: false
       define :get_order_for_admin, action: :admin_show, get_by: [:id]
       define :list_orders_invoiceable_with, action: :invoiceable_with, args: [:order_id]

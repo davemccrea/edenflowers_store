@@ -5,12 +5,15 @@ defmodule EdenflowersWeb.Checkout.ReceiptController do
 
   use EdenflowersWeb, :controller
 
+  alias Edenflowers.Orders
   alias Edenflowers.Orders.Receipt
-  alias EdenflowersWeb.Checkout.OrderLive
 
   def show(conn, %{"id" => id}) do
     with {:ok, %{receipt_available?: true} = order} <-
-           OrderLive.get_order(id, get_session(conn), conn.assigns[:current_user]),
+           Orders.get_viewable_order(id, get_session(conn, :visitor_id), get_session(conn, :guest_order_id),
+             actor: conn.assigns[:current_user],
+             load: [:receipt_available?]
+           ),
          {:ok, order} <- Receipt.load_for_receipt(order),
          {:ok, pdf} <- Receipt.generate(order) do
       send_download(conn, {:binary, pdf},
