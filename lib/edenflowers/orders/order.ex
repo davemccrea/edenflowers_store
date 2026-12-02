@@ -819,17 +819,29 @@ defmodule Edenflowers.Orders.Order do
                 # Ordered so balance is referenced once: each reference inlines the whole chain.
                 cond do
                   # A cart has no Balance until it's placed (ADR 0007).
-                  state != :placed -> :pending
-                  refunded? -> :refunded
-                  balance > 0 -> if(fulfillment_status == :cancelled and amount_paid == 0, do: nil, else: :pending)
-                  amount_invoiced > 0 -> :invoiced
-                  fulfillment_status == :cancelled and amount_paid == 0 -> nil
-                  true -> :paid
+                  state != :placed ->
+                    :pending
+
+                  refunded? ->
+                    :refunded
+
+                  balance > 0 ->
+                    if(fulfillment_status == :cancelled and amount_paid == 0, do: nil, else: :pending)
+
+                  amount_invoiced > 0 ->
+                    if(unpaid_invoice_count > 0, do: :invoiced, else: :invoice_paid)
+
+                  fulfillment_status == :cancelled and amount_paid == 0 ->
+                    nil
+
+                  true ->
+                    :paid
                 end
               ) do
       description "Paid, pending or refunded, from the Balance and Payments, or invoiced when its invoices " <>
                     "leave nothing to collect on the order itself: it has no receipt, as the money is the " <>
-                    "invoice's. Nil for a cancelled order that never took any money."
+                    "invoice's. Invoice paid once every issued, uncredited invoice covering it is paid. Nil " <>
+                    "for a cancelled order that never took any money."
     end
 
     calculate :paid?,
@@ -982,6 +994,11 @@ defmodule Edenflowers.Orders.Order do
 
       filter expr(invoice.covers_order?)
       default Decimal.new("0")
+    end
+
+    count :unpaid_invoice_count, :invoice_orders do
+      description "How many issued, uncredited invoices covering it are still to be paid in full."
+      filter expr(invoice.covers_order? and invoice.status != :paid)
     end
 
     max :waiting_until, [:line_items, :product], :waiting_until do

@@ -278,17 +278,22 @@ defmodule Edenflowers.Payments.OrderInvoiceTest do
     assert charge =~ order.order_reference
   end
 
-  test "money paid on a linked invoice is the invoice's, and owed at month end until it is", ctx do
+  test "money paid on a linked invoice is the invoice's, owed at month end until it is, and shows on the order once paid",
+       ctx do
     order = place(ctx)
     {:ok, invoice} = issue(order, ctx.admin)
 
     assert {:ok, [open]} = Payments.list_open_invoices(invoice.due_date, actor: ctx.admin)
     assert open.id == invoice.id
 
-    {:ok, _} = Payments.record_invoice_payment(invoice, "108.00", actor: ctx.admin)
-    order = Ash.load!(order, [:amount_paid, :balance], authorize?: false)
+    {:ok, invoice} = Payments.record_invoice_payment(invoice, "100.00", actor: ctx.admin)
+    assert reload(order).payment_status == :invoiced
+
+    {:ok, _} = Payments.record_invoice_payment(invoice, "8.00", actor: ctx.admin)
+    order = Ash.load!(order, [:amount_paid, :balance, :payment_status], authorize?: false)
     assert Decimal.equal?(order.amount_paid, 0)
     assert Decimal.equal?(order.balance, 0)
+    assert order.payment_status == :invoice_paid
   end
 
   describe "several orders on one invoice" do

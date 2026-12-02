@@ -1002,6 +1002,7 @@ defmodule EdenflowersWeb.Admin.Components do
   end
 
   defp payment_status_tone(:paid), do: :success
+  defp payment_status_tone(:invoice_paid), do: :success
   defp payment_status_tone(:refunded), do: :attention
   defp payment_status_tone(:pending), do: :warning
   defp payment_status_tone(_), do: :neutral
@@ -1009,6 +1010,7 @@ defmodule EdenflowersWeb.Admin.Components do
   def payment_status_label(:paid), do: ~t"Paid"
   def payment_status_label(:refunded), do: ~t"Refunded"
   def payment_status_label(:invoiced), do: ~t"Invoiced"
+  def payment_status_label(:invoice_paid), do: ~t"Invoice paid"
   def payment_status_label(:pending), do: ~t"Unpaid"
   def payment_status_label(value), do: to_string(value)
 
