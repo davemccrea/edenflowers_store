@@ -1,10 +1,10 @@
 ---
 id: TASK-168
 title: Create and manage standalone invoices in admin
-status: in-progress
+status: done
 assignee: []
 created_date: '2026-11-01 20:39'
-updated_date: '2026-11-28 10:25'
+updated_date: '2026-12-02 11:40'
 labels:
   - spec
   - admin
@@ -54,7 +54,7 @@ This scope supersedes the original purchase-linked design and its implementation
 - [x] #5 An unpaid invoice can be fully reversed by a numbered credit note with the original reference and negative base/VAT breakdown; paid and partly paid corrections remain outside the automated workflow
 - [x] #6 The monthly report includes standalone invoice payments and their VAT exactly once and reconstructs unpaid issued invoices at month end
 - [x] #7 Regular order/course payment, cancellation, receipt and email flows work without the abandoned purchase-linked invoice integration
-- [ ] #8 Finnish/Swedish invoice translations are reviewed and the release image renders invoice and credit-note PDFs offline
+- [x] #8 Finnish/Swedish invoice translations are reviewed and the release image renders invoice and credit-note PDFs offline
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -129,6 +129,15 @@ created: 2026-11-02 15:05
 ---
 
 David confirmed the standalone scope and delegated implementation. Assignments: invoice-model owns .9 then .13; invoice-documents owns .10 then .14; invoice-payments owns .11 then .12; invoice-verification owns .15. Follow dependencies and coordinate shared files. Agreed product decisions are recorded in the spec; no new requirements interview is needed.
+
+---
+
+author: @claude
+created: 2026-12-02 11:40
+
+---
+
+2026-12-02: all subtasks done; TASK-168.15 covered the translation review and offline PDF rendering.
 
 ---
 <!-- COMMENTS:END -->

@@ -1,10 +1,10 @@
 ---
 id: TASK-200
 title: Link a Stripe app payment to an order or course booking
-status: ready-for-human
+status: done
 assignee: []
 created_date: '2026-11-21 13:41'
-updated_date: '2026-11-21 14:52'
+updated_date: '2026-12-02 11:40'
 labels:
   - spec
   - admin
@@ -71,6 +71,15 @@ created: 2026-11-21 14:52
 ---
 
 Built and tested (mix precommit: 2465 tests, 0 failures). Left for a human: in live mode, take a small payment in the Stripe app, link it from an order's Record payment drawer (Stripe app), check the receipt shows the card, then unlink it with Undo and link it again. Not verified: the real shape of a Stripe app PaymentIntent (assumed succeeded, eur, no order_id/course_registration_id metadata, payment_method of type card_present).
+
+---
+
+author: @claude
+created: 2026-12-02 11:40
+
+---
+
+2026-12-02: David confirmed a live Stripe app payment was linked, unlinked and linked again from an order.
 
 ---
 <!-- COMMENTS:END -->

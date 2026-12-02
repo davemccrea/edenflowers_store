@@ -1,10 +1,10 @@
 ---
 id: TASK-198
 title: Plan the day's delivery route on the admin overview
-status: ready-for-human
+status: done
 assignee: []
 created_date: '2026-11-13 21:37'
-updated_date: '2026-12-02 11:27'
+updated_date: '2026-12-02 11:40'
 labels:
   - admin
   - spec
@@ -42,7 +42,7 @@ Not doing: a map in the drawer, saved routes, stem counts or the wholesaler list
 - [x] #3 A Custom Order's agreed time window is sent as a hard window, and an infeasible window or HERE failure is shown rather than a wrong route
 - [x] #4 Start delivery run numbers today's planned stops; the Overview's day list and the order page's next arrow follow that order, and Directions opens one stop at a time by HERE's address
 - [x] #5 Home is offered only when HOME_POSITION is set, and the home position is not in the repository
-- [ ] #6 HOME_POSITION is set in production
+- [x] #6 HOME_POSITION is set in production
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -62,6 +62,15 @@ created: 2026-11-13 21:51
 ---
 
 Built and verified against live HERE in the delivery-route worktree. Left for David: run the Ansible playbook so production's compose file gets HOME_POSITION (it's in the vault), then deploy; tick AC #6 once Home shows in the production drawer.
+
+---
+
+author: @claude
+created: 2026-12-02 11:40
+
+---
+
+2026-12-02: David confirmed HOME_POSITION is set in production and Home shows in the route drawer.
 
 ---
 <!-- COMMENTS:END -->

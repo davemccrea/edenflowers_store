@@ -1,11 +1,11 @@
 ---
 id: TASK-168.15
 title: Verify the standalone invoicing workflow before release
-status: ready-for-human
+status: done
 assignee:
   - '@invoice-payments'
 created_date: '2026-11-02 15:03'
-updated_date: '2026-11-03 18:26'
+updated_date: '2026-12-02 11:40'
 labels: []
 dependencies:
   - TASK-168.10
@@ -35,7 +35,7 @@ Exercise two ordinary wedding invoices independently, payment recording/reversal
 - [x] #1 End-to-end checks cover independent wedding invoices, own-amount VAT, payment/reversal, unpaid credit/replacement and historical month-end accounting
 - [x] #2 Clean and upgrade database checks pass while retaining existing order/course payments; targeted domain, accounting and admin tests pass
 - [x] #3 The release image renders localized invoice and credit-note PDFs offline with valid reference numbers/barcodes
-- [ ] #4 Finnish/Swedish text and sample PDFs are reviewed, current seller/bank details and starting number are verified, and remaining release checks are explicit
+- [x] #4 Finnish/Swedish text and sample PDFs are reviewed, current seller/bank details and starting number are verified, and remaining release checks are explicit
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -57,3 +57,16 @@ Human checks before cutover (moved from the one-off docs/standalone-invoices-rel
 - Immediately before the first live invoice, confirm Zervant has not gone past 1336, so the shop's first number 1337 continues the series.
 - Re-run the upgrade check against a production backup: the branch's migrations were regenerated as one (20261103182419_add_invoices) after the 2 Nov upgrade check.
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @claude
+created: 2026-12-02 11:40
+
+---
+
+2026-12-02: David confirmed the cutover checks: sv/fi text approved, seller and bank details confirmed, first live invoice continued from Zervant's 1336.
+
+---
+<!-- COMMENTS:END -->
