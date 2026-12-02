@@ -1,10 +1,10 @@
 ---
 id: TASK-206
 title: 'Order pay page: stop showing "Confirming" when the link is closed'
-status: ready-for-agent
+status: done
 assignee: []
 created_date: '2026-12-02 12:06'
-updated_date: '2026-12-02 14:14'
+updated_date: '2026-12-02 20:46'
 labels:
   - spec
   - customers
@@ -19,7 +19,7 @@ ordinal: 367000
 <!-- SECTION:DESCRIPTION:BEGIN -->
 A customer who comes back from Stripe to an order's Payment Link while the link is closed, but the order isn't paid, cancelled or refunded, sees "Your order", as a course booking already does, and not "Confirming your payment…" for good.
 
-**Why:** `checkout/pay_live.ex:74` shows the confirming state whenever `returned_from_stripe?`, without checking `payment_link_open?`, and its fallback heading is "Pay for your order" even with nothing to pay. `courses/course_pay_live.ex:78` checks `payment_link_open?` and falls back to "Your booking". Most likely case: an order edited down so the customer is owed money (balance < 0, `payment_status` not `:paid`), reached from a Stripe return URL.
+**Why:** `checkout/pay_live.ex:74` shows the confirming state whenever `returned_from_stripe?`, without checking `payment_link_open?`, and its fallback heading is "Pay for your order" even with nothing to pay. `courses/course_pay_live.ex:78` checks `payment_link_open?` and falls back to "Your booking". The case that reaches it: an order invoiced after its link was sent. Its balance is then 0 and `payment_status` is `:invoiced` or `:invoice_paid`, so `paid?` is false. (An overpaid order still reads as `:paid`.)
 
 ## Change
 
@@ -36,8 +36,14 @@ Found in the architecture review of 2 December 2026.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Returning from Stripe to an order whose link is closed and which isn't paid, cancelled or refunded shows "Your order", not the confirming message
-- [ ] #2 The order page's title and heading for a closed, unpaid link match the booking page's behaviour
-- [ ] #3 payment_link_states_test.exs covers that case
-- [ ] #4 "Your order" is translated into Swedish and Finnish
+- [x] #1 Returning from Stripe to an order whose link is closed and which isn't paid, cancelled or refunded shows "Your order", not the confirming message
+- [x] #2 The order page's title and heading for a closed, unpaid link match the booking page's behaviour
+- [x] #3 payment_link_states_test.exs covers that case
+- [x] #4 "Your order" is translated into Swedish and Finnish
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The order pay page shows "Your order" (heading and title) when its link is closed but the order isn't paid, cancelled or refunded, instead of "Confirming your payment…" after a Stripe return or "Pay for your order" with no form. The case that reaches it is an order invoiced after its link was sent (payment_status :invoiced or :invoice_paid). It's tested in payment_link_states_test.exs. "Your order" is translated as "Din beställning" and "Tilauksesi", following "Din bokning" and "Varauksesi"; no human review yet.
+<!-- SECTION:FINAL_SUMMARY:END -->

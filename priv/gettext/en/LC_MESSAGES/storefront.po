@@ -247,7 +247,7 @@ msgstr "Back to courses"
 
 #: lib/edenflowers_web/features/auth/sign_out_live.ex:48
 #: lib/edenflowers_web/features/checkout/order_live.ex:192
-#: lib/edenflowers_web/features/checkout/pay_live.ex:162
+#: lib/edenflowers_web/features/checkout/pay_live.ex:164
 #, elixir-autogen, elixir-format
 msgid "Back to the shop"
 msgstr ""
@@ -689,7 +689,7 @@ msgid "Confirm"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/account_live.ex:613
-#: lib/edenflowers_web/features/checkout/pay_live.ex:228
+#: lib/edenflowers_web/features/checkout/pay_live.ex:232
 #, elixir-autogen, elixir-format
 msgid "Confirmed"
 msgstr ""
@@ -817,7 +817,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:1055
 #: lib/edenflowers_web/features/checkout/components/fields.ex:131
-#: lib/edenflowers_web/features/checkout/pay_live.ex:123
+#: lib/edenflowers_web/features/checkout/pay_live.ex:125
 #: lib/edenflowers_web/features/store/store_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "Delivery"
@@ -852,7 +852,7 @@ msgstr ""
 msgid "Delivery instructions"
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:244
+#: lib/edenflowers_web/features/checkout/pay_live.ex:248
 #, elixir-autogen, elixir-format
 msgid "Delivery on %{date} to %{address}"
 msgstr ""
@@ -1119,7 +1119,7 @@ msgstr ""
 msgid "For %{recipient_first_name}"
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:107
+#: lib/edenflowers_web/features/checkout/pay_live.ex:109
 #, elixir-autogen, elixir-format
 msgid "For %{recipient}"
 msgstr ""
@@ -1452,7 +1452,7 @@ msgid "I'll replace them or refund you, provided care instructions are followed.
 msgstr ""
 
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:1120
-#: lib/edenflowers_web/features/checkout/pay_live.ex:104
+#: lib/edenflowers_web/features/checkout/pay_live.ex:106
 #, elixir-autogen, elixir-format
 msgid "I'll send a message when your order is ready for pick up."
 msgstr ""
@@ -1615,7 +1615,7 @@ msgstr ""
 msgid "Late payment adds interest under the Interest Act, plus %{fee} for each reminder."
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:140
+#: lib/edenflowers_web/features/checkout/pay_live.ex:142
 #: lib/edenflowers_web/features/courses/course_pay_live.ex:123
 #, elixir-autogen, elixir-format
 msgid "Left to pay"
@@ -1884,14 +1884,14 @@ msgstr ""
 msgid "Order %{order_order_reference}"
 msgstr "Order %{order_order_reference}"
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:93
-#: lib/edenflowers_web/features/checkout/pay_live.ex:177
+#: lib/edenflowers_web/features/checkout/pay_live.ex:95
+#: lib/edenflowers_web/features/checkout/pay_live.ex:179
 #, elixir-autogen, elixir-format
 msgid "Order %{reference}"
 msgstr ""
 
 #: lib/edenflowers_web/features/checkout/pay_live.ex:56
-#: lib/edenflowers_web/features/checkout/pay_live.ex:209
+#: lib/edenflowers_web/features/checkout/pay_live.ex:211
 #, elixir-autogen, elixir-format
 msgid "Order cancelled"
 msgstr ""
@@ -1912,7 +1912,7 @@ msgid "Order not found."
 msgstr "Order not found."
 
 #: lib/edenflowers_web/features/checkout/pay_live.ex:61
-#: lib/edenflowers_web/features/checkout/pay_live.ex:210
+#: lib/edenflowers_web/features/checkout/pay_live.ex:212
 #, elixir-autogen, elixir-format
 msgid "Order refunded"
 msgstr ""
@@ -1953,7 +1953,7 @@ msgstr ""
 msgid "Page not found"
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:133
+#: lib/edenflowers_web/features/checkout/pay_live.ex:135
 #: lib/edenflowers_web/features/courses/course_pay_live.ex:119
 #, elixir-autogen, elixir-format
 msgid "Paid so far"
@@ -2023,7 +2023,7 @@ msgid "Pay for your booking"
 msgstr ""
 
 #: lib/edenflowers_web/features/checkout/pay_live.ex:80
-#: lib/edenflowers_web/features/checkout/pay_live.ex:212
+#: lib/edenflowers_web/features/checkout/pay_live.ex:216
 #, elixir-autogen, elixir-format
 msgid "Pay for your order"
 msgstr ""
@@ -2773,7 +2773,8 @@ msgstr ""
 
 #: lib/edenflowers_web/features/checkout/order_live.ex:91
 #: lib/edenflowers_web/features/checkout/order_live.ex:246
-#: lib/edenflowers_web/features/checkout/pay_live.ex:211
+#: lib/edenflowers_web/features/checkout/pay_live.ex:213
+#: lib/edenflowers_web/features/checkout/pay_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "Thank you for your order"
 msgstr ""
@@ -2840,7 +2841,7 @@ msgstr "The first instalment is a booking fee and is not refunded if you cancel 
 msgid "The one after: %{date}, charged on %{charge_date}."
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:195
+#: lib/edenflowers_web/features/checkout/pay_live.ex:197
 #, elixir-autogen, elixir-format
 msgid "The order changed. Please try again."
 msgstr ""
@@ -2958,7 +2959,7 @@ msgstr ""
 msgid "This product can't be subscribed to"
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:144
+#: lib/edenflowers_web/features/checkout/pay_live.ex:146
 #: lib/edenflowers_web/features/courses/course_pay_live.ex:131
 #, elixir-autogen, elixir-format
 msgid "To be refunded"
@@ -2997,13 +2998,13 @@ msgid "Took place"
 msgstr ""
 
 #: lib/edenflowers_web/features/checkout/checkout_live.ex:555
-#: lib/edenflowers_web/features/checkout/pay_live.ex:127
+#: lib/edenflowers_web/features/checkout/pay_live.ex:129
 #: lib/edenflowers_web/features/courses/course_pay_live.ex:113
 #, elixir-autogen, elixir-format
 msgid "Total"
 msgstr "Total"
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:127
+#: lib/edenflowers_web/features/checkout/pay_live.ex:129
 #: lib/edenflowers_web/features/courses/course_pay_live.ex:113
 #, elixir-autogen, elixir-format
 msgid "Total paid"
@@ -3531,12 +3532,12 @@ msgstr ""
 msgid "Your next delivery is already being prepared. You can make changes again from %{date}."
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:234
+#: lib/edenflowers_web/features/checkout/pay_live.ex:238
 #, elixir-autogen, elixir-format
 msgid "Your order has been collected. I hope you're happy with it."
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:231
+#: lib/edenflowers_web/features/checkout/pay_live.ex:235
 #, elixir-autogen, elixir-format
 msgid "Your order has been delivered. I hope you're happy with it."
 msgstr ""
@@ -4340,7 +4341,7 @@ msgstr ""
 msgid "Phone number"
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:240
+#: lib/edenflowers_web/features/checkout/pay_live.ex:244
 #, elixir-autogen, elixir-format
 msgid "Delivery today to %{address}"
 msgstr ""
@@ -4499,18 +4500,18 @@ msgid "Your updated plan starts with the delivery on %{date}."
 msgstr ""
 
 #: lib/edenflowers_web/features/account/account_live.ex:616
-#: lib/edenflowers_web/features/checkout/pay_live.ex:227
+#: lib/edenflowers_web/features/checkout/pay_live.ex:231
 #, elixir-autogen, elixir-format
 msgid "Pickup today"
 msgstr ""
 
 #: lib/edenflowers_web/features/account/account_live.ex:617
-#: lib/edenflowers_web/features/checkout/pay_live.ex:226
+#: lib/edenflowers_web/features/checkout/pay_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Ready for pickup"
 msgstr ""
 
-#: lib/edenflowers_web/features/checkout/pay_live.ex:237
+#: lib/edenflowers_web/features/checkout/pay_live.ex:241
 #, elixir-autogen, elixir-format
 msgid "Pickup on %{date}"
 msgstr ""
@@ -4628,4 +4629,10 @@ msgstr ""
 #: lib/edenflowers_web/features/account/subscription_manager.ex:699
 #, elixir-autogen, elixir-format
 msgid "By invoice"
+msgstr ""
+
+#: lib/edenflowers_web/features/checkout/pay_live.ex:92
+#: lib/edenflowers_web/features/checkout/pay_live.ex:214
+#, elixir-autogen, elixir-format
+msgid "Your order"
 msgstr ""

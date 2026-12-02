@@ -71,12 +71,12 @@ defmodule EdenflowersWeb.Checkout.PayLive do
               <p :if={@payable.fulfillment_status == :fulfilled} class="leading-relaxed" data-testid="pay-thanks">
                 {~t"I hope you're happy with it."}
               </p>
-            <% @returned_from_stripe? -> %>
+            <% @returned_from_stripe? and @payable.payment_link_open? -> %>
               <.heading reference={@payable.order_reference}>{~t"Thank you"}</.heading>
               <p role="status" class="leading-relaxed" data-testid="pay-confirming">
                 {~t"Confirming your payment… You'll get a receipt by email once it's done."}
               </p>
-            <% true -> %>
+            <% @payable.payment_link_open? -> %>
               <.heading reference={@payable.order_reference}>{~t"Pay for your order"}</.heading>
               <p :if={@payable.subscription_id} class="leading-relaxed" data-testid="pay-subscription">
                 {~t"This order is part of your subscription. Paying for it restarts the subscription if it's on hold."}
@@ -88,6 +88,8 @@ defmodule EdenflowersWeb.Checkout.PayLive do
                   {~t"Update your card"}
                 </.link>
               </p>
+            <% true -> %>
+              <.heading reference={@payable.order_reference}>{~t"Your order"}</.heading>
           <% end %>
 
           <section class="mt-8" aria-label={~t"Order #{reference = @payable.order_reference}"}>
@@ -208,7 +210,9 @@ defmodule EdenflowersWeb.Checkout.PayLive do
       cond do
         order.cancelled? -> ~t"Order cancelled"
         order.refunded? -> ~t"Order refunded"
-        order.paid? or socket.assigns.returned_from_stripe? -> ~t"Thank you for your order"
+        order.paid? -> ~t"Thank you for your order"
+        not order.payment_link_open? -> ~t"Your order"
+        socket.assigns.returned_from_stripe? -> ~t"Thank you for your order"
         true -> ~t"Pay for your order"
       end
 

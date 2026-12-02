@@ -390,6 +390,25 @@ defmodule EdenflowersWeb.PaymentLinkStatesTest do
     end
   end
 
+  test "an order invoiced after its link was sent neither asks for payment nor confirms one", %{conn: conn} do
+    order = Ash.load!(unpaid_record(:order), :balance, authorize?: false)
+    invoice = Ash.Seed.seed!(Edenflowers.Payments.Invoice, %{issued_at: DateTime.utc_now(), amount: order.balance})
+
+    Ash.Seed.seed!(Edenflowers.Payments.InvoiceOrder, %{
+      invoice_id: invoice.id,
+      order_id: order.id,
+      amount: order.balance
+    })
+
+    {:ok, view, _html} = live(conn, PaymentLink.path_for(order) <> "?redirect_status=succeeded")
+
+    assert has_element?(view, "h1", "Your order")
+    assert page_title(view) =~ "Your order"
+    refute has_element?(view, "[data-testid=pay-confirming]")
+    refute has_element?(view, "[data-testid=pay-paid]")
+    refute has_element?(view, "#pay-form")
+  end
+
   test "an unplaced checkout cart is not a paid order" do
     cart = generate(order(state: :payment))
     refute Ash.load!(cart, :paid?, authorize?: false).paid?
