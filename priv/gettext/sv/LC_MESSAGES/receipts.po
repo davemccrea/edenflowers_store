@@ -65,7 +65,7 @@ msgid "Delivery date"
 msgstr "Leveransdatum"
 
 #: lib/edenflowers/orders/receipt_labels.ex:33
-#: lib/edenflowers/payments/changes/prefill_from_orders.ex:157
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:153
 #, elixir-autogen, elixir-format
 msgid "Delivery fee"
 msgstr "Hemleveransavgift"
@@ -126,7 +126,7 @@ msgid "Pickup date"
 msgstr "Avhämtningsdatum"
 
 #: lib/edenflowers/orders/receipt_labels.ex:34
-#: lib/edenflowers/payments/changes/prefill_from_orders.ex:158
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:154
 #, elixir-autogen, elixir-format
 msgid "Pickup fee"
 msgstr "Avhämtningsavgift"
@@ -304,14 +304,13 @@ msgstr "Betalt"
 msgid "Payee"
 msgstr "Mottagare"
 
-#: lib/edenflowers/payments/changes/prefill_from_orders.ex:133
-#: lib/edenflowers/payments/changes/prefill_from_orders.ex:138
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:128
 #, elixir-autogen, elixir-format
 msgid "Cancellation charge, order #%{number}"
 msgstr "Avbokningsavgift, beställning #%{number}"
 
 #: lib/edenflowers/payments/changes/prefill_from_orders.ex:102
-#: lib/edenflowers/payments/changes/prefill_from_orders.ex:135
+#: lib/edenflowers/payments/changes/prefill_from_orders.ex:130
 #, elixir-autogen, elixir-format
 msgid "Order #%{number}"
 msgstr "Beställning #%{number}"
