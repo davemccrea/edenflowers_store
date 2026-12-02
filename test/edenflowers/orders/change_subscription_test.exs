@@ -181,6 +181,27 @@ defmodule Edenflowers.Orders.ChangeSubscriptionTest do
                Orders.change_subscription(subscription, %{fulfillment_fee_override: "0"}, actor: context.customer)
     end
 
+    test "the customer can't change the phone numbers or Recipient, which Jennie can", context do
+      subscription = subscription_for(context)
+
+      assert {:error, %Ash.Error.Forbidden{}} =
+               Orders.change_subscription(subscription, %{recipient_name: "Reception"}, actor: context.customer)
+
+      changed =
+        Orders.change_subscription!(
+          subscription,
+          %{
+            customer_phone_number: "+358401111111",
+            recipient_name: "Reception",
+            recipient_phone_number: "+358402222222"
+          },
+          actor: generate(admin_user())
+        )
+
+      assert {changed.customer_phone_number, changed.recipient_name, changed.recipient_phone_number} ==
+               {"+358401111111", "Reception", "+358402222222"}
+    end
+
     # The account and admin forms always send the day, so a changed size or
     # interval arrives with the day the subscription is already on.
     test "keeps a day the shop has since closed", context do

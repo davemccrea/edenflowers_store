@@ -847,7 +847,8 @@ defmodule Edenflowers.Orders.Subscription do
     # delivery day also moves that next date; see Reschedule.
     update :change do
       description "Changes the size, interval or delivery day from the next Occurrence on, moving the next date " <>
-                    "to fit, and an invoice subscription's address and instructions; Jennie also its fee. A " <>
+                    "to fit, and an invoice subscription's address and instructions; Jennie also its fee and " <>
+                    "the phone numbers and Recipient its Occurrences copy. A " <>
                     "customer can only before the Change deadline, to one of its delivery_days and an address " <>
                     "its delivery option reaches; Jennie can anytime, to any weekday and address. A card " <>
                     "subscription's fee is priced from its first order's address, so only an invoice one can move."
@@ -858,7 +859,10 @@ defmodule Edenflowers.Orders.Subscription do
         :delivery_day,
         :fulfillment_fee_override,
         :delivery_address,
-        :delivery_instructions
+        :delivery_instructions,
+        :customer_phone_number,
+        :recipient_name,
+        :recipient_phone_number
       ]
 
       validate {Holds, calculation: :plan_changeable?, message: "can't be changed"}
@@ -1012,6 +1016,15 @@ defmodule Edenflowers.Orders.Subscription do
     # The fee is Jennie's to set; admins bypass this above.
     policy changing_attributes([:fulfillment_fee_override]) do
       forbid_if always()
+    end
+
+    # So are the contact details its Occurrences copy. changing_attributes with
+    # several attributes needs them all changing, so each is checked alone.
+    policy action(:change) do
+      forbid_if changing_attributes([:customer_phone_number])
+      forbid_if changing_attributes([:recipient_name])
+      forbid_if changing_attributes([:recipient_phone_number])
+      authorize_if always()
     end
   end
 

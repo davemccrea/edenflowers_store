@@ -75,6 +75,7 @@ defmodule EdenflowersWeb.Admin.DeliveryQuote do
 
   attr :quote, :map, default: nil
   attr :override, :any, default: nil, doc: "Jennie's own fee, which replaces the quoted one"
+  attr :use_event, :string, default: nil, doc: "Offers a button sending the quoted fee as `fee` to this event"
 
   @doc "Where the address was found and what delivering there costs, or why it couldn't be priced."
   def delivery_quote(assigns) do
@@ -86,7 +87,16 @@ defmodule EdenflowersWeb.Admin.DeliveryQuote do
         </p>
         <p>
           {Format.currency(@quote.fee, Format.locale())} ({Format.distance(@quote.distance, Format.locale())})
-          <span :if={@override not in [nil, ""]}>· {~t"your own fee replaces this"}</span>
+          <span :if={@override not in [nil, ""] and is_nil(@use_event)}>· {~t"your own fee replaces this"}</span>
+          <button
+            :if={@use_event}
+            type="button"
+            phx-click={@use_event}
+            phx-value-fee={@quote.fee}
+            class="text-primary touch-target ml-1 hover:underline"
+          >
+            {~t"Use this fee"}
+          </button>
         </p>
       </div>
       <p :if={match?(%{status: :error}, @quote)} id="delivery-quote" class="text-warning-content mt-1.5 text-sm">

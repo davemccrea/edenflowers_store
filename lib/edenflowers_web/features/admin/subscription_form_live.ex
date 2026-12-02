@@ -9,6 +9,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
   alias Edenflowers.Email.Preview
   alias Edenflowers.Format
   alias Edenflowers.Fulfillment
+  alias Edenflowers.Orders
   alias Edenflowers.Orders.Subscription
   alias Edenflowers.Pricing
   alias Edenflowers.ShopTime
@@ -36,8 +37,10 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
 
     tax_rates = Pricing.list_selectable_tax_rates!(actor: actor)
 
+    variants = Catalog.list_invoice_subscription_bouquets!(actor: actor)
+
     bouquets =
-      for variant <- Catalog.list_invoice_subscription_bouquets!(actor: actor) do
+      for variant <- variants do
         {"#{Translations.translate(variant.product).name} · #{Format.currency(variant.price, locale)}", variant.id}
       end
 
@@ -45,6 +48,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
      socket
      |> assign(:page_title, ~t"New subscription")
      |> assign(:bouquets, bouquets)
+     |> assign(:free_delivery_variant_ids, for(v <- variants, v.product.free_delivery, into: MapSet.new(), do: v.id))
      |> assign(
        :tax_rate_options,
        Enum.map(tax_rates, &{"#{&1.name} (#{Format.percentage(&1.percentage, locale)})", &1.id})
@@ -88,7 +92,22 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
             <div class="mb-4 empty:hidden"><.refusal form={@form} /></div>
             <.customer_picker field={@form[:customer_id]} empty?={@customer_search_empty?} focus="customer_focus" />
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <.input field={@form[:customer_name]} type="text" label={~t"Name"} class="input w-full" />
+              <div class="sm:col-span-2">
+                <.input
+                  field={@form[:customer_name]}
+                  type="text"
+                  label={~t"Name"}
+                  class="input w-full"
+                  autocapitalize="words"
+                />
+              </div>
+              <.input
+                field={@form[:customer_phone_number]}
+                type="tel"
+                label={~t"Phone"}
+                class="input w-full"
+                autocomplete="off"
+              />
               <%!-- A new customer's account is made from it; a picked one's comes filled in. --%>
               <.input
                 field={@form[:customer_email]}
@@ -96,8 +115,8 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                 label={~t"Email"}
                 required={@form[:customer_id].value in [nil, ""]}
                 class="input w-full"
+                autocomplete="off"
               />
-              <.input field={@form[:customer_phone_number]} type="tel" label={~t"Phone"} class="input w-full" />
               <.input
                 field={@form[:locale]}
                 type="select"
@@ -172,7 +191,11 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                   loading={match?(%{status: :loading}, @quote)}
                   confirmed={match?(%{status: :ok}, @quote)}
                 />
-                <DeliveryQuote.delivery_quote quote={@quote} override={@form[:fulfillment_fee_override].value} />
+                <DeliveryQuote.delivery_quote
+                  quote={@quote}
+                  override={@form[:fulfillment_fee_override].value}
+                  use_event="use_quoted_fee"
+                />
               </div>
               <div :if={@delivery?} class="sm:col-span-2">
                 <.input
@@ -182,6 +205,27 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                   class="input w-full"
                 />
               </div>
+            </div>
+            <div class="mt-4"></div>
+          </.form_section>
+
+          <.form_section title={~t"Who it's for"} joined>
+            <p class="text-base-content/75 mb-4 text-sm">{~t"Leave blank when the customer receives it."}</p>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <.input
+                field={@form[:recipient_name]}
+                type="text"
+                label={~t"Recipient name"}
+                class="input w-full"
+                autocapitalize="words"
+              />
+              <.input
+                field={@form[:recipient_phone_number]}
+                type="tel"
+                label={if @delivery?, do: ~t"Recipient phone (for the delivery)", else: ~t"Recipient phone"}
+                class="input w-full"
+                autocomplete="off"
+              />
             </div>
             <div class="mt-4"></div>
           </.form_section>
@@ -275,6 +319,12 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
   def handle_event("quote_delivery", %{"value" => address}, socket),
     do: {:noreply, quote_delivery(socket, address)}
 
+  def handle_event("use_quoted_fee", %{"fee" => fee}, socket) do
+    form = socket.assigns.form
+    params = Map.put(form.params, "fulfillment_fee_override", fee)
+    {:noreply, assign_form(socket, AshPhoenix.Form.validate(form.source, params))}
+  end
+
   def handle_event("save", %{"form" => params}, socket) do
     {params, socket} = tick_past_deliveries(params, socket)
 
@@ -351,12 +401,18 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
 
   defp assign_quote(socket) do
     %{delivery_quote: quote, form: form} = socket.assigns
+    free_delivery? = MapSet.member?(socket.assigns.free_delivery_variant_ids, form[:product_variant_id].value)
 
-    assign(
-      socket,
-      :quote,
-      DeliveryQuote.current(quote, form[:delivery_address].value, form[:fulfillment_option_id].value)
-    )
+    quote =
+      case DeliveryQuote.current(quote, form[:delivery_address].value, form[:fulfillment_option_id].value) do
+        %{status: :ok} = quote ->
+          %{quote | fee: Orders.charged_fulfillment_fee!(quote.fee, quote.free_delivery_fee, free_delivery?)}
+
+        quote ->
+          quote
+      end
+
+    assign(socket, :quote, quote)
   end
 
   defp assign_form(socket, form) do

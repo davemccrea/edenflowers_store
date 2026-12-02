@@ -178,6 +178,43 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLiveTest do
     assert has_element?(view, "#delivery-quote", "Delivering to Kyrkvägen 5, Vasa")
   end
 
+  test "quotes a free-delivery bouquet's fee and fills it in on request", %{conn: conn} do
+    product = generate(product(free_delivery: true, name: "Free bouquet"))
+    variant = generate(product_variant(product_id: product.id, price: "60.00"))
+    delivery = generate(fulfillment_option(fulfillment_method: :delivery, name: "Delivery", rate_type: :dynamic))
+
+    stub(Edenflowers.External.HereAPI.Mock, :geocode, fn _query ->
+      {:ok, {%{fi: "Kyrkvägen 5, Vasa", sv: "Kyrkvägen 5, Vasa"}, "63.09,21.61", "here:1"}}
+    end)
+
+    # Within the option's free distance.
+    stub(Edenflowers.External.HereAPI.Mock, :route_distance, fn _position -> {:ok, 4_000} end)
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
+
+    view
+    |> form("#subscription-form",
+      form: %{product_variant_id: variant.id, fulfillment_option_id: delivery.id, fulfillment_fee_override: "15"}
+    )
+    |> render_change()
+
+    view |> form("#subscription-form", form: %{delivery_address: "Kyrkvägen 5"}) |> render_change()
+    view |> element("#form_delivery_address") |> render_blur(%{"value" => "Kyrkvägen 5"})
+    render_async(view, 500)
+
+    view |> element("#delivery-quote button", "Use this fee") |> render_click()
+
+    assert view |> element("#form_fulfillment_fee_override") |> render() =~ ~s(value="0)
+  end
+
+  test "saves a recipient for someone else", %{conn: conn} = ctx do
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
+    fill(view, ctx, %{recipient_name: "Reception", recipient_phone_number: "+358401234567"})
+
+    assert [%{recipient_name: "Reception", recipient_phone_number: "+358401234567"}] =
+             Ash.read!(Subscription, authorize?: false)
+  end
+
   test "a missing fee is shown on the form", %{conn: conn} = ctx do
     {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
     fill(view, ctx, %{fulfillment_fee_override: ""})

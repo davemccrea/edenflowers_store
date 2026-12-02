@@ -19,6 +19,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
   alias Edenflowers.Orders.Subscription
   alias Edenflowers.Translations
   alias EdenflowersWeb.Admin.DeliveryChanges
+  alias EdenflowersWeb.Admin.DeliveryQuote
   alias EdenflowersWeb.Admin.Drawers
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Admin.SubscriptionLog
@@ -44,7 +45,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
          |> assign(:page_title, subscription.user.name || to_string(subscription.user.email))
          |> assign(:locale, Localize.get_locale())
          |> assign_subscription(subscription)
-         |> assign(change_form: nil, cancel_form: nil, preview: nil, stale: false)
+         |> assign(change_form: nil, cancel_form: nil, preview: nil, stale: false, delivery_quote: nil, quote: nil)
          |> assign(:orders_query, Ash.Query.filter(Order, subscription_id == ^subscription.id))}
 
       _ ->
@@ -351,20 +352,51 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
               label={~t"Fee per order"}
               class="input w-full"
             />
+            <div :if={@subscription.paid_by_invoice? and delivery?(@subscription)}>
+              <.input
+                field={@change_form[:delivery_address]}
+                type="text"
+                label={~t"Delivery address"}
+                class="input w-full"
+                autocomplete="off"
+                phx-blur="quote_delivery"
+                loading={match?(%{status: :loading}, @quote)}
+                confirmed={match?(%{status: :ok}, @quote)}
+              />
+              <DeliveryQuote.delivery_quote
+                quote={@quote}
+                override={@change_form[:fulfillment_fee_override].value}
+                use_event="use_quoted_fee"
+              />
+            </div>
             <.input
-              :if={@subscription.paid_by_invoice? and @subscription.fulfillment_option.fulfillment_method == :delivery}
-              field={@change_form[:delivery_address]}
+              :if={@subscription.paid_by_invoice? and delivery?(@subscription)}
+              field={@change_form[:delivery_instructions]}
               type="text"
-              label={~t"Delivery address"}
+              label={~t"Delivery instructions"}
+              class="input w-full"
+            />
+            <.input
+              field={@change_form[:customer_phone_number]}
+              type="tel"
+              label={~t"Phone"}
               class="input w-full"
               autocomplete="off"
             />
             <.input
-              :if={@subscription.paid_by_invoice? and @subscription.fulfillment_option.fulfillment_method == :delivery}
-              field={@change_form[:delivery_instructions]}
-              type="textarea"
-              label={~t"Delivery instructions"}
-              class="textarea w-full"
+              field={@change_form[:recipient_name]}
+              type="text"
+              label={~t"Recipient name"}
+              help={~t"Leave blank when the customer receives it."}
+              class="input w-full"
+              autocapitalize="words"
+            />
+            <.input
+              field={@change_form[:recipient_phone_number]}
+              type="tel"
+              label={if delivery?(@subscription), do: ~t"Recipient phone (for the delivery)", else: ~t"Recipient phone"}
+              class="input w-full"
+              autocomplete="off"
             />
           </.drawer_body>
           <.drawer_footer>
@@ -454,7 +486,10 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
           "delivery_day" => subscription.delivery_day,
           "fulfillment_fee_override" => subscription.fulfillment_fee_override,
           "delivery_address" => subscription.delivery_address,
-          "delivery_instructions" => subscription.delivery_instructions
+          "delivery_instructions" => subscription.delivery_instructions,
+          "customer_phone_number" => subscription.customer_phone_number,
+          "recipient_name" => subscription.recipient_name,
+          "recipient_phone_number" => subscription.recipient_phone_number
         }
       )
       |> to_form()
@@ -474,6 +509,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
     {:noreply,
      socket
      |> assign(change_form: form, cancel_form: nil, size_options: size_options, day_options: day_options)
+     |> put_delivery_quote(nil)
      |> push_event("js-exec", %{to: "#change-subscription", attr: "phx-show"})}
   end
 
@@ -482,7 +518,18 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
   end
 
   def handle_event("validate_change", %{"change" => params}, socket) do
-    {:noreply, assign(socket, :change_form, AshPhoenix.Form.validate(socket.assigns.change_form, params))}
+    {:noreply, put_change_form(socket, AshPhoenix.Form.validate(socket.assigns.change_form, params))}
+  end
+
+  def handle_event("quote_delivery", %{"value" => address}, socket) do
+    option_id = socket.assigns.subscription.fulfillment_option_id
+    {:noreply, DeliveryQuote.request(socket, address, option_id, &put_delivery_quote/2)}
+  end
+
+  def handle_event("use_quoted_fee", %{"fee" => fee}, socket) do
+    form = socket.assigns.change_form
+    params = Map.put(form.params, "fulfillment_fee_override", fee)
+    {:noreply, put_change_form(socket, AshPhoenix.Form.validate(form.source, params))}
   end
 
   def handle_event("change", %{"change" => params}, socket) do
@@ -496,7 +543,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
          |> push_event("js-exec", %{to: "#change-subscription", attr: "phx-hide"})}
 
       {:error, form} ->
-        {:noreply, assign(socket, :change_form, form)}
+        {:noreply, put_change_form(socket, form)}
     end
   end
 
@@ -564,6 +611,38 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
         put_flash(socket, :error, ~t"Could not change the subscription.")
     end
   end
+
+  @impl true
+  def handle_async(:delivery_quote, result, socket) do
+    case DeliveryQuote.result(result, socket.assigns.delivery_quote) do
+      :cancelled -> {:noreply, socket}
+      quote -> {:noreply, put_delivery_quote(socket, quote)}
+    end
+  end
+
+  defp put_change_form(socket, form), do: socket |> assign(:change_form, to_form(form)) |> assign_quote()
+  defp put_delivery_quote(socket, quote), do: socket |> assign(:delivery_quote, quote) |> assign_quote()
+
+  # Sizes share their product, so its free delivery holds whichever size is picked.
+  defp assign_quote(%{assigns: %{change_form: nil}} = socket), do: assign(socket, :quote, nil)
+
+  defp assign_quote(socket) do
+    %{delivery_quote: quote, change_form: form, subscription: subscription} = socket.assigns
+    free_delivery? = subscription.product_variant.product.free_delivery
+
+    quote =
+      case DeliveryQuote.current(quote, form[:delivery_address].value, subscription.fulfillment_option_id) do
+        %{status: :ok} = quote ->
+          %{quote | fee: Orders.charged_fulfillment_fee!(quote.fee, quote.free_delivery_fee, free_delivery?)}
+
+        quote ->
+          quote
+      end
+
+    assign(socket, :quote, quote)
+  end
+
+  defp delivery?(subscription), do: subscription.fulfillment_option.fulfillment_method == :delivery
 
   defp get_subscription(id, actor) do
     Orders.get_subscription(id,

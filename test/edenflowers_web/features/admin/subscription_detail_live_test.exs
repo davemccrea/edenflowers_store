@@ -316,6 +316,11 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLiveTest do
     card = generate(subscription(user_id: customer.id))
     {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{card.id}")
     view |> element(~s|button[phx-click="open_change"]|) |> render_click()
+    view |> form("#change-subscription-form", change: %{recipient_name: "Reception"}) |> render_submit()
+    assert reload(card).recipient_name == "Reception"
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{card.id}")
+    view |> element(~s|button[phx-click="open_change"]|) |> render_click()
     refute has_element?(view, "#change-subscription-form [name='change[delivery_address]']")
   end
 
