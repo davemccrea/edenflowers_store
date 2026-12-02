@@ -119,7 +119,7 @@ defmodule Edenflowers.Courses.CourseRegistration.Payment do
       argument :paid_with, :map, default: %{}
       change PaymentChanges.ClearPaidPaymentIntent
       change {PaymentChanges.RecordPayment, method: :stripe, amount: :amount_paid}
-      change PaymentChanges.ReportAmountMismatch
+      change PaymentChanges.ReportUnexpectedPayment
       change {PaymentChanges.QueueEmail, trigger: :send_payment_received_email, arguments: [amount: :amount_paid]}
       require_atomic? false
     end

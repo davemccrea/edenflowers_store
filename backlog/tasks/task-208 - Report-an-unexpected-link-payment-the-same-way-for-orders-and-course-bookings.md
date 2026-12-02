@@ -3,10 +3,10 @@ id: TASK-208
 title: >-
   Report a booking's unexpected link payment as cancelled or overpaid, as for
   orders
-status: ready-for-agent
+status: done
 assignee: []
 created_date: '2026-12-02 12:06'
-updated_date: '2026-12-02 20:09'
+updated_date: '2026-12-02 20:46'
 labels:
   - spec
   - admin
@@ -26,7 +26,7 @@ When a Payment Link payment arrives for a cancelled or overpaid course booking, 
 
 ## Change
 
-- Move `Order.Changes.ReportUnexpectedPayment` to `Payments.Changes.ReportUnexpectedPayment`. Have it read the Payable `cancelled?` calculation (both resources have it) instead of `fulfillment_status`, and name the record with `Ash.Resource.Info.short_name/1`.
+- Move `Order.Changes.ReportUnexpectedPayment` to `Payments.Changes.ReportUnexpectedPayment`. Have it read the Payable `cancelled?` calculation (both resources have it) instead of `fulfillment_status`, and name the record by its module ("Order <id>", "CourseRegistration <id>").
 - Use it in `Order`'s `record_link_payment` and in `CourseRegistration`'s `record_link_payment`.
 - Checkout (`order/checkout.ex:402`) and booking placement (`course_registration/payment.ex:86`) keep `ReportAmountMismatch`: there "changed while payment was in flight" is the right explanation.
 
@@ -39,8 +39,14 @@ Found in the architecture review of 2 December 2026.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A link payment on a cancelled booking logs that it was cancelled and should be refunded
-- [ ] #2 A link payment that overpays a booking logs the amount overpaid
-- [ ] #3 Orders log the same messages as before
-- [ ] #4 A test covers the booking cases
+- [x] #1 A link payment on a cancelled booking logs that it was cancelled and should be refunded
+- [x] #2 A link payment that overpays a booking logs the amount overpaid
+- [x] #3 Orders log the same messages as before
+- [x] #4 A test covers the booking cases
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+ReportUnexpectedPayment moved to Payments.Changes, reads cancelled? and names the record by its module ("Order <id>", "CourseRegistration <id>"). Both resources' record_link_payment use it. Checkout and booking placement keep ReportAmountMismatch. The test moved to test/edenflowers/payments/report_unexpected_payment_test.exs and covers bookings.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -77,7 +77,7 @@ defmodule Edenflowers.Orders.Order.PaymentLink do
       change PaymentChanges.ClearPaidPaymentIntent
 
       change {PaymentChanges.RecordPayment, method: :stripe, amount: :amount_paid}
-      change Changes.ReportUnexpectedPayment
+      change PaymentChanges.ReportUnexpectedPayment
 
       change Changes.ReactivateSubscription,
         where: [attribute_equals(:origin, :subscription), attribute_does_not_equal(:fulfillment_status, :cancelled)]

@@ -1,9 +1,9 @@
-defmodule Edenflowers.Orders.Order.Changes.ReportUnexpectedPayment do
+defmodule Edenflowers.Payments.Changes.ReportUnexpectedPayment do
   @moduledoc """
-  The money has arrived, so it is recorded however it came about. When the
-  order was cancelled, or is now overpaid because the customer also paid in
-  person, Jennie has to refund the difference. Logged as an error so it
-  reaches ErrorTracker; the order page shows the balance to refund.
+  A Payment Link payment has arrived, so it is recorded however it came about.
+  When the order or booking was cancelled, or is now overpaid because the
+  customer also paid in person, Jennie has to refund the difference. Logged as
+  an error so it reaches ErrorTracker; the admin page shows the balance to refund.
   """
   use Ash.Resource.Change
 
@@ -11,16 +11,17 @@ defmodule Edenflowers.Orders.Order.Changes.ReportUnexpectedPayment do
 
   @impl true
   def change(changeset, _opts, _context) do
-    Ash.Changeset.after_action(changeset, fn _changeset, order ->
-      checked = Ash.load!(order, [:balance], authorize?: false, reuse_values?: false)
+    Ash.Changeset.after_action(changeset, fn _changeset, record ->
+      checked = Ash.load!(record, [:balance, :cancelled?], authorize?: false, reuse_values?: false)
+      name = "#{record.__struct__ |> Module.split() |> List.last()} #{record.id}"
 
       cond do
-        order.fulfillment_status == :cancelled ->
-          Logger.error("Order #{order.id} was paid online after it was cancelled. Refund it in Stripe.")
+        checked.cancelled? ->
+          Logger.error("#{name} was paid online after it was cancelled. Refund it in Stripe.")
 
         Decimal.negative?(checked.balance) ->
           Logger.error(
-            "Order #{order.id} is overpaid by #{Decimal.abs(checked.balance)} after a payment link payment. " <>
+            "#{name} is overpaid by #{Decimal.abs(checked.balance)} after a payment link payment. " <>
               "Refund the difference in Stripe."
           )
 
@@ -28,7 +29,7 @@ defmodule Edenflowers.Orders.Order.Changes.ReportUnexpectedPayment do
           :ok
       end
 
-      {:ok, order}
+      {:ok, record}
     end)
   end
 end
