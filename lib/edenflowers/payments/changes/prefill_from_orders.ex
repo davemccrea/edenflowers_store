@@ -121,12 +121,7 @@ defmodule Edenflowers.Payments.Changes.PrefillFromOrders do
   end
 
   defp order_lines(order, locale) do
-    description = Format.date(order.fulfillment_date, locale) <> ", " <> order_description(order)
-
-    order
-    |> Vat.breakdown()
-    |> split(order.balance)
-    |> Enum.map(fn {rate, amount} -> line(description, 1, amount, rate) end)
+    balance_lines(order, Format.date(order.fulfillment_date, locale) <> ", " <> order_description(order))
   end
 
   defp order_description(%{cancelled?: true} = order),
@@ -134,14 +129,15 @@ defmodule Edenflowers.Payments.Changes.PrefillFromOrders do
 
   defp order_description(order), do: dgettext("receipts", "Order #%{number}", number: order.order_reference)
 
-  defp lines(%{cancelled?: true} = order) do
-    description = dgettext("receipts", "Cancellation charge, order #%{number}", number: order.order_reference)
-
+  # The order's Balance as one line per VAT rate, split as its VAT breakdown is.
+  defp balance_lines(order, description) do
     order
     |> Vat.breakdown()
     |> split(order.balance)
     |> Enum.map(fn {rate, amount} -> line(description, 1, amount, rate) end)
   end
+
+  defp lines(%{cancelled?: true} = order), do: balance_lines(order, order_description(order))
 
   defp lines(order) do
     items =
