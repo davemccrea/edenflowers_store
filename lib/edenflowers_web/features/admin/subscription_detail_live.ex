@@ -184,13 +184,13 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
             </.widget>
 
             <.widget
-              :if={@subscription.projected_deliveries != []}
+              :if={@subscription.coming_deliveries != []}
               id="subscription-coming"
               title={~t"Coming deliveries"}
             >
               <ul class="divide-base-content/12 divide-y text-sm">
                 <li
-                  :for={delivery <- @subscription.projected_deliveries}
+                  :for={delivery <- @subscription.coming_deliveries}
                   id={"subscription-coming-#{delivery.date}"}
                   class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2"
                 >
@@ -573,7 +573,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
         :fulfillment_option,
         :next_delivery_date,
         :closed_delivery_dates,
-        :projected_deliveries,
+        :coming_deliveries,
         :paid_by_invoice?,
         :fee_per_order,
         :plan_changeable?,

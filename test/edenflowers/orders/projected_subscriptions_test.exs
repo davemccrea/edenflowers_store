@@ -32,6 +32,15 @@ defmodule Edenflowers.Orders.ProjectedSubscriptionsTest do
     assert date == changed.next_fulfillment_date
   end
 
+  test "its coming deliveries are the next 4, however far off" do
+    start = Date.add(ShopTime.today(), 3)
+    subscription = generate(subscription(next_fulfillment_date: start, interval_weeks: 2))
+
+    coming = Ash.load!(subscription, :coming_deliveries, authorize?: false).coming_deliveries
+
+    assert Enum.map(coming, & &1.on) == for(weeks <- [0, 2, 4, 6], do: Date.add(start, weeks * 7))
+  end
+
   test "a paused subscription projects nothing" do
     generate(subscription(state: :paused, next_fulfillment_date: Date.add(ShopTime.today(), 9)))
     assert projected() == []

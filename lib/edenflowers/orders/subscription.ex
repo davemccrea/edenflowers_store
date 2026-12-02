@@ -406,6 +406,13 @@ defmodule Edenflowers.Orders.Subscription do
                     "held subscription has none until it's active again."
     end
 
+    calculate :coming_deliveries,
+              {:array, :map},
+              {Edenflowers.Orders.Subscription.Calculations.ProjectedDeliveries, count: 4} do
+      description "Its next 4 scheduled deliveries that have no Occurrence yet, however far off, shaped like " <>
+                    "projected_deliveries, for its admin page. A paused or held subscription has none."
+    end
+
     calculate :fee_per_order,
               :decimal,
               {Edenflowers.Orders.Subscription.Calculations.PricePerOrder, fee_only?: true} do
