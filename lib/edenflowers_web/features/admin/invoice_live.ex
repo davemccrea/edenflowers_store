@@ -790,17 +790,8 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
   def handle_event("send_email", %{"email" => params}, %{assigns: %{email_form: form, preview: preview}} = socket)
       when form != nil and preview != nil do
     case EmailDrawer.submit(socket, params) do
-      {:ok, socket} ->
-        message = if socket.assigns.email_kind == :invoice, do: ~t"Invoice emailed.", else: ~t"Credit note emailed."
-        {:noreply, socket |> put_flash(:info, message) |> EmailDrawer.close() |> refresh()}
-
-      {:error, socket} ->
-        message =
-          if socket.assigns.email_kind == :invoice,
-            do: ~t"Could not email the invoice. It remains issued; try sending again.",
-            else: ~t"Could not email the credit note. Try again in a moment."
-
-        {:noreply, put_flash(socket, :error, message)}
+      {:ok, socket} -> {:noreply, socket |> EmailDrawer.close() |> refresh()}
+      {:error, socket} -> {:noreply, socket}
     end
   end
 

@@ -853,11 +853,10 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
         {:noreply,
          socket
          |> assign_order(reload(socket.assigns.order, socket))
-         |> put_flash(:success, sent_message(socket.assigns.email_kind))
          |> EmailDrawer.close()}
 
       {:error, socket} ->
-        {:noreply, put_flash(socket, :error, failed_message(socket.assigns.email_kind))}
+        {:noreply, socket}
     end
   end
 
@@ -1061,17 +1060,6 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
 
   defp card_error(_error),
     do: ~t"The card can't change now: the gift has been delivered or cancelled, or its recipient opened the card."
-
-  defp sent_message(:order_details), do: ~t"Order details sent."
-  defp sent_message(:gift_voucher), do: ~t"Gift voucher sent."
-  defp sent_message(:receipt), do: ~t"Receipt sent."
-  defp sent_message(:fulfillment), do: ~t"Confirmation queued."
-  defp sent_message(:payment_reminder), do: ~t"Payment reminder sent."
-
-  defp failed_message(:gift_voucher), do: ~t"Could not send the gift voucher. Check the address and try again."
-  defp failed_message(:receipt), do: ~t"Could not send the receipt. Try again in a moment."
-  defp failed_message(:fulfillment), do: ~t"Could not queue the confirmation."
-  defp failed_message(_kind), do: ~t"Could not send the email. Try again in a moment."
 
   # Nothing to preview when the order has nothing to settle that way.
   defp assign_preview(socket, _kind, nil), do: assign(socket, :preview, nil)

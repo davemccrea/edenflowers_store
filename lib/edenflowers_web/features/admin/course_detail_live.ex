@@ -296,11 +296,10 @@ defmodule EdenflowersWeb.Admin.CourseDetailLive do
          socket
          |> reload_course()
          |> assign(:stale, false)
-         |> put_flash(:success, sent_message(socket.assigns.email_kind))
          |> EmailDrawer.close(emailing_id: nil)}
 
       {:error, socket} ->
-        {:noreply, put_flash(socket, :error, failed_message(socket.assigns.email_kind))}
+        {:noreply, socket}
     end
   end
 
@@ -394,14 +393,6 @@ defmodule EdenflowersWeb.Admin.CourseDetailLive do
   end
 
   defp booking(course, id), do: Enum.find(course.bookings, &(&1.id == id))
-
-  defp sent_message(:payment_reminder), do: ~t"Payment reminder sent."
-  defp sent_message(:payment_link), do: ~t"Payment link emailed."
-  defp sent_message(:confirmation), do: ~t"Confirmation emailed."
-
-  defp failed_message(:payment_reminder), do: ~t"Could not send the email. Try again in a moment."
-  defp failed_message(:payment_link), do: ~t"Could not email the payment link."
-  defp failed_message(:confirmation), do: ~t"Could not email the confirmation."
 
   defp reload_course(socket) do
     case load_course(socket, socket.assigns.course.id) do

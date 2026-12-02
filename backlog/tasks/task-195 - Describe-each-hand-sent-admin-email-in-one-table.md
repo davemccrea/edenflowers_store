@@ -1,10 +1,10 @@
 ---
 id: TASK-195
 title: Describe each hand-sent admin email in one table
-status: needs-triage
+status: done
 assignee: []
 created_date: '2026-11-12 06:22'
-updated_date: '2026-11-12 06:38'
+updated_date: '2026-12-02 09:55'
 labels:
   - spec
   - developers
@@ -57,9 +57,15 @@ It supports ADR 0006's "a new kind of news is a new email with its own builder, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A hand-sent email kind's action, drawer labels and sent/failed flash are defined in one place, and neither the order page nor the course page has its own per-kind clauses
-- [ ] #2 A test fails when an email kind lacks an action, labels, flash wording, a preview or a menu availability
+- [x] #1 A hand-sent email kind's action, drawer labels and sent/failed flash are defined in one place, and neither the order page nor the course page has its own per-kind clauses
+- [x] #2 A test fails when an email kind lacks an action, labels, flash wording, a preview or a menu availability
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Grilled with David on 2026-12-02: still worth doing now that TASK-191 has landed. The table is keyed by record type and kind and holds the sending action, the drawer labels and the sent/failed flash, keeping each page's current wording. It covers orders, course bookings, invoices and credit notes. One test walks the table with a generated record of each type and checks the action exists, plus the labels, flash and preview. Every kind `AdminMenuActions` offers must have an entry.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
@@ -73,3 +79,9 @@ Parked (2026-11-12). TASK-193 was cut down to a small preview fix and no longer 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+`EmailDrawer.emails/0` holds every hand-sent drawer email in one table, keyed by record type and kind: the sending action, heading, button, recipient, last-sent time and the sent/failed flash. `EmailDrawer.submit/2` now puts the flash itself, so the order, course and invoice pages lost their per-kind `sent_message`/`failed_message` clauses. The invoice page's success flash went from `:info` to `:success`, like the other pages. `email_drawer_test.exs` walks the table with a real record of each type. It checks for the update action, labels, recipient, flash and preview, and checks that the order menu can offer every order email. `Preview` and `OrderLog` keep their per-kind clauses, as the task intended.
+<!-- SECTION:FINAL_SUMMARY:END -->

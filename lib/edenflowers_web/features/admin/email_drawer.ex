@@ -1,12 +1,11 @@
 defmodule EdenflowersWeb.Admin.EmailDrawer do
   @moduledoc """
   Manages the state for `EdenflowersWeb.Admin.Drawers.email_drawer`, shared by
-  order, course and invoice pages. It selects the sending action, builds its
-  AshPhoenix form and initial preview, and supplies labels for each email kind.
+  order, course and invoice pages. Each email Jennie sends by hand is one entry in
+  `emails/0`: its sending action, the drawer's labels and the flash after sending.
 
   Failed sends preserve Jennie's edits and show address validation errors beside
-  the field. The calling page supplies the outcome flash; detailed send failures
-  are logged here rather than shown to the admin.
+  the field. Detailed send failures are logged here rather than shown to the admin.
   """
 
   use GettextSigils, backend: EdenflowersWeb.Gettext, sigils: [domain: "admin"]
@@ -14,7 +13,7 @@ defmodule EdenflowersWeb.Admin.EmailDrawer do
   require Logger
 
   import Phoenix.Component, only: [assign: 2, assign: 3, to_form: 1]
-  import Phoenix.LiveView, only: [clear_flash: 2, push_event: 3]
+  import Phoenix.LiveView, only: [clear_flash: 2, push_event: 3, put_flash: 3]
 
   alias Edenflowers.Courses.CourseRegistration
   alias Edenflowers.Format
@@ -33,7 +32,7 @@ defmodule EdenflowersWeb.Admin.EmailDrawer do
 
     form =
       record
-      |> AshPhoenix.Form.for_update(action(kind, record),
+      |> AshPhoenix.Form.for_update(email(record, kind).action,
         as: "email",
         actor: socket.assigns.current_user,
         transform_params: &Drawers.keep_email_edits/3
@@ -60,103 +59,143 @@ defmodule EdenflowersWeb.Admin.EmailDrawer do
     do: assign(socket, :email_form, AshPhoenix.Form.validate(socket.assigns.email_form, params))
 
   @doc """
-  Sends the email: `{:ok, socket}` once it went, for the page to close the
-  drawer and say so, or `{:error, socket}` with the drawer still open as
+  Sends the email and says how it went: `{:ok, socket}` once it went, for the
+  page to close the drawer, or `{:error, socket}` with the drawer still open as
   Jennie filled it in.
   """
   def submit(socket, params) do
-    case AshPhoenix.Form.submit(socket.assigns.email_form, params: params) do
+    %{email_form: form, email_kind: kind} = socket.assigns
+    email = email(form.source.data, kind)
+
+    case AshPhoenix.Form.submit(form, params: params) do
       # Clear any error flash from an earlier failed attempt after a successful send.
       {:ok, _record} ->
-        {:ok, clear_flash(socket, :error)}
+        {:ok, socket |> clear_flash(:error) |> put_flash(:success, email.sent)}
 
       {:error, form} ->
-        Logger.warning("#{socket.assigns.email_kind} email not sent: #{inspect(AshPhoenix.Form.raw_errors(form))}")
-        {:error, assign(socket, email_form: form)}
+        Logger.warning("#{kind} email not sent: #{inspect(AshPhoenix.Form.raw_errors(form))}")
+        {:error, socket |> assign(email_form: form) |> put_flash(:error, email.failed)}
     end
   end
-
-  defp action(:order_details, %Order{}), do: :send_order_details_email
-  defp action(:gift_voucher, %Order{}), do: :email_gift_voucher
-  defp action(:receipt, %Order{}), do: :email_receipt
-  defp action(:fulfillment, %Order{}), do: :email_fulfillment_confirmation
-  defp action(:payment_reminder, %Order{}), do: :send_payment_reminder
-  defp action(:payment_reminder, %CourseRegistration{}), do: :send_payment_reminder
-  defp action(:payment_link, %CourseRegistration{}), do: :email_payment_link
-  defp action(:confirmation, %CourseRegistration{}), do: :email_receipt
-  defp action(:invoice, %Invoice{}), do: :send
-  defp action(:credit_note, %CreditNote{}), do: :send
 
   @doc "The drawer's heading, button and recipient for `kind`."
   def text(nil, _record, _locale), do: %{}
   def text(_kind, nil, _locale), do: %{}
 
-  def text(:invoice, %Invoice{} = invoice, locale) do
-    %{
-      title: ~t"Email invoice",
-      submit_label: invoice_send_label(invoice),
-      to: invoice.buyer_email,
-      last_sent: invoice.sent_at && Format.datetime(invoice.sent_at, locale)
-    }
-  end
-
-  def text(:credit_note, %CreditNote{} = credit_note, locale) do
-    %{
-      title: ~t"Email credit note",
-      submit_label: ~t"Send credit note",
-      to: credit_note.invoice.buyer_email,
-      last_sent: credit_note.sent_at && Format.datetime(credit_note.sent_at, locale)
-    }
-  end
-
-  def text(kind, %Order{} = order, locale) do
-    {title, submit_label, last_sent_at} =
-      case kind do
-        :order_details -> {~t"Email order details", ~t"Send order details", order.order_details_emailed_at}
-        :receipt -> {~t"Email receipt", ~t"Send receipt", order.receipt_emailed_at}
-        :fulfillment -> {~t"Email confirmation", ~t"Send confirmation", order.fulfillment_emailed_at}
-        :payment_reminder -> {~t"Send payment reminder", ~t"Send reminder", nil}
-        :gift_voucher -> {~t"Email gift voucher", ~t"Send gift voucher", order.receipt_emailed_at}
-      end
+  def text(kind, record, locale) do
+    email = email(record, kind)
+    last_sent_at = email.last_sent.(record)
 
     %{
-      title: title,
-      submit_label: submit_label,
-      to: order.customer_email,
+      title: email.title,
+      submit_label: if(is_function(email.submit_label), do: email.submit_label.(record), else: email.submit_label),
+      to: email.to.(record),
       last_sent: last_sent_at && Format.datetime(last_sent_at, locale)
     }
   end
 
-  def text(kind, %CourseRegistration{} = registration, locale) do
-    case kind do
-      :confirmation ->
-        %{
-          title: ~t"Email confirmation",
-          submit_label: ~t"Send confirmation",
-          to: registration.email,
-          last_sent:
-            registration.confirmation_emailed_at && Format.datetime(registration.confirmation_emailed_at, locale)
-        }
+  defp email(record, kind), do: Map.fetch!(emails(), {record.__struct__, kind})
 
-      :payment_reminder ->
-        %{
-          title: ~t"Send payment reminder",
-          submit_label: ~t"Send reminder",
-          to: registration.email,
-          last_sent:
-            registration.payment_link_emailed_at && Format.datetime(registration.payment_link_emailed_at, locale)
-        }
+  @doc """
+  Every email Jennie sends by hand from a drawer, by record type and kind: the
+  action that sends it, the drawer's heading and button, who it goes to, when
+  it last went, and the flash once it went or didn't.
+  """
+  def emails do
+    order_failed = ~t"Could not send the email. Try again in a moment."
 
-      :payment_link ->
-        last_sent_at = registration.payment_link_open? && registration.payment_link_emailed_at
-
-        %{
-          title: ~t"Email payment link",
-          submit_label: ~t"Send payment link",
-          to: registration.email,
-          last_sent: last_sent_at && Format.datetime(last_sent_at, locale)
-        }
-    end
+    %{
+      {Order, :order_details} => %{
+        action: :send_order_details_email,
+        title: ~t"Email order details",
+        submit_label: ~t"Send order details",
+        to: & &1.customer_email,
+        last_sent: & &1.order_details_emailed_at,
+        sent: ~t"Order details sent.",
+        failed: order_failed
+      },
+      {Order, :receipt} => %{
+        action: :email_receipt,
+        title: ~t"Email receipt",
+        submit_label: ~t"Send receipt",
+        to: & &1.customer_email,
+        last_sent: & &1.receipt_emailed_at,
+        sent: ~t"Receipt sent.",
+        failed: ~t"Could not send the receipt. Try again in a moment."
+      },
+      {Order, :fulfillment} => %{
+        action: :email_fulfillment_confirmation,
+        title: ~t"Email confirmation",
+        submit_label: ~t"Send confirmation",
+        to: & &1.customer_email,
+        last_sent: & &1.fulfillment_emailed_at,
+        sent: ~t"Confirmation queued.",
+        failed: ~t"Could not queue the confirmation."
+      },
+      {Order, :payment_reminder} => %{
+        action: :send_payment_reminder,
+        title: ~t"Send payment reminder",
+        submit_label: ~t"Send reminder",
+        to: & &1.customer_email,
+        last_sent: fn _order -> nil end,
+        sent: ~t"Payment reminder sent.",
+        failed: order_failed
+      },
+      {Order, :gift_voucher} => %{
+        action: :email_gift_voucher,
+        title: ~t"Email gift voucher",
+        submit_label: ~t"Send gift voucher",
+        to: & &1.customer_email,
+        last_sent: & &1.receipt_emailed_at,
+        sent: ~t"Gift voucher sent.",
+        failed: ~t"Could not send the gift voucher. Check the address and try again."
+      },
+      {CourseRegistration, :confirmation} => %{
+        action: :email_receipt,
+        title: ~t"Email confirmation",
+        submit_label: ~t"Send confirmation",
+        to: & &1.email,
+        last_sent: & &1.confirmation_emailed_at,
+        sent: ~t"Confirmation emailed.",
+        failed: ~t"Could not email the confirmation."
+      },
+      {CourseRegistration, :payment_reminder} => %{
+        action: :send_payment_reminder,
+        title: ~t"Send payment reminder",
+        submit_label: ~t"Send reminder",
+        to: & &1.email,
+        last_sent: & &1.payment_link_emailed_at,
+        sent: ~t"Payment reminder sent.",
+        failed: ~t"Could not send the email. Try again in a moment."
+      },
+      {CourseRegistration, :payment_link} => %{
+        action: :email_payment_link,
+        title: ~t"Email payment link",
+        submit_label: ~t"Send payment link",
+        to: & &1.email,
+        last_sent: &(&1.payment_link_open? && &1.payment_link_emailed_at),
+        sent: ~t"Payment link emailed.",
+        failed: ~t"Could not email the payment link."
+      },
+      {Invoice, :invoice} => %{
+        action: :send,
+        title: ~t"Email invoice",
+        submit_label: &invoice_send_label/1,
+        to: & &1.buyer_email,
+        last_sent: & &1.sent_at,
+        sent: ~t"Invoice emailed.",
+        failed: ~t"Could not email the invoice. It remains issued; try sending again."
+      },
+      {CreditNote, :credit_note} => %{
+        action: :send,
+        title: ~t"Email credit note",
+        submit_label: ~t"Send credit note",
+        to: & &1.invoice.buyer_email,
+        last_sent: & &1.sent_at,
+        sent: ~t"Credit note emailed.",
+        failed: ~t"Could not email the credit note. Try again in a moment."
+      }
+    }
   end
 
   defp invoice_send_label(%{overdue?: true}), do: ~t"Send reminder"
