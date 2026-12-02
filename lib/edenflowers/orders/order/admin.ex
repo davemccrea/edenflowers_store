@@ -371,7 +371,8 @@ defmodule Edenflowers.Orders.Order.Admin do
     create :place_custom do
       description "Jennie enters a Custom Order, placed at once and possibly unpaid: opens a payment link if " <>
                     "its terms are a payment link, takes stock, pays what it can from a Gift voucher whose code " <>
-                    "came with it, and queues the Order details email unless `email_customer?` is false."
+                    "came with it, and queues the Order details email unless `email_customer?` is false. A past " <>
+                    "fulfillment date records an order that already went out, so it is placed fulfilled."
 
       accept [:payment_terms | @custom_order_fields]
 
@@ -409,7 +410,7 @@ defmodule Edenflowers.Orders.Order.Admin do
       change Changes.SnapshotFulfillmentMethod
       validate present(:fulfillment_option_id)
       validate present(:fulfillment_date)
-      validate Validations.FulfillmentDateNotPast
+      change Changes.FulfilPastOrder
       change Changes.SetFulfillmentTime
       validate Validations.DeliveryAddress
       validate Validations.CardMessageLength

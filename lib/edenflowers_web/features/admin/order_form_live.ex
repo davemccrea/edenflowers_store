@@ -458,7 +458,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
   def handle_event("customer_focus", _params, socket), do: {:noreply, CustomerSearch.focus(socket)}
 
   def handle_event("validate", %{"form" => params}, socket) do
-    params = prefill_customer(params, socket.assigns)
+    params = params |> prefill_customer(socket.assigns) |> untick_email_for_past_date(socket.assigns)
     validate_form(socket, params)
   end
 
@@ -691,6 +691,20 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
 
   defp prefill_customer(params, _assigns), do: params
 
+  # A past-dated order already went out, so its email starts unticked. Only when
+  # the date changes, so Jennie can tick it again.
+  defp untick_email_for_past_date(%{"fulfillment_date" => date} = params, %{mode: :new, form: form}) do
+    with false <- date == to_string(form[:fulfillment_date].value),
+         {:ok, date} <- Date.from_iso8601(date),
+         true <- Date.before?(date, Edenflowers.ShopTime.today()) do
+      Map.put(params, "email_customer?", "false")
+    else
+      _ -> params
+    end
+  end
+
+  defp untick_email_for_past_date(params, _assigns), do: params
+
   defp validate_form(socket, params) do
     option_before = current_option_id(socket.assigns)
 
@@ -823,7 +837,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
 
     warning =
       with %Date{} = date <- form[:fulfillment_date].value,
-           reason when reason not in [nil, :past] <-
+           reason when not is_nil(reason) and (reason != :past or socket.assigns.mode == :new) <-
              Availability.unavailable_reason(socket.assigns.shop_calendar, date, Edenflowers.ShopTime.now()) do
         date_warning(reason)
       else
@@ -833,6 +847,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
     assign(socket, :date_warning, warning)
   end
 
+  defp date_warning(:past), do: ~t"This date has passed. The order is saved as already fulfilled."
   defp date_warning(:weekday_disabled), do: ~t"This weekday is normally closed. Booking it anyway."
   defp date_warning(:date_disabled), do: ~t"You've closed this date in the calendar. Booking it anyway."
 

@@ -81,7 +81,7 @@ msgstr ""
 msgid "Add Eden Admin to your home screen to get notifications."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1001
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1016
 #, elixir-autogen, elixir-format
 msgid "Add an item to see the price."
 msgstr "Add an item to see the price."
@@ -189,13 +189,13 @@ msgstr ""
 msgid "Amount received (€)"
 msgstr "Amount received (€)"
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:857
+#: lib/edenflowers_web/features/admin/order_form_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Any time"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_form_live.ex:227
-#: lib/edenflowers_web/features/admin/order_form_live.ex:857
+#: lib/edenflowers_web/features/admin/order_form_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "At"
 msgstr ""
@@ -208,7 +208,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/accounting_card.ex:86
 #: lib/edenflowers_web/features/admin/invoices_live.ex:93
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1033
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1048
 #, elixir-autogen, elixir-format
 msgid "Balance"
 msgstr "Balance"
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Base price (€)"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:857
+#: lib/edenflowers_web/features/admin/order_form_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Between"
 msgstr ""
@@ -435,7 +435,7 @@ msgid "Choose a category"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_form_live.ex:197
-#: lib/edenflowers_web/features/admin/order_form_live.ex:902
+#: lib/edenflowers_web/features/admin/order_form_live.ex:917
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:149
 #, elixir-autogen, elixir-format
 msgid "Choose…"
@@ -733,7 +733,7 @@ msgid "Delivering to %{address}"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/components/components.ex:357
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1012
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1027
 #, elixir-autogen, elixir-format
 msgid "Delivery"
 msgstr "Delivery"
@@ -779,7 +779,7 @@ msgstr ""
 msgid "Delivery instructions"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1018
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1033
 #, elixir-autogen, elixir-format
 msgid "Delivery is added once the address is priced."
 msgstr "Delivery is added once the address is priced."
@@ -807,7 +807,7 @@ msgstr "Delivery photo is missing."
 #: lib/edenflowers_web/features/admin/invoice_live.ex:373
 #: lib/edenflowers_web/features/admin/invoice_live.ex:390
 #: lib/edenflowers_web/features/admin/invoice_live.ex:513
-#: lib/edenflowers_web/features/admin/order_form_live.ex:932
+#: lib/edenflowers_web/features/admin/order_form_live.ex:947
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr "Description"
@@ -1174,7 +1174,7 @@ msgid "Fulfillment date"
 msgstr "Fulfillment date"
 
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:451
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1012
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1027
 #: lib/edenflowers_web/features/admin/order_log.ex:214
 #, elixir-autogen, elixir-format
 msgid "Fulfillment fee"
@@ -1259,7 +1259,7 @@ msgid "Image of %{line_item_product_name}"
 msgstr "Image of %{line_item_product_name}"
 
 #: lib/edenflowers_web/features/admin/course_booking_form_live.ex:108
-#: lib/edenflowers_web/features/admin/order_form_live.ex:864
+#: lib/edenflowers_web/features/admin/order_form_live.ex:879
 #, elixir-autogen, elixir-format
 msgid "In person"
 msgstr ""
@@ -1276,7 +1276,7 @@ msgid "In the store"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:456
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1022
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1037
 #, elixir-autogen, elixir-format
 msgid "Includes VAT"
 msgstr ""
@@ -1305,7 +1305,7 @@ msgstr ""
 msgid "Invoice"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:972
+#: lib/edenflowers_web/features/admin/order_form_live.ex:987
 #, elixir-autogen, elixir-format
 msgid "Item %{number}"
 msgstr ""
@@ -1778,12 +1778,12 @@ msgstr "Order marked as delivered."
 msgid "Order not found."
 msgstr "Order not found."
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:817
+#: lib/edenflowers_web/features/admin/order_form_live.ex:831
 #, elixir-autogen, elixir-format
 msgid "Order placed."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:818
+#: lib/edenflowers_web/features/admin/order_form_live.ex:832
 #, elixir-autogen, elixir-format
 msgid "Order updated."
 msgstr ""
@@ -1845,7 +1845,7 @@ msgstr "Overview"
 #: lib/edenflowers_web/features/admin/invoices_live.ex:73
 #: lib/edenflowers_web/features/admin/invoices_live.ex:120
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:189
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1026
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1041
 #, elixir-autogen, elixir-format
 msgid "Paid"
 msgstr "Paid"
@@ -1894,7 +1894,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:142
 #: lib/edenflowers_web/features/admin/course_booking_form_live.ex:107
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:782
-#: lib/edenflowers_web/features/admin/order_form_live.ex:862
+#: lib/edenflowers_web/features/admin/order_form_live.ex:877
 #, elixir-autogen, elixir-format
 msgid "Payment link"
 msgstr ""
@@ -2089,7 +2089,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:375
 #: lib/edenflowers_web/features/admin/invoice_live.ex:412
-#: lib/edenflowers_web/features/admin/order_form_live.ex:943
+#: lib/edenflowers_web/features/admin/order_form_live.ex:958
 #, elixir-autogen, elixir-format
 msgid "Price each (€)"
 msgstr ""
@@ -2115,8 +2115,8 @@ msgstr ""
 msgid "Processed"
 msgstr "Processed"
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:882
-#: lib/edenflowers_web/features/admin/order_form_live.ex:900
+#: lib/edenflowers_web/features/admin/order_form_live.ex:897
+#: lib/edenflowers_web/features/admin/order_form_live.ex:915
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:113
 #, elixir-autogen, elixir-format
 msgid "Product"
@@ -2184,9 +2184,9 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/invoice_live.ex:374
 #: lib/edenflowers_web/features/admin/invoice_live.ex:401
 #: lib/edenflowers_web/features/admin/invoice_live.ex:514
-#: lib/edenflowers_web/features/admin/order_form_live.ex:886
-#: lib/edenflowers_web/features/admin/order_form_live.ex:918
-#: lib/edenflowers_web/features/admin/order_form_live.ex:959
+#: lib/edenflowers_web/features/admin/order_form_live.ex:901
+#: lib/edenflowers_web/features/admin/order_form_live.ex:933
+#: lib/edenflowers_web/features/admin/order_form_live.ex:974
 #, elixir-autogen, elixir-format
 msgid "Qty"
 msgstr ""
@@ -2324,7 +2324,7 @@ msgid "Remove a seat"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/invoice_live.ex:442
-#: lib/edenflowers_web/features/admin/order_form_live.ex:980
+#: lib/edenflowers_web/features/admin/order_form_live.ex:995
 #, elixir-autogen, elixir-format
 msgid "Remove item %{number}"
 msgstr ""
@@ -2427,7 +2427,7 @@ msgstr ""
 msgid "Same-day fulfillment"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:839
+#: lib/edenflowers_web/features/admin/order_form_live.ex:854
 #, elixir-autogen, elixir-format
 msgid "Same-day isn't normally offered. Booking it anyway."
 msgstr ""
@@ -2841,7 +2841,7 @@ msgstr ""
 msgid "The expense wasn't saved. Check the fields marked below."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1019
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1034
 #, elixir-autogen, elixir-format
 msgid "The fee is added once you choose delivery or pickup."
 msgstr "The fee is added once you choose delivery or pickup."
@@ -2932,7 +2932,7 @@ msgstr ""
 msgid "This promotion has been used, so it can't be deleted. Set an expiry date to stop it being used."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:836
+#: lib/edenflowers_web/features/admin/order_form_live.ex:851
 #, elixir-autogen, elixir-format
 msgid "This weekday is normally closed. Booking it anyway."
 msgstr ""
@@ -3005,7 +3005,7 @@ msgstr "To: %{email}"
 msgid "Today"
 msgstr "Today"
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:841
+#: lib/edenflowers_web/features/admin/order_form_live.ex:856
 #, elixir-autogen, elixir-format
 msgid "Today's order deadline has passed. Booking it anyway."
 msgstr ""
@@ -3033,7 +3033,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/minimossen_card.ex:317
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:185
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:455
-#: lib/edenflowers_web/features/admin/order_form_live.ex:1021
+#: lib/edenflowers_web/features/admin/order_form_live.ex:1036
 #: lib/edenflowers_web/features/admin/orders_live.ex:156
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:240
 #, elixir-autogen, elixir-format
@@ -3210,7 +3210,7 @@ msgstr "Utilities"
 #: lib/edenflowers_web/features/admin/invoice_live.ex:423
 #: lib/edenflowers_web/features/admin/invoice_live.ex:516
 #: lib/edenflowers_web/features/admin/invoice_live.ex:525
-#: lib/edenflowers_web/features/admin/order_form_live.ex:952
+#: lib/edenflowers_web/features/admin/order_form_live.ex:967
 #: lib/edenflowers_web/features/admin/product_form_live.ex:221
 #, elixir-autogen, elixir-format
 msgid "VAT"
@@ -3365,7 +3365,7 @@ msgstr ""
 msgid "You have unsaved changes. Leave without saving?"
 msgstr "You have unsaved changes. Leave without saving?"
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:837
+#: lib/edenflowers_web/features/admin/order_form_live.ex:852
 #, elixir-autogen, elixir-format
 msgid "You've closed this date in the calendar. Booking it anyway."
 msgstr ""
@@ -3387,7 +3387,7 @@ msgstr ""
 msgid "closed"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:934
+#: lib/edenflowers_web/features/admin/order_form_live.ex:949
 #, elixir-autogen, elixir-format
 msgid "e.g. Funeral spray, white roses"
 msgstr ""
@@ -4261,7 +4261,7 @@ msgstr ""
 msgid "Credit the invoice first"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:863
+#: lib/edenflowers_web/features/admin/order_form_live.ex:878
 #, elixir-autogen, elixir-format
 msgid "Invoice after delivery"
 msgstr ""
@@ -5165,7 +5165,7 @@ msgstr ""
 msgid "Saved data changed elsewhere. Saving now may overwrite those changes. Reload to use the latest saved data, or save anyway."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:911
+#: lib/edenflowers_web/features/admin/order_form_live.ex:926
 #, elixir-autogen, elixir-format
 msgid "Bow"
 msgstr ""
@@ -5180,7 +5180,7 @@ msgstr ""
 msgid "Customers pick one of these on the product page. None means it asks for no bow."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/order_form_live.ex:912
+#: lib/edenflowers_web/features/admin/order_form_live.ex:927
 #, elixir-autogen, elixir-format
 msgid "Yours to choose"
 msgstr ""
@@ -6417,4 +6417,9 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/invoice_live.ex:228
 #, elixir-autogen, elixir-format
 msgid "Create invoice for %{name}"
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/order_form_live.ex:850
+#, elixir-autogen, elixir-format
+msgid "This date has passed. The order is saved as already fulfilled."
 msgstr ""

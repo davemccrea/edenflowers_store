@@ -6,7 +6,7 @@ defmodule Edenflowers.Orders.CustomOrderCalendarTest do
   alias Edenflowers.Orders
 
   describe "placing a custom order" do
-    test "may be booked on a closed day, but never in the past" do
+    test "may be booked on a closed day, or in the past as already fulfilled" do
       admin = generate(admin_user())
       tax_rate = generate(tax_rate(percentage: "0.255"))
       product = generate(product(tax_rate_id: tax_rate.id, name: "Spring Bouquet"))
@@ -37,12 +37,12 @@ defmodule Edenflowers.Orders.CustomOrderCalendarTest do
 
       shop_calendar(available_days: [])
 
-      assert {:ok, _order} = Orders.place_custom_order(params, actor: admin)
+      assert {:ok, %{fulfillment_status: :pending}} = Orders.place_custom_order(params, actor: admin)
 
-      assert {:error, error} =
-               Orders.place_custom_order(%{params | fulfillment_date: Date.add(tomorrow, -2)}, actor: admin)
+      yesterday = Date.add(tomorrow, -2)
 
-      assert Exception.message(error) =~ "cannot be in the past"
+      assert {:ok, %{fulfillment_status: :fulfilled, fulfillment_date: ^yesterday}} =
+               Orders.place_custom_order(%{params | fulfillment_date: yesterday}, actor: admin)
     end
   end
 end

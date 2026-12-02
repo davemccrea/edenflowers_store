@@ -1177,7 +1177,7 @@ msgid "From %{card_from_price}, with your personal message"
 msgstr ""
 
 #: lib/edenflowers/orders/order/validations/fulfillment_date.ex:35
-#: lib/edenflowers/orders/order/validations/fulfillment_date_not_past.ex:14
+#: lib/edenflowers/orders/order/validations/fulfillment_date_not_past.ex:15
 #, elixir-autogen, elixir-format
 msgid "Fulfillment date cannot be in the past"
 msgstr ""

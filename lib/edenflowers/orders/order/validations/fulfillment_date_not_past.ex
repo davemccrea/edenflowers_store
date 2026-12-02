@@ -1,7 +1,8 @@
 defmodule Edenflowers.Orders.Order.Validations.FulfillmentDateNotPast do
   @moduledoc """
-  The one date rule Jennie can't override on an order she enters herself: closed
-  days and deadlines only warn her, but a date in the past is always a mistake.
+  The one date rule Jennie can't override when she edits an order still to
+  make: closed days and deadlines only warn her, but moving it into the past is
+  always a mistake. A new Custom Order may be past-dated; see FulfilPastOrder.
   """
   use Ash.Resource.Validation
   use GettextSigils, backend: EdenflowersWeb.Gettext
