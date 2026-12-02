@@ -1,6 +1,7 @@
 defmodule Edenflowers.Payments.StandaloneInvoiceTest do
   use Edenflowers.DataCase, async: false
   import Generator
+  import ExUnit.CaptureLog
   alias Edenflowers.Payments
   alias Edenflowers.Payments.Invoice
 
@@ -57,7 +58,10 @@ defmodule Edenflowers.Payments.StandaloneInvoiceTest do
     refute Ash.load!(invoice, :sendable?, authorize?: false).sendable?
     assert {:error, _} = Payments.send_invoice(invoice, %{}, actor: admin)
 
-    {:ok, credit_note} = Payments.cancel_invoice(%{invoice_id: invoice.id, email_customer?: true}, actor: admin)
+    {{:ok, credit_note}, log} =
+      with_log(fn -> Payments.cancel_invoice(%{invoice_id: invoice.id, email_customer?: true}, actor: admin) end)
+
+    assert log =~ "has no email to send it to"
     refute credit_note.__metadata__.emailed?
     assert {:error, _} = Payments.send_credit_note(credit_note, %{}, actor: admin)
 
