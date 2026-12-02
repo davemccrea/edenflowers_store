@@ -805,7 +805,7 @@ defmodule EdenflowersWeb.Admin.CustomOrderLiveTest do
     end
   end
 
-  test "invoicing an order offers the customer's other orders, ticking those of the same month", ctx do
+  test "invoicing an order offers the customer's other orders, none ticked", ctx do
     invoiced = %{payment_terms: :invoice, customer_email: "office@kukka.fi"}
     order = place_custom_order(ctx, invoiced)
     same_month = place_custom_order(ctx, invoiced)
@@ -814,7 +814,7 @@ defmodule EdenflowersWeb.Admin.CustomOrderLiveTest do
     {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{order.id}")
     view |> element(~s|#order-balance button[phx-click="create_invoice"]|) |> render_click()
 
-    assert has_element?(view, ~s|#invoice-orders-form input[value="#{same_month.id}"][checked]|)
+    assert has_element?(view, ~s|#invoice-orders-form input[value="#{same_month.id}"]:not([checked])|)
     assert has_element?(view, ~s|#invoice-orders-form input[value="#{later.id}"]:not([checked])|)
 
     assert {:error, {:live_redirect, %{to: "/admin/invoices/" <> invoice_id}}} =

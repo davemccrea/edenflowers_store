@@ -218,7 +218,6 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
                     class="checkbox checkbox-sm"
                     name="order_ids[]"
                     value={candidate.id}
-                    checked={same_month?(candidate, @order)}
                   />
                   <.invoice_candidate order={candidate} locale={@locale} />
                 </label>
@@ -904,8 +903,6 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
       {:error, _} -> put_flash(socket, :error, ~t"These orders can't be invoiced now.")
     end
   end
-
-  defp same_month?(%{fulfillment_date: a}, %{fulfillment_date: b}), do: {a.year, a.month} == {b.year, b.month}
 
   defp redeems_card?(%{data: %Order{promotion_id: card_id}}, %Order{pass_it_on_card: %{id: card_id}}), do: true
   defp redeems_card?(_payload, _order), do: false

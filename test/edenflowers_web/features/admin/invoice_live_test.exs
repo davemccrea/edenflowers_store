@@ -36,17 +36,16 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
     terms = [user_id: customer.id, origin: :custom, payment_terms: :invoice, payment_intent_id: nil]
     first = placed_order(terms)
     second = placed_order(terms)
-    next_month = placed_order([fulfillment_date: ~D[2026-07-01]] ++ terms)
     other = placed_order(origin: :custom, payment_terms: :invoice, payment_intent_id: nil, customer_name: "Grace")
 
     {:ok, view, _} = live(conn, ~p"/admin/invoices/new")
     render_click(view, "open_invoice_orders")
     assert has_element?(view, "#invoice-orders-form", "Order #{other.order_reference}")
-    refute has_element?(view, ~s|input[value="#{next_month.id}"][checked]|)
+    refute has_element?(view, "#invoice-orders-form input[checked]")
 
     assert {:error, {:live_redirect, %{to: "/admin/invoices/" <> invoice_id}}} =
              view
-             |> form("#invoice-orders-form")
+             |> form("#invoice-orders-form", %{"orders" => %{customer.id => [first.id, second.id]}})
              |> render_submit(%{"customer" => customer.id})
 
     {:ok, invoice} = Payments.get_invoice(invoice_id, actor: admin, load: :orders)

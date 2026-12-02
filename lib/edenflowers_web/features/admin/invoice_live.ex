@@ -215,7 +215,6 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                     class="checkbox checkbox-sm"
                     name={"orders[#{customer}][]"}
                     value={order.id}
-                    checked={same_month?(order, hd(orders))}
                   />
                   <.invoice_candidate order={order} locale={@locale} />
                 </label>
@@ -922,8 +921,6 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
         end
     end
   end
-
-  defp same_month?(%{fulfillment_date: a}, %{fulfillment_date: b}), do: {a.year, a.month} == {b.year, b.month}
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{} = notification, socket),
