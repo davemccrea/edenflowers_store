@@ -5,10 +5,11 @@ status: done
 assignee:
   - '@openai'
 created_date: '2026-11-09 18:12'
-updated_date: '2026-11-09 22:00'
+updated_date: '2026-12-02 11:27'
 labels:
   - developers
   - admin
+  - spec
 dependencies: []
 references:
   - 9025f388

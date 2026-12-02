@@ -4,9 +4,10 @@ title: Plan the day's delivery route on the admin overview
 status: ready-for-human
 assignee: []
 created_date: '2026-11-13 21:37'
-updated_date: '2026-11-13 23:07'
+updated_date: '2026-12-02 11:27'
 labels:
   - admin
+  - spec
 dependencies: []
 priority: medium
 type: feature

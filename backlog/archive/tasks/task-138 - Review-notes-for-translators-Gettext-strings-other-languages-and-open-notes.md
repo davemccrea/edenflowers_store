@@ -4,10 +4,11 @@ title: 'Review notes for translators: Gettext strings, other languages and open 
 status: done
 assignee: []
 created_date: '2026-10-27 21:26'
-updated_date: '2026-10-27 21:41'
+updated_date: '2026-12-02 11:26'
 labels:
   - admin
   - developers
+  - spec
 dependencies: []
 priority: medium
 type: feature

@@ -4,10 +4,11 @@ title: Follow up production Stripe TLS session-ticket crash
 status: done
 assignee: []
 created_date: '2026-10-27 08:34'
-updated_date: '2026-10-27 13:57'
+updated_date: '2026-12-02 11:26'
 labels:
   - customers
   - admin
+  - spec
 dependencies: []
 priority: medium
 type: bug

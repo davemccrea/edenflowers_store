@@ -4,11 +4,12 @@ title: Let Jennie set the newsletter welcome discount in admin
 status: done
 assignee: []
 created_date: '2026-10-31 08:53'
-updated_date: '2026-11-01 06:36'
+updated_date: '2026-12-02 11:26'
 labels:
   - customers
   - admin
   - quick
+  - spec
 dependencies: []
 priority: medium
 type: feature

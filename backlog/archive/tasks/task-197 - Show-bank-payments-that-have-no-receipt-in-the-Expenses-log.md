@@ -4,8 +4,10 @@ title: Show bank payments that have no receipt in the Expenses log
 status: done
 assignee: []
 created_date: '2026-11-13 16:44'
+updated_date: '2026-12-02 11:27'
 labels:
   - admin
+  - spec
 dependencies: []
 priority: medium
 type: feature

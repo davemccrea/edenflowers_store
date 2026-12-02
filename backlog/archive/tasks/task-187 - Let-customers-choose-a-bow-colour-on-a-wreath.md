@@ -4,12 +4,13 @@ title: Let customers choose a bow colour on a wreath
 status: done
 assignee: []
 created_date: '2026-11-10 11:05'
-updated_date: '2026-11-15 19:13'
+updated_date: '2026-12-02 11:27'
 labels:
   - spec
   - customers
   - admin
 dependencies: []
+priority: medium
 type: feature
 ordinal: 353000
 ---

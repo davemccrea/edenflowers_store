@@ -4,14 +4,16 @@ title: Invoice several orders on one invoice
 status: done
 assignee: []
 created_date: '2026-11-26 08:05'
-updated_date: '2026-12-01 11:54'
+updated_date: '2026-12-02 11:27'
 labels:
   - spec
+  - admin
 dependencies: []
 references:
   - CONTEXT.md
   - lib/edenflowers/payments/invoice.ex
   - lib/edenflowers/payments/changes/issue_invoice.ex
+priority: medium
 type: feature
 ordinal: 366000
 ---

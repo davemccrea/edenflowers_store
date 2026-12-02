@@ -4,10 +4,11 @@ title: Support only English and Swedish in admin without changing customer langu
 status: done
 assignee: []
 created_date: '2026-11-09 20:45'
-updated_date: '2026-11-09 20:56'
+updated_date: '2026-12-02 11:27'
 labels:
   - admin
   - developers
+  - spec
 dependencies: []
 priority: low
 type: chore

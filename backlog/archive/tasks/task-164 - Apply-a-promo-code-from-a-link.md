@@ -4,9 +4,10 @@ title: Apply a promo code from a link
 status: done
 assignee: []
 created_date: '2026-11-01 16:22'
-updated_date: '2026-11-05 11:25'
+updated_date: '2026-12-02 11:26'
 labels:
   - customers
+  - spec
 dependencies: []
 priority: medium
 type: feature

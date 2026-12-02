@@ -4,10 +4,11 @@ title: Print pass-it-on cards with one-use promo codes
 status: ready-for-human
 assignee: []
 created_date: '2026-11-01 16:22'
-updated_date: '2026-11-07 08:19'
+updated_date: '2026-12-02 11:27'
 labels:
   - customers
   - admin
+  - spec
 dependencies:
   - TASK-164
 priority: medium

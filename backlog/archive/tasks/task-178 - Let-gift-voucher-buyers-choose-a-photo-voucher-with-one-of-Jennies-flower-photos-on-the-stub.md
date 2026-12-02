@@ -6,10 +6,11 @@ title: >-
 status: done
 assignee: []
 created_date: '2026-11-06 15:48'
-updated_date: '2026-11-06 16:26'
+updated_date: '2026-12-02 11:27'
 labels:
   - customers
   - admin
+  - spec
 dependencies: []
 priority: medium
 type: feature

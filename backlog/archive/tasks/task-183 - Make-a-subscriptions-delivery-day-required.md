@@ -4,9 +4,10 @@ title: Make a subscription's delivery day required
 status: done
 assignee: []
 created_date: '2026-11-07 14:20'
-updated_date: '2026-11-07 17:01'
+updated_date: '2026-12-02 11:27'
 labels:
   - developers
+  - spec
 dependencies: []
 priority: low
 type: chore

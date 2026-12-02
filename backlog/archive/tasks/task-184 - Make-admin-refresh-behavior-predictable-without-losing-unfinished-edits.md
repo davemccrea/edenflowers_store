@@ -5,10 +5,11 @@ status: done
 assignee:
   - '@openai'
 created_date: '2026-11-09 16:25'
-updated_date: '2026-11-09 16:45'
+updated_date: '2026-12-02 11:27'
 labels:
   - developers
   - admin
+  - spec
 dependencies: []
 priority: medium
 type: refactor
