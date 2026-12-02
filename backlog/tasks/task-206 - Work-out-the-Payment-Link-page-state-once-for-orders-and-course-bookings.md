@@ -1,9 +1,10 @@
 ---
 id: TASK-206
-title: Work out the Payment Link page state once for orders and course bookings
-status: needs-triage
+title: 'Order pay page: stop showing "Confirming" when the link is closed'
+status: ready-for-agent
 assignee: []
 created_date: '2026-12-02 12:06'
+updated_date: '2026-12-02 14:14'
 labels:
   - spec
   - customers
@@ -16,33 +17,27 @@ ordinal: 367000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-A customer opening a Payment Link sees the same state (cancelled, refunded, paid, confirming, owed) for an order as for a course booking, decided in one place.
+A customer who comes back from Stripe to an order's Payment Link while the link is closed, but the order isn't paid, cancelled or refunded, sees "Your order", as a course booking already does, and not "Confirming your payment…" for good.
 
-**Why:** the order and course booking pay pages each decide the state in their own `cond`, and the copies have drifted, so one of them is probably showing customers the wrong thing.
+**Why:** `checkout/pay_live.ex:74` shows the confirming state whenever `returned_from_stripe?`, without checking `payment_link_open?`, and its fallback heading is "Pay for your order" even with nothing to pay. `courses/course_pay_live.ex:78` checks `payment_link_open?` and falls back to "Your booking". Most likely case: an order edited down so the customer is owed money (balance < 0, `payment_status` not `:paid`), reached from a Stripe return URL.
 
-## Problem
+## Change
 
-- `checkout/pay_live.ex:74`: `<% @returned_from_stripe? -> %>`
-- `courses/course_pay_live.ex:78`: `<% @returned_from_stripe? and @payable.payment_link_open? -> %>`
-- Page titles: the booking page (`course_pay_live.ex:175`) treats `not payment_link_open?` as "Your booking"; the order page (`pay_live.ex:211`) has no such case.
-- `pay_live.ex:71,97` checks `fulfillment_status == :fulfilled` although `customer_status` already has `:delivered`/`:collected`.
+- `pay_live.ex`: the confirming branch also needs `@payable.payment_link_open?`; add a "Pay for your order" branch on `payment_link_open?` and a "Your order" fallback, as `course_pay_live.ex` has.
+- `assign_page_title` in `pay_live.ex`: closed link → "Your order", like the booking page.
+- New string "Your order": `mix gettext.update`, with Swedish and Finnish translations.
 
-## Direction
+## Not doing
 
-One state (`:cancelled | :refunded | :paid | :confirming | :owed`) from `cancelled?`, `refunded?`, `paid?`, `payment_link_open?` and `returned_from_stripe?`, in the shared `EdenflowersWeb.PaymentLink` (or a Payable calculation for the money part; ADR 0007 allows an Elixir calculation). Each LiveView maps state to its own wording.
-
-## Open
-
-- Which of the drifted behaviours is right? Decide before unifying.
-
-`payment_link_states_test.exs` checks a 15-case matrix through rendered HTML only; a state function could be tested as a table.
+A shared state function for both pages (the architecture review's suggestion): the two `cond`s differ in wording and layout, and `payment_link_states_test.exs` already covers both pages. `fulfillment_status == :fulfilled` against `customer_status` doesn't change anything the customer sees.
 
 Found in the architecture review of 2 December 2026.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Order and course booking pay pages derive their state from one function
-- [ ] #2 Returning from Stripe with a closed link shows the same state on both pages
-- [ ] #3 The state matrix is tested once, without rendering
+- [ ] #1 Returning from Stripe to an order whose link is closed and which isn't paid, cancelled or refunded shows "Your order", not the confirming message
+- [ ] #2 The order page's title and heading for a closed, unpaid link match the booking page's behaviour
+- [ ] #3 payment_link_states_test.exs covers that case
+- [ ] #4 "Your order" is translated into Swedish and Finnish
 <!-- AC:END -->
