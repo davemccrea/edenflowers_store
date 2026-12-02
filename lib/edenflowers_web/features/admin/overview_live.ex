@@ -1,19 +1,15 @@
 defmodule EdenflowersWeb.Admin.OverviewLive do
   @moduledoc """
-  Back-office home page with a nine-day fulfillment calendar, items needing
-  attention, sales, Minimossen sales, recent course bookings, the monthly accounting report and the bank
-  connection.
+  Back-office home page with a nine-day fulfillment calendar and the delivery run.
+  Its other cards (attention, sales, Minimossen, accounting) live in their own modules.
   """
 
   use EdenflowersWeb, {:live_view, gettext_domain: "admin"}
 
   import EdenflowersWeb.Admin.Components
 
-  alias Edenflowers.Bank
   alias Edenflowers.Courses
   alias Edenflowers.Events
-  alias Edenflowers.Expenses
-  alias Edenflowers.External.EnableBankingAPI
   alias Edenflowers.External.WeatherAPI
   alias Edenflowers.Format
   alias Edenflowers.Fulfillment
@@ -22,6 +18,8 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   alias Edenflowers.Orders
   alias Edenflowers.Orders.Subscription
   alias Edenflowers.Translations
+  alias EdenflowersWeb.Admin.AccountingCard
+  alias EdenflowersWeb.Admin.AttentionCard
   alias EdenflowersWeb.Admin.BankConnection
   alias EdenflowersWeb.Admin.DeliveryChanges
   alias EdenflowersWeb.Admin.MinimossenCard
@@ -29,6 +27,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
   alias EdenflowersWeb.Admin.PubSub
   alias EdenflowersWeb.Admin.PushSubscriptions
   alias EdenflowersWeb.Admin.RouteDrawer
+  alias EdenflowersWeb.Admin.SalesCard
   alias EdenflowersWeb.Layouts
 
   @store_presence Events.topic(Events.store_presence())
@@ -85,7 +84,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
         <.delivery_run run={@delivery_run} locale={@locale} />
 
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_24rem] xl:grid-rows-[max-content_max-content_1fr] xl:items-start">
-          <.attention_widget :if={@attention != []} groups={@attention} locale={@locale} />
+          <AttentionCard.card :if={@attention != []} groups={@attention} locale={@locale} />
           <%!-- Below xl the wrapper dissolves into the page grid, so a phone still reads
                sales before the monthly accounting. --%>
           <div class="contents xl:col-start-1 xl:row-span-3 xl:row-start-1 xl:block xl:min-w-0 xl:space-y-6">
@@ -99,23 +98,14 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
               locale={@locale}
             />
             <div class="grid min-w-0 gap-6 max-xl:order-last sm:grid-cols-2 sm:items-start">
-              <.accounting_widget month={@report_month} bank_connection={@bank_connection} locale={@locale} />
+              <AccountingCard.card bank_connection={@bank_connection} locale={@locale} />
               <.online_customers customers={@connected_customers} />
             </div>
           </div>
           <%!-- A gap rather than space-y, so a hidden Minimossen card leaves no space behind. --%>
           <div class="flex min-w-0 flex-col gap-6 xl:col-start-2">
             <.recent_bookings :if={@recent_bookings != []} bookings={@recent_bookings} locale={@locale} />
-            <.sales_widget
-              sales={@sales}
-              last_month={@last_month_sales}
-              last_month_whole={@last_month_whole}
-              last_month_to={@last_month_to}
-              today={@today}
-              owed={@owed}
-              expenses={@expenses}
-              locale={@locale}
-            />
+            <SalesCard.card {@sales} locale={@locale} />
             <MinimossenCard.week :if={@minimossen_sales.periods != []} sales={@minimossen_sales} locale={@locale} />
           </div>
         </div>
@@ -146,18 +136,6 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
       />
     </Layouts.admin>
     """
-  end
-
-  # Only production can reach the bank, so elsewhere there's nothing to connect.
-  defp bank_connection(actor) do
-    if EnableBankingAPI.configured?() do
-      {:ok, connection} =
-        Bank.current_bank_connection(actor: actor, load: [:expired, :renewal_due, :balance, :reserved])
-
-      {:configured, connection}
-    else
-      :not_configured
-    end
   end
 
   @impl true
@@ -368,64 +346,23 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
 
     {overdue, due} = Enum.split_with(Orders.list_orders_due_soon!(actor: actor), & &1.overdue?)
 
-    {owed, to_refund} = actor |> balance_rows() |> Enum.split_with(&Decimal.positive?(&1.amount))
-    payment_overdue = Enum.filter(owed, & &1.overdue?)
-
-    attention =
-      Enum.reject(
-        [
-          {"overdue-orders", "hero-clock", ~t"Overdue orders", Enum.map(overdue, &overdue_order_row/1)},
-          {"failed-subscriptions", "hero-credit-card", ~t"Subscription payment failed",
-           Enum.map(Orders.list_failed_subscriptions!(actor: actor), &subscription_row/1)},
-          {"closed-day-subscriptions", "hero-calendar-days", ~t"Subscriptions on closed days",
-           Enum.map(
-             Orders.list_subscriptions_on_closed_days!(actor: actor),
-             &closed_day_subscription_row(&1, socket.assigns.locale)
-           )},
-          {"refund", "hero-arrow-uturn-left", ~t"To refund", to_refund},
-          {"payment-overdue", "hero-banknotes", ~t"Payment overdue", payment_overdue},
-          {"unpaid-expenses", "hero-receipt-percent", ~t"Unpaid expenses",
-           Enum.map(Expenses.list_unpaid_expenses!(actor: actor), &unpaid_expense_row(&1, socket.assigns.locale))},
-          {"missing-receipts", "hero-document-magnifying-glass", ~t"Bank payments without a receipt",
-           Enum.map(Bank.bank_payments_missing_receipt!(actor: actor), &missing_receipt_row(&1, socket.assigns.locale))}
-        ],
-        fn {_key, _icon, _title, rows} -> rows == [] end
-      )
-
-    # Date.shift clamps to the month's last day, so 31.3. compares with 28.2.
-    same_day_last_month = Date.shift(today, month: -1)
+    balances = AttentionCard.balance_rows(actor)
 
     socket
     |> fetch_weather()
     |> assign(:calendar, Fulfillment.get_shop_calendar!(actor: actor))
-    |> assign(:bank_connection, bank_connection(actor))
-    |> assign(:report_month, previous_month())
+    |> assign(:bank_connection, AccountingCard.bank_connection(actor))
     |> assign(:days, Enum.to_list(Date.range(today, Date.add(today, 8))))
     |> assign(:orders_by_date, Enum.group_by(due, & &1.fulfillment_date))
     |> assign(:projected_by_date, projected_by_date(actor))
-    |> assign(:attention, attention)
+    |> assign(:attention, AttentionCard.groups(actor, overdue, balances, socket.assigns.locale))
     |> assign(
       :recent_bookings,
       Translations.translate_assoc(Courses.list_recent_registrations!(actor: actor), :course)
     )
     |> assign(:today, today)
     |> assign(:delivery_run, Orders.list_delivery_run!(today, actor: actor))
-    |> assign(:owed, owed |> Enum.filter(&(&1.kind == :order)) |> sum_amounts())
-    |> assign(:sales, Orders.sales_summary!(Date.beginning_of_month(today), today, actor: actor))
-    |> assign(:expenses, Expenses.expenses_paid_totals!(Date.beginning_of_month(today), today, actor: actor))
-    |> assign(:last_month_to, same_day_last_month)
-    |> assign(
-      :last_month_whole,
-      Orders.sales_summary!(
-        Date.beginning_of_month(same_day_last_month),
-        Date.end_of_month(same_day_last_month),
-        actor: actor
-      )
-    )
-    |> assign(
-      :last_month_sales,
-      Orders.sales_summary!(Date.beginning_of_month(same_day_last_month), same_day_last_month, actor: actor)
-    )
+    |> assign(:sales, SalesCard.load(actor, today, balances))
   end
 
   # A forecast already held shows at once. Otherwise it is read in the background,
@@ -439,90 +376,6 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
       weather ->
         assign(socket, :weather, weather)
     end
-  end
-
-  # Largest first, either way.
-  defp balance_rows(actor) do
-    order_rows =
-      for order <- Orders.list_unsettled_orders!(actor: actor) do
-        %{
-          id: "order-#{order.id}",
-          who: order.customer_name || order.order_reference,
-          what: if(order.customer_name, do: order.order_reference),
-          kind: :order,
-          amount: order.balance,
-          overdue?: order.payment_overdue?,
-          href: ~p"/admin/orders/#{order.id}"
-        }
-      end
-
-    booking_rows =
-      for registration <- Translations.translate_assoc(Courses.list_unsettled_registrations!(actor: actor), :course) do
-        %{
-          id: "booking-#{registration.id}",
-          who: registration.name,
-          what: registration.course.name,
-          kind: :booking,
-          amount: registration.balance,
-          overdue?: registration.payment_overdue?,
-          href:
-            ~p"/admin/courses/#{registration.course_id}?#{[booking: registration.id]}" <>
-              "#registration-#{registration.id}"
-        }
-      end
-
-    Enum.sort_by(order_rows ++ booking_rows, &Decimal.abs(&1.amount), {:desc, Decimal})
-  end
-
-  defp missing_receipt_row(payment, locale) do
-    %{
-      id: payment.id,
-      who: payment.counterparty || ~t"Unknown payee",
-      what: Format.date(payment.booked_on, locale),
-      amount: payment.amount,
-      href: ~p"/admin/expenses?#{[payment: payment.id]}" <> "#bank-payment-#{payment.id}"
-    }
-  end
-
-  # A note rather than an amount: expenses can be in other currencies, so the group shows no euro total.
-  defp unpaid_expense_row(expense, locale) do
-    %{
-      id: expense.id,
-      who: expense.vendor_name || ~t"Unknown vendor",
-      what: if(expense.due_on, do: ~t"Due #{date = Format.date(expense.due_on, locale)}"),
-      note: Format.currency_in(expense.total_amount, expense.currency, locale),
-      href: ~p"/admin/expenses/#{expense.id}"
-    }
-  end
-
-  defp order_row_link(order) do
-    %{
-      id: "order-#{order.id}",
-      who: order.customer_name || ~t"Unnamed customer",
-      what: Format.weekday_day_month(order.fulfillment_date, Format.locale()),
-      href: ~p"/admin/orders/#{order.id}"
-    }
-  end
-
-  defp overdue_order_row(order) do
-    row = order_row_link(order)
-    %{row | what: "#{row.what} · #{fulfillment_method_label(order.fulfillment_method)}"}
-  end
-
-  defp subscription_row(subscription) do
-    %{
-      id: "subscription-#{subscription.id}",
-      who: subscription.user.name || ~t"Unnamed customer",
-      what: Translations.translate(subscription.product_variant.product).name,
-      href: ~p"/admin/subscriptions/#{subscription.id}"
-    }
-  end
-
-  # The calendar doesn't move these: Jennie delivers anyway or moves the order once it's booked.
-  defp closed_day_subscription_row(subscription, locale) do
-    row = subscription_row(subscription)
-    dates = Enum.map_join(subscription.closed_delivery_dates, ", ", &Format.weekday_day_month(&1, locale))
-    %{row | what: "#{row.what} · #{dates}"}
   end
 
   attr :vapid_public_key, :string, required: true
@@ -624,7 +477,7 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
     ~H"""
     <.widget id="recent-bookings" title={~t"Recent bookings"} navigate={~p"/admin/courses"}>
       <ul class="divide-base-content/12 divide-y text-sm">
-        <.link_row
+        <AttentionCard.link_row
           :for={booking <- @bookings}
           id={"recent-booking-#{booking.id}"}
           row={recent_booking_row(booking, @locale)}
@@ -643,163 +496,6 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
       href: ~p"/admin/courses/#{booking.course_id}?#{[booking: booking.id]}" <> "#registration-#{booking.id}"
     }
   end
-
-  attr :sales, :map, required: true, doc: "this month to today, from `sales_summary`"
-  attr :last_month, :map, required: true, doc: "last month to `last_month_to`"
-  attr :last_month_whole, :map, required: true, doc: "all of last month, for the chart"
-  attr :last_month_to, Date, required: true
-  attr :today, Date, required: true
-  attr :owed, :any, required: true, doc: "what placed orders still owe, overdue or not"
-  attr :expenses, :list, required: true, doc: "this month's paid expenses to today, from `paid_totals`"
-  attr :locale, :any, required: true
-
-  defp sales_widget(assigns) do
-    assigns =
-      assign(assigns, :chart, pace_chart(assigns.sales.revenue_by_day, assigns.last_month_whole.revenue_by_day))
-
-    ~H"""
-    <.widget title={~t"This month"}>
-      <div class="grid-cols-[minmax(0,1fr)_auto] grid items-start gap-x-6">
-        <dl id="revenue" class="min-w-0">
-          <dt class="text-base-content/75 text-sm">{~t"Revenue"}</dt>
-          <dd class="text-base-content text-3xl font-semibold tabular-nums tracking-tight">
-            {Format.currency(@sales.revenue, @locale)}
-          </dd>
-        </dl>
-
-        <dl id="sales" class="text-right">
-          <dt class="text-base-content/75 text-sm">{~t"Sales"}</dt>
-          <dd class="text-base-content text-xl font-semibold tabular-nums">{@sales.order_count}</dd>
-        </dl>
-      </div>
-
-      <%!-- The date once, then each figure under the one it compares with. --%>
-      <dl id="last-month" class="text-base-content/75 mt-3 text-sm">
-        <dt class="text-xs">{~t"Last month by #{date = Format.day_month(@last_month_to, @locale)}"}</dt>
-        <dd class="flex justify-between gap-4 tabular-nums">
-          <span id="revenue-last-month">{Format.currency(@last_month.revenue, @locale)}</span>
-          <span id="sales-last-month">{@last_month.order_count}</span>
-        </dd>
-      </dl>
-
-      <figure id="revenue-pace" class="mt-4" aria-hidden="true">
-        <div class="border-base-content/12 relative h-28 border-b">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 h-full w-full overflow-visible">
-            <defs>
-              <linearGradient id="revenue-pace-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" class="[stop-color:var(--color-primary)] [stop-opacity:0.35]" />
-                <stop offset="1" class="[stop-color:var(--color-primary)] [stop-opacity:0.02]" />
-              </linearGradient>
-            </defs>
-            <path d={@chart.this_area} fill="url(#revenue-pace-fill)" />
-            <path
-              d={@chart.last_line}
-              fill="none"
-              stroke-dasharray="3 3"
-              vector-effect="non-scaling-stroke"
-              class="stroke-base-content/35 stroke-[1.5]"
-            />
-            <path
-              d={@chart.this_line}
-              fill="none"
-              stroke-linejoin="round"
-              vector-effect="non-scaling-stroke"
-              class="stroke-primary stroke-2"
-            />
-          </svg>
-          <%!-- Where last month stood on the same day: the figure in the row above. --%>
-          <span
-            class="border-base-content/50 bg-base-100 absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
-            style={"left: #{@chart.last_today_x}%; top: #{@chart.last_today_y}%"}
-          />
-          <span
-            class="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2"
-            style={"left: #{@chart.today_x}%; top: #{@chart.today_y}%"}
-          >
-            <span class="bg-primary/40 absolute inset-0 rounded-full motion-safe:animate-ping" />
-            <span class="bg-primary ring-base-100 absolute inset-0 rounded-full ring-2" />
-          </span>
-        </div>
-        <div class="text-base-content/75 mt-1 flex justify-between text-xs tabular-nums">
-          <span>{Format.day_month(Date.beginning_of_month(@today), @locale)}</span>
-          <span>{Format.day_month(Date.end_of_month(@today), @locale)}</span>
-        </div>
-        <figcaption class="text-base-content/75 mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-          <span class="flex items-center gap-1.5">
-            <span class="bg-primary h-0.5 w-4 rounded-full" /> {~t"This month"}
-          </span>
-          <span class="flex items-center gap-1.5">
-            <span class="border-base-content/35 border-t-[1.5px] w-4 border-dashed" />
-            {~t"Last month"}
-            <span class="text-base-content/85 tabular-nums">{Format.currency(@last_month_whole.revenue, @locale)}</span>
-          </span>
-        </figcaption>
-      </figure>
-
-      <p
-        :if={Decimal.positive?(@owed)}
-        id="still-owed"
-        class="border-base-content/12 text-base-content/75 mt-4 flex items-baseline justify-between gap-4 border-t pt-3 text-sm"
-      >
-        {~t"Still to come in"}
-        <span class="text-base-content font-semibold tabular-nums">{Format.currency(@owed, @locale)}</span>
-      </p>
-
-      <p
-        :if={@expenses != []}
-        id="expenses-paid"
-        class="border-base-content/12 text-base-content/75 mt-4 flex items-baseline justify-between gap-4 border-t pt-3 text-sm"
-      >
-        {~t"Expenses paid"}
-        <span class="text-base-content text-right font-semibold tabular-nums">
-          <span :for={%{currency: currency, total: total} <- @expenses} class="block">
-            {Format.currency_in(total, currency, @locale)}
-          </span>
-        </span>
-      </p>
-    </.widget>
-    """
-  end
-
-  # Running revenue totals by day of month, in a 100×100 box with the y-axis
-  # flipped, so this month reads against where last month stood on the same day.
-  defp pace_chart(this_month, last_month) do
-    this = running_totals(this_month)
-    last = running_totals(last_month)
-    span = max(Date.days_in_month(hd(this_month).date), length(last_month))
-    values = this ++ last
-    low = min(0, Enum.min(values))
-    high = max(Enum.max(values), low + 1)
-
-    point = fn index, value ->
-      {Float.round(index / (span - 1) * 100, 2), Float.round(96 - (value - low) / (high - low) * 92, 2)}
-    end
-
-    this_points = this |> Enum.with_index() |> Enum.map(fn {value, index} -> point.(index, value) end)
-    last_points = last |> Enum.with_index() |> Enum.map(fn {value, index} -> point.(index, value) end)
-    {today_x, today_y} = List.last(this_points)
-    # Date.shift clamps the same day last month, so 31.3. compares with 28.2., the line's end.
-    {last_today_x, last_today_y} = Enum.at(last_points, min(length(this), length(last)) - 1)
-    {_, baseline} = point.(0, low)
-
-    %{
-      this_line: svg_path(this_points),
-      this_area: svg_path(this_points) <> " L#{today_x},#{baseline} L0,#{baseline} Z",
-      last_line: svg_path(last_points),
-      today_x: today_x,
-      today_y: today_y,
-      last_today_x: last_today_x,
-      last_today_y: last_today_y
-    }
-  end
-
-  defp running_totals(days) do
-    days
-    |> Enum.scan(Decimal.new(0), &Decimal.add(&1.revenue, &2))
-    |> Enum.map(&Decimal.to_float/1)
-  end
-
-  defp svg_path([{x, y} | rest]), do: Enum.reduce(rest, "M#{x},#{y}", fn {x, y}, path -> path <> " L#{x},#{y}" end)
 
   attr :customers, :list, required: true
 
@@ -831,121 +527,6 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
     """
   end
 
-  # A plain GET, not a LiveView event, so the browser downloads the zip itself. The
-  # new tab loads while the zip builds and closes once the download starts; on an
-  # error it shows Overview with the flash.
-  attr :month, :string, required: true
-  attr :bank_connection, :any, required: true, doc: "`:not_configured` or `{:configured, connection or nil}`"
-  attr :locale, :any, required: true
-
-  defp accounting_widget(assigns) do
-    ~H"""
-    <.widget title={~t"Accounting"}>
-      <h3 class="text-base-content mb-2 text-sm font-semibold">{~t"Accountant report"}</h3>
-      <form
-        id="report-form"
-        action={~p"/admin/reports"}
-        method="get"
-        target="_blank"
-        class="flex flex-wrap items-end gap-3"
-      >
-        <label class="min-w-40 flex flex-1 flex-col gap-1 text-sm">
-          {~t"Month"}
-          <input type="month" name="month" value={@month} required class="input w-full" />
-        </label>
-        <.button type="submit" variant="secondary">
-          <.icon name="hero-arrow-down-tray" class="h-4 w-4" />
-          {~t"Download"}
-        </.button>
-      </form>
-      <.bank_status
-        :if={@bank_connection != :not_configured}
-        connection={elem(@bank_connection, 1)}
-        locale={@locale}
-      />
-    </.widget>
-    """
-  end
-
-  attr :connection, :any, required: true
-  attr :locale, :any, required: true
-
-  # The bank marks expenses and invoices paid from its payments.
-  defp bank_status(assigns) do
-    ~H"""
-    <div id="bank-status" role="status" class="border-base-content/12 mt-5 border-t pt-4 text-sm">
-      <h3 class="text-base-content mb-2 flex flex-wrap items-center gap-2 font-semibold">
-        {~t"Bank"}
-        <%= cond do %>
-          <% is_nil(@connection) -> %>
-            <.badge tone={:neutral}>{~t"Not connected"}</.badge>
-          <% @connection.expired -> %>
-            <.badge tone={:error}>{~t"Disconnected"}</.badge>
-          <% @connection.renewal_due -> %>
-            <.badge tone={:warning}>{~t"Ending soon"}</.badge>
-          <% true -> %>
-            <.badge tone={:success}>{~t"Connected"}</.badge>
-        <% end %>
-      </h3>
-      <dl :if={@connection && @connection.balance} id="bank-balance" class="[&:not(:last-child)]:mb-3">
-        <dt class="text-base-content/75">
-          {if @connection.available_balance, do: ~t"Available", else: ~t"Balance"}
-        </dt>
-        <dd class="text-base-content text-2xl font-semibold tabular-nums tracking-tight">
-          {Format.currency(@connection.balance, @locale)}
-        </dd>
-        <dd class="text-base-content/75 text-xs">
-          <span :if={@connection.reserved} id="bank-balance-booked" class="tabular-nums">
-            {~t"Booked #{amount = Format.currency(@connection.booked_balance, @locale)}"} ·
-          </span>
-          {balance_read(@connection.balance_read_at, @locale)}
-        </dd>
-      </dl>
-      <p
-        :if={is_nil(@connection) or @connection.expired or @connection.renewal_due}
-        class="text-base-content/75 [&:not(:last-child)]:mb-3"
-      >
-        <%= cond do %>
-          <% is_nil(@connection) -> %>
-            {~t"Connect it to mark expenses and invoices paid as payments leave or arrive."}
-          <% @connection.expired -> %>
-            {~t"The connection ended on #{date = Format.date(@connection.valid_until, @locale)}. Connect again to keep payments up to date."}
-          <% true -> %>
-            {~t"It ends on #{date = Format.date(@connection.valid_until, @locale)}. Connect again to keep payments up to date."}
-        <% end %>
-      </p>
-      <.button
-        :if={is_nil(@connection) or @connection.renewal_due}
-        phx-click="connect_bank"
-        variant="secondary"
-        size="sm"
-      >
-        <.icon name="hero-building-library" class="h-4 w-4" />
-        {if @connection, do: ~t"Reconnect", else: ~t"Connect bank"}
-      </.button>
-    </div>
-    """
-  end
-
-  # Read four times a day, so a date instead of "today" tells Jennie the figure is old.
-  defp balance_read(read_at, locale) do
-    read_at = DateTime.shift_zone!(read_at, Edenflowers.ShopTime.timezone())
-
-    if DateTime.to_date(read_at) == Edenflowers.ShopTime.today() do
-      ~t"Updated today at #{time = Format.time(DateTime.to_time(read_at), locale)}"
-    else
-      ~t"Updated #{time = Format.datetime(read_at, locale)}"
-    end
-  end
-
-  defp previous_month do
-    Edenflowers.ShopTime.today()
-    |> Date.beginning_of_month()
-    |> Date.add(-1)
-    |> Date.to_iso8601()
-    |> String.slice(0, 7)
-  end
-
   # The stops still to deliver; handed-over ones stay in the run only to count progress.
   defp run_left(run), do: Enum.filter(run, & &1.fulfillable?)
 
@@ -971,76 +552,6 @@ defmodule EdenflowersWeb.Admin.OverviewLive do
     </OrderDetailComponents.run_bar>
     """
   end
-
-  attr :groups, :list, required: true, doc: "`{key, icon, title, rows}`, each with at least one row"
-  attr :locale, :any, required: true
-
-  # Collapsed to a line per kind of problem, so it stays short on a phone.
-  defp attention_widget(assigns) do
-    ~H"""
-    <section
-      id="attention"
-      aria-labelledby="attention-title"
-      class="admin-card shadow-[inset_4px_0_0_var(--color-warning)] min-w-0 p-4 sm:p-5 xl:col-start-2"
-    >
-      <h2 id="attention-title" class="text-base-content mb-2 text-base font-semibold">
-        {~t"Needs attention"}
-      </h2>
-      <ul class="divide-base-content/12 divide-y text-sm">
-        <li :for={{key, icon, title, rows} <- @groups}>
-          <details id={"attention-#{key}"} phx-mounted={JS.ignore_attributes(["open"])} class="group">
-            <summary class="touch-target flex cursor-pointer list-none items-center gap-3 py-2">
-              <.icon name={icon} class="text-base-content/60 h-4 w-4 shrink-0" />
-              <%!-- Inline, so a title that wraps keeps its count beside the last word. --%>
-              <span class="text-base-content min-w-0 flex-1">
-                {title}
-                <span class="ml-1.5 inline-block align-middle">
-                  <.count_badge count={length(rows)} active={true} tone={:warning} />
-                </span>
-              </span>
-              <span :if={Map.has_key?(hd(rows), :amount)} class="text-base-content shrink-0 tabular-nums">
-                {Format.currency(sum_amounts(rows), @locale)}
-              </span>
-              <.icon
-                name="hero-chevron-down"
-                class="text-base-content/60 h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <ul class="border-base-content/12 divide-base-content/12 mb-2 ml-2 divide-y border-l pl-5">
-              <.link_row :for={row <- rows} id={"attention-#{key}-#{row.id}"} row={row} locale={@locale} />
-            </ul>
-          </details>
-        </li>
-      </ul>
-    </section>
-    """
-  end
-
-  attr :id, :string, required: true
-  attr :row, :map, required: true, doc: "`who`, `what` (or nil), `href`, and an optional `amount` or `note`"
-  attr :locale, :any, required: true
-
-  defp link_row(assigns) do
-    ~H"""
-    <li id={@id}>
-      <.link
-        navigate={@row.href}
-        class="-mx-2 flex items-baseline justify-between gap-4 px-2 py-2 transition-colors hover:bg-base-200/60 focus-visible:bg-base-200/60"
-      >
-        <span class="min-w-0">
-          <span class="text-base-content block truncate font-semibold">{@row.who}</span>
-          <span :if={@row.what} class="text-base-content/75 block truncate text-sm">{@row.what}</span>
-        </span>
-        <span :if={@row[:amount]} class="text-base-content shrink-0 tabular-nums">
-          {Format.currency(Decimal.abs(@row.amount), @locale)}
-        </span>
-        <span :if={@row[:note]} class="text-base-content/75 shrink-0 tabular-nums">{@row.note}</span>
-      </.link>
-    </li>
-    """
-  end
-
-  defp sum_amounts(rows), do: rows |> Enum.map(&Decimal.abs(&1.amount)) |> Enum.reduce(Decimal.new(0), &Decimal.add/2)
 
   attr :id, :string, required: true
   attr :texts, :any, required: true, doc: "`{label, empty}` from `day_texts/2`"

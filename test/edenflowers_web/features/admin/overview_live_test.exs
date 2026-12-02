@@ -152,14 +152,12 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
       socket = %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}, current_user: admin}}
       {:ok, socket} = OverviewLive.mount(%{}, %{}, socket)
       bank_connection = socket.assigns.bank_connection
-      report_month = socket.assigns.report_month
 
       socket =
         Phoenix.Component.assign(socket,
           today: Date.add(today, -1),
           calendar: nil,
-          bank_connection: nil,
-          report_month: nil
+          bank_connection: nil
         )
 
       for topic <- ["admin:orders", "admin:subscriptions", "shop_calendar:changed", "admin:bank"] do
@@ -171,7 +169,6 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
         assert hd(refreshed.assigns.days) == today
         assert refreshed.assigns.calendar
         assert refreshed.assigns.bank_connection == bank_connection
-        assert refreshed.assigns.report_month == report_month
       end
     end
 
@@ -695,6 +692,26 @@ defmodule EdenflowersWeb.Admin.OverviewLiveTest do
     assert has_element?(view, "#sales-last-month", "2")
     assert has_element?(view, "#revenue-last-month", "50,00 €")
     assert has_element?(view, "#revenue-pace", "Last month")
+  end
+
+  test "shows the last two full Monday-to-Sunday weeks", %{conn: conn} do
+    conn = log_in(conn, generate(admin_user()) |> with_token())
+
+    last_monday = Date.add(Date.beginning_of_week(Edenflowers.ShopTime.today()), -7)
+    helsinki = fn date, time -> DateTime.new!(date, time, Edenflowers.ShopTime.timezone()) end
+
+    # Monday's first minute and Sunday's last count, in Helsinki time.
+    placed_order(ordered_at: helsinki.(last_monday, ~T[00:01:00]), paid: "30.00")
+    placed_order(ordered_at: helsinki.(Date.add(last_monday, 6), ~T[23:59:00]), paid: "20.00", origin: :custom)
+    placed_order(ordered_at: helsinki.(Date.add(last_monday, -1), ~T[12:00:00]), paid: "15.00")
+    placed_order(ordered_at: helsinki.(Date.add(last_monday, 7), ~T[00:01:00]), paid: "99.00")
+
+    {:ok, view, _html} = live(conn, ~p"/admin")
+
+    assert has_element?(view, "#revenue-last-week", euros("50.00"))
+    assert has_element?(view, "#sales-last-week", "2")
+    assert has_element?(view, "#revenue-week-before", euros("15.00"))
+    assert has_element?(view, "#sales-week-before", "1")
   end
 
   test "compares Minimossen's latest week with the 8-week average before there's a year to compare with", %{conn: conn} do

@@ -1,10 +1,10 @@
 ---
 id: TASK-166
 title: Show last week's sales on the admin overview
-status: ready-for-agent
+status: done
 assignee: []
 created_date: '2026-11-01 16:34'
-updated_date: '2026-11-07 08:18'
+updated_date: '2026-12-02 09:48'
 labels:
   - admin
   - quick
@@ -30,6 +30,12 @@ Decisions (grilled 2026-11-01, trimmed in a Ponytail review):
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The overview shows orders and revenue for last week and the week before, Custom Orders included
-- [ ] #2 Weeks run Monday to Sunday in Helsinki time
+- [x] #1 The overview shows orders and revenue for last week and the week before, Custom Orders included
+- [x] #2 Weeks run Monday to Sunday in Helsinki time
 <!-- AC:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The Overview's sales card shows revenue and paid orders for last week and the week before (Monday to Sunday, Helsinki), Custom Orders included, through two more `Orders.sales_summary` calls. The sales, attention and accounting cards moved out of `OverviewLive` into `SalesCard`, `AttentionCard` and `AccountingCard`, following `MinimossenCard`, so `overview_live.ex` went from 1,517 to 1,028 lines. The day list is most of what remains.
+<!-- SECTION:FINAL_SUMMARY:END -->

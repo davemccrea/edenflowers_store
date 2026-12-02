@@ -16,7 +16,7 @@ msgstr ""
 msgid "%{count} left"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1343
+#: lib/edenflowers_web/features/admin/overview_live.ex:854
 #: lib/edenflowers_web/features/admin/search_live.ex:411
 #, elixir-autogen, elixir-format
 msgid "%{count} order(s)"
@@ -69,7 +69,7 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:844
+#: lib/edenflowers_web/features/admin/accounting_card.ex:38
 #, elixir-autogen, elixir-format
 msgid "Accountant report"
 msgstr ""
@@ -210,9 +210,9 @@ msgstr ""
 msgid "Attached: %{files}"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/accounting_card.ex:86
 #: lib/edenflowers_web/features/admin/invoices_live.ex:93
 #: lib/edenflowers_web/features/admin/order_form_live.ex:1027
-#: lib/edenflowers_web/features/admin/overview_live.ex:892
 #, elixir-autogen, elixir-format
 msgid "Balance"
 msgstr ""
@@ -377,7 +377,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:124
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:378
-#: lib/edenflowers_web/features/admin/overview_live.ex:1462
+#: lib/edenflowers_web/features/admin/overview_live.ex:973
 #, elixir-autogen, elixir-format
 msgid "Card to write"
 msgstr ""
@@ -456,8 +456,8 @@ msgid "Close"
 msgstr ""
 
 #: lib/edenflowers_web/components/admin_calendar.ex:107
-#: lib/edenflowers_web/features/admin/overview_live.ex:1158
-#: lib/edenflowers_web/features/admin/overview_live.ex:1342
+#: lib/edenflowers_web/features/admin/overview_live.ex:669
+#: lib/edenflowers_web/features/admin/overview_live.ex:853
 #, elixir-autogen, elixir-format
 msgid "Closed"
 msgstr ""
@@ -705,7 +705,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1208
+#: lib/edenflowers_web/features/admin/overview_live.ex:719
 #, elixir-autogen, elixir-format
 msgid "Days"
 msgstr ""
@@ -726,7 +726,7 @@ msgstr ""
 msgid "Deliver to"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1515
+#: lib/edenflowers_web/features/admin/overview_live.ex:1026
 #, elixir-autogen, elixir-format
 msgid "Deliveries"
 msgstr ""
@@ -861,7 +861,7 @@ msgstr ""
 msgid "Distance in km"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:858
+#: lib/edenflowers_web/features/admin/accounting_card.ex:52
 #, elixir-autogen, elixir-format
 msgid "Download"
 msgstr ""
@@ -1210,7 +1210,7 @@ msgstr ""
 msgid "Get directions"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:547
+#: lib/edenflowers_web/features/admin/overview_live.ex:400
 #, elixir-autogen, elixir-format
 msgid "Get new orders on this phone"
 msgstr ""
@@ -1227,13 +1227,13 @@ msgid "Gift"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/components/components.ex:329
-#: lib/edenflowers_web/features/admin/overview_live.ex:1457
+#: lib/edenflowers_web/features/admin/overview_live.ex:968
 #, elixir-autogen, elixir-format
 msgid "Gift for %{order_recipient_name}"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/components/components.ex:329
-#: lib/edenflowers_web/features/admin/overview_live.ex:1458
+#: lib/edenflowers_web/features/admin/overview_live.ex:969
 #, elixir-autogen, elixir-format
 msgid "Gift order"
 msgstr ""
@@ -1376,7 +1376,7 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:733
+#: lib/edenflowers_web/features/admin/sales_card.ex:129
 #, elixir-autogen, elixir-format
 msgid "Last month"
 msgstr ""
@@ -1488,9 +1488,9 @@ msgstr ""
 msgid "MobilePay"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/accounting_card.ex:47
 #: lib/edenflowers_web/features/admin/minimossen_card.ex:357
 #: lib/edenflowers_web/features/admin/minimossen_card.ex:374
-#: lib/edenflowers_web/features/admin/overview_live.ex:853
 #, elixir-autogen, elixir-format
 msgid "Month"
 msgstr ""
@@ -1524,7 +1524,7 @@ msgstr ""
 msgid "Name and description"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:987
+#: lib/edenflowers_web/features/admin/attention_card.ex:139
 #, elixir-autogen, elixir-format
 msgid "Needs attention"
 msgstr ""
@@ -1541,7 +1541,7 @@ msgid "New custom order"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/orders_live.ex:44
-#: lib/edenflowers_web/features/admin/overview_live.ex:75
+#: lib/edenflowers_web/features/admin/overview_live.ex:74
 #, elixir-autogen, elixir-format
 msgid "New order"
 msgstr ""
@@ -1629,7 +1629,7 @@ msgstr ""
 msgid "Not delivered"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:553
+#: lib/edenflowers_web/features/admin/overview_live.ex:406
 #, elixir-autogen, elixir-format
 msgid "Not now"
 msgstr ""
@@ -1666,17 +1666,17 @@ msgstr ""
 msgid "Nothing left to settle on this order."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1356
+#: lib/edenflowers_web/features/admin/overview_live.ex:867
 #, elixir-autogen, elixir-format
 msgid "Nothing to make"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1354
+#: lib/edenflowers_web/features/admin/overview_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Nothing to make today"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1355
+#: lib/edenflowers_web/features/admin/overview_live.ex:866
 #, elixir-autogen, elixir-format
 msgid "Nothing to make tomorrow"
 msgstr ""
@@ -1808,7 +1808,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/order_form_live.ex:564
 #: lib/edenflowers_web/features/admin/orders_live.ex:27
 #: lib/edenflowers_web/features/admin/orders_live.ex:41
-#: lib/edenflowers_web/features/admin/overview_live.ex:1196
+#: lib/edenflowers_web/features/admin/overview_live.ex:707
 #: lib/edenflowers_web/features/admin/search_live.ex:377
 #: lib/edenflowers_web/features/admin/subscription_detail_live.ex:211
 #, elixir-autogen, elixir-format
@@ -1833,13 +1833,13 @@ msgstr ""
 msgid "Overdue"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:377
+#: lib/edenflowers_web/features/admin/attention_card.ex:27
 #, elixir-autogen, elixir-format
 msgid "Overdue orders"
 msgstr ""
 
 #: lib/edenflowers_web/components/layouts.ex:257
-#: lib/edenflowers_web/features/admin/overview_live.ex:54
+#: lib/edenflowers_web/features/admin/overview_live.ex:53
 #, elixir-autogen, elixir-format
 msgid "Overview"
 msgstr ""
@@ -1929,7 +1929,7 @@ msgstr ""
 msgid "Payment needed emailed"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:386
+#: lib/edenflowers_web/features/admin/attention_card.ex:33
 #, elixir-autogen, elixir-format
 msgid "Payment overdue"
 msgstr ""
@@ -2039,7 +2039,7 @@ msgstr ""
 msgid "Pickup for today %{order_order_reference}"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1516
+#: lib/edenflowers_web/features/admin/overview_live.ex:1027
 #, elixir-autogen, elixir-format
 msgid "Pickups"
 msgstr ""
@@ -2348,7 +2348,7 @@ msgstr ""
 msgid "Rent"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1172
+#: lib/edenflowers_web/features/admin/overview_live.ex:683
 #, elixir-autogen, elixir-format
 msgid "Reopen orders"
 msgstr ""
@@ -2399,7 +2399,7 @@ msgstr ""
 msgid "Resumed"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:664
+#: lib/edenflowers_web/features/admin/sales_card.ex:60
 #, elixir-autogen, elixir-format
 msgid "Revenue"
 msgstr ""
@@ -2416,7 +2416,7 @@ msgid "Reviewed"
 msgstr ""
 
 #: lib/edenflowers_web/components/layouts.ex:258
-#: lib/edenflowers_web/features/admin/overview_live.ex:671
+#: lib/edenflowers_web/features/admin/sales_card.ex:67
 #, elixir-autogen, elixir-format
 msgid "Sales"
 msgstr ""
@@ -2441,7 +2441,7 @@ msgstr ""
 msgid "Same-day order deadline"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:549
+#: lib/edenflowers_web/features/admin/overview_live.ex:402
 #, elixir-autogen, elixir-format
 msgid "Same-day orders arrive straight away."
 msgstr ""
@@ -2687,7 +2687,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:744
+#: lib/edenflowers_web/features/admin/sales_card.ex:155
 #, elixir-autogen, elixir-format
 msgid "Still to come in"
 msgstr ""
@@ -2703,7 +2703,7 @@ msgstr ""
 msgid "Stock"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1170
+#: lib/edenflowers_web/features/admin/overview_live.ex:681
 #, elixir-autogen, elixir-format
 msgid "Stop orders"
 msgstr ""
@@ -2749,7 +2749,7 @@ msgstr ""
 msgid "Subscription paused."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:378
+#: lib/edenflowers_web/features/admin/attention_card.ex:28
 #, elixir-autogen, elixir-format
 msgid "Subscription payment failed"
 msgstr ""
@@ -2899,8 +2899,8 @@ msgstr ""
 msgid "This does not refund. Refund the seat here afterwards. Remove one seat from this booking?"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:661
-#: lib/edenflowers_web/features/admin/overview_live.ex:729
+#: lib/edenflowers_web/features/admin/sales_card.ex:57
+#: lib/edenflowers_web/features/admin/sales_card.ex:125
 #, elixir-autogen, elixir-format
 msgid "This month"
 msgstr ""
@@ -2964,7 +2964,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/invoice_live.ex:113
 #: lib/edenflowers_web/features/admin/invoices_live.ex:90
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:119
-#: lib/edenflowers_web/features/admin/overview_live.ex:1477
+#: lib/edenflowers_web/features/admin/overview_live.ex:988
 #, elixir-autogen, elixir-format
 msgid "To collect %{amount}"
 msgstr ""
@@ -2976,10 +2976,10 @@ msgstr ""
 msgid "To make"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/attention_card.ex:32
 #: lib/edenflowers_web/features/admin/components/components.ex:634
 #: lib/edenflowers_web/features/admin/course_booking_drawers.ex:110
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:193
-#: lib/edenflowers_web/features/admin/overview_live.ex:385
 #, elixir-autogen, elixir-format
 msgid "To refund"
 msgstr ""
@@ -3003,7 +3003,7 @@ msgstr ""
 
 #: lib/edenflowers_web/features/admin/components/components.ex:1038
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:931
-#: lib/edenflowers_web/features/admin/overview_live.ex:1354
+#: lib/edenflowers_web/features/admin/overview_live.ex:865
 #, elixir-autogen, elixir-format
 msgid "Today"
 msgstr ""
@@ -3023,7 +3023,7 @@ msgstr ""
 msgid "Toggle week %{first} to %{last}"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1355
+#: lib/edenflowers_web/features/admin/overview_live.ex:866
 #, elixir-autogen, elixir-format
 msgid "Tomorrow"
 msgstr ""
@@ -3070,7 +3070,7 @@ msgstr ""
 msgid "Travel"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:554
+#: lib/edenflowers_web/features/admin/overview_live.ex:407
 #, elixir-autogen, elixir-format
 msgid "Turn on"
 msgstr ""
@@ -3083,7 +3083,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/delivery_changes.ex:38
 #: lib/edenflowers_web/features/admin/invoice_live.ex:518
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:733
-#: lib/edenflowers_web/features/admin/overview_live.ex:133
+#: lib/edenflowers_web/features/admin/overview_live.ex:123
 #, elixir-autogen, elixir-format
 msgid "Undo"
 msgstr ""
@@ -3125,11 +3125,11 @@ msgstr ""
 msgid "Unknown method"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/attention_card.ex:90
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:47
 #: lib/edenflowers_web/features/admin/expenses_live.ex:112
 #: lib/edenflowers_web/features/admin/expenses_live.ex:307
 #: lib/edenflowers_web/features/admin/expenses_live.ex:329
-#: lib/edenflowers_web/features/admin/overview_live.ex:491
 #, elixir-autogen, elixir-format
 msgid "Unknown vendor"
 msgstr ""
@@ -3139,14 +3139,14 @@ msgstr ""
 msgid "Unlimited"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/attention_card.ex:100
+#: lib/edenflowers_web/features/admin/attention_card.ex:114
 #: lib/edenflowers_web/features/admin/customer_detail_live.ex:58
 #: lib/edenflowers_web/features/admin/customers_live.ex:60
 #: lib/edenflowers_web/features/admin/order_detail_components.ex:1140
 #: lib/edenflowers_web/features/admin/orders_live.ex:113
-#: lib/edenflowers_web/features/admin/overview_live.ex:501
-#: lib/edenflowers_web/features/admin/overview_live.ex:515
-#: lib/edenflowers_web/features/admin/overview_live.ex:1120
-#: lib/edenflowers_web/features/admin/overview_live.ex:1411
+#: lib/edenflowers_web/features/admin/overview_live.ex:631
+#: lib/edenflowers_web/features/admin/overview_live.ex:922
 #: lib/edenflowers_web/features/admin/route_drawer.ex:345
 #: lib/edenflowers_web/features/admin/search_live.ex:150
 #: lib/edenflowers_web/features/admin/search_live.ex:199
@@ -3161,7 +3161,7 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/expenses_live.ex:91
 #: lib/edenflowers_web/features/admin/invoices_live.ex:73
 #: lib/edenflowers_web/features/admin/invoices_live.ex:122
-#: lib/edenflowers_web/features/admin/overview_live.ex:1479
+#: lib/edenflowers_web/features/admin/overview_live.ex:990
 #, elixir-autogen, elixir-format
 msgid "Unpaid"
 msgstr ""
@@ -3259,7 +3259,7 @@ msgstr ""
 msgid "View %{amount} payment in Stripe"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1201
+#: lib/edenflowers_web/features/admin/overview_live.ex:712
 #, elixir-autogen, elixir-format
 msgid "View all orders"
 msgstr ""
@@ -3622,19 +3622,19 @@ msgstr ""
 msgid "Must be one of the product's photos"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:820
+#: lib/edenflowers_web/features/admin/overview_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "%{count} anonymous visitor"
 msgid_plural "%{count} anonymous visitors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:817
+#: lib/edenflowers_web/features/admin/overview_live.ex:513
 #, elixir-autogen, elixir-format
 msgid "No customers online"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:812
+#: lib/edenflowers_web/features/admin/overview_live.ex:508
 #, elixir-autogen, elixir-format
 msgid "Online customers"
 msgstr ""
@@ -3794,7 +3794,7 @@ msgstr ""
 msgid "Welcome offer saved."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1167
+#: lib/edenflowers_web/features/admin/overview_live.ex:678
 #, elixir-autogen, elixir-format
 msgid "Stop orders for this day? Customers can't order for it until you reopen it."
 msgstr ""
@@ -4187,9 +4187,9 @@ msgstr ""
 msgid "Correct this invoice"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/attention_card.ex:91
 #: lib/edenflowers_web/features/admin/invoice_live.ex:532
 #: lib/edenflowers_web/features/admin/invoices_live.ex:61
-#: lib/edenflowers_web/features/admin/overview_live.ex:492
 #: lib/edenflowers_web/features/admin/search_live.ex:431
 #, elixir-autogen, elixir-format
 msgid "Due %{date}"
@@ -4346,18 +4346,18 @@ msgid "Bank connected."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/account_live.ex:141
-#: lib/edenflowers_web/features/admin/overview_live.ex:924
+#: lib/edenflowers_web/features/admin/accounting_card.ex:118
 #, elixir-autogen, elixir-format
 msgid "Connect bank"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:914
+#: lib/edenflowers_web/features/admin/accounting_card.ex:108
 #, elixir-autogen, elixir-format
 msgid "It ends on %{date}. Connect again to keep payments up to date."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/account_live.ex:141
-#: lib/edenflowers_web/features/admin/overview_live.ex:924
+#: lib/edenflowers_web/features/admin/accounting_card.ex:118
 #, elixir-autogen, elixir-format
 msgid "Reconnect"
 msgstr ""
@@ -4373,44 +4373,44 @@ msgid "The bank wasn't connected. Please try again."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/account_live.ex:221
-#: lib/edenflowers_web/features/admin/overview_live.ex:912
+#: lib/edenflowers_web/features/admin/accounting_card.ex:106
 #, elixir-autogen, elixir-format
 msgid "The connection ended on %{date}. Connect again to keep payments up to date."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:843
+#: lib/edenflowers_web/features/admin/accounting_card.ex:37
 #, elixir-autogen, elixir-format
 msgid "Accounting"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/account_live.ex:136
-#: lib/edenflowers_web/features/admin/overview_live.ex:878
+#: lib/edenflowers_web/features/admin/accounting_card.ex:72
 #, elixir-autogen, elixir-format
 msgid "Bank"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/account_live.ex:217
-#: lib/edenflowers_web/features/admin/overview_live.ex:910
+#: lib/edenflowers_web/features/admin/accounting_card.ex:104
 #, elixir-autogen, elixir-format
 msgid "Connect it to mark expenses and invoices paid as payments leave or arrive."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:887
+#: lib/edenflowers_web/features/admin/accounting_card.ex:81
 #, elixir-autogen, elixir-format
 msgid "Connected"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:883
+#: lib/edenflowers_web/features/admin/accounting_card.ex:77
 #, elixir-autogen, elixir-format
 msgid "Disconnected"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:885
+#: lib/edenflowers_web/features/admin/accounting_card.ex:79
 #, elixir-autogen, elixir-format
 msgid "Ending soon"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:881
+#: lib/edenflowers_web/features/admin/accounting_card.ex:75
 #, elixir-autogen, elixir-format
 msgid "Not connected"
 msgstr ""
@@ -4467,12 +4467,12 @@ msgctxt "accounting report"
 msgid "Payee or payer"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:335
+#: lib/edenflowers_web/features/admin/overview_live.ex:313
 #, elixir-autogen, elixir-format
 msgid "The %{month} report was downloaded without the bank transactions, because the bank couldn't be read. Try again later, or reconnect the bank if it has disconnected."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:678
+#: lib/edenflowers_web/features/admin/sales_card.ex:74
 #, elixir-autogen, elixir-format
 msgid "Last month by %{date}"
 msgstr ""
@@ -4826,7 +4826,7 @@ msgid "Voucher"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/orders_live.ex:47
-#: lib/edenflowers_web/features/admin/overview_live.ex:78
+#: lib/edenflowers_web/features/admin/overview_live.ex:77
 #, elixir-autogen, elixir-format
 msgid "New voucher"
 msgstr ""
@@ -4950,7 +4950,7 @@ msgstr ""
 msgid "Delivers on a closed day"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:380
+#: lib/edenflowers_web/features/admin/attention_card.ex:30
 #, elixir-autogen, elixir-format
 msgid "Subscriptions on closed days"
 msgstr ""
@@ -4960,32 +4960,32 @@ msgstr ""
 msgid "Pickup day"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:360
+#: lib/edenflowers_web/features/admin/overview_live.ex:338
 #, elixir-autogen, elixir-format
 msgid "Good afternoon"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:352
+#: lib/edenflowers_web/features/admin/overview_live.ex:330
 #, elixir-autogen, elixir-format
 msgid "Good afternoon, %{first_name}"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:361
+#: lib/edenflowers_web/features/admin/overview_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "Good evening"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:353
+#: lib/edenflowers_web/features/admin/overview_live.ex:331
 #, elixir-autogen, elixir-format
 msgid "Good evening, %{first_name}"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:359
+#: lib/edenflowers_web/features/admin/overview_live.ex:337
 #, elixir-autogen, elixir-format
 msgid "Good morning"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:351
+#: lib/edenflowers_web/features/admin/overview_live.ex:329
 #, elixir-autogen, elixir-format
 msgid "Good morning, %{first_name}"
 msgstr ""
@@ -5092,7 +5092,7 @@ msgstr ""
 msgid "Mark as ready"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1388
+#: lib/edenflowers_web/features/admin/overview_live.ex:899
 #, elixir-autogen, elixir-format
 msgid "Mark order %{order_order_reference} as ready"
 msgstr ""
@@ -5108,13 +5108,13 @@ msgid "Marked ready %{at}"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:611
-#: lib/edenflowers_web/features/admin/overview_live.ex:1488
+#: lib/edenflowers_web/features/admin/overview_live.ex:999
 #, elixir-autogen, elixir-format
 msgid "Order marked as ready."
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:621
-#: lib/edenflowers_web/features/admin/overview_live.ex:212
+#: lib/edenflowers_web/features/admin/overview_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "Order returned to To make."
 msgstr ""
@@ -5141,7 +5141,7 @@ msgid "Returned to To make"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/order_detail_live.ex:1055
-#: lib/edenflowers_web/features/admin/overview_live.ex:1494
+#: lib/edenflowers_web/features/admin/overview_live.ex:1005
 #, elixir-autogen, elixir-format
 msgid "The order has changed. Check its status and try again."
 msgstr ""
@@ -5449,22 +5449,22 @@ msgstr ""
 msgid "Yesterday"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:892
+#: lib/edenflowers_web/features/admin/accounting_card.ex:86
 #, elixir-autogen, elixir-format
 msgid "Available"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:899
+#: lib/edenflowers_web/features/admin/accounting_card.ex:93
 #, elixir-autogen, elixir-format
 msgid "Booked %{amount}"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:937
+#: lib/edenflowers_web/features/admin/accounting_card.ex:131
 #, elixir-autogen, elixir-format
 msgid "Updated %{time}"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:935
+#: lib/edenflowers_web/features/admin/accounting_card.ex:129
 #, elixir-autogen, elixir-format
 msgid "Updated today at %{time}"
 msgstr ""
@@ -5524,42 +5524,42 @@ msgstr ""
 msgid "Seat removed"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1289
+#: lib/edenflowers_web/features/admin/overview_live.ex:800
 #, elixir-autogen, elixir-format
 msgid "Clear"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1288
+#: lib/edenflowers_web/features/admin/overview_live.ex:799
 #, elixir-autogen, elixir-format
 msgid "Cloudy"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1286
+#: lib/edenflowers_web/features/admin/overview_live.ex:797
 #, elixir-autogen, elixir-format
 msgid "Fog"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1287
+#: lib/edenflowers_web/features/admin/overview_live.ex:798
 #, elixir-autogen, elixir-format
 msgid "Partly cloudy"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1285
+#: lib/edenflowers_web/features/admin/overview_live.ex:796
 #, elixir-autogen, elixir-format
 msgid "Rain"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1283
+#: lib/edenflowers_web/features/admin/overview_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Sleet"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1284
+#: lib/edenflowers_web/features/admin/overview_live.ex:795
 #, elixir-autogen, elixir-format
 msgid "Snow"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1282
+#: lib/edenflowers_web/features/admin/overview_live.ex:793
 #, elixir-autogen, elixir-format
 msgid "Thunder"
 msgstr ""
@@ -5575,8 +5575,8 @@ msgstr ""
 msgid "Bank payment"
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/attention_card.ex:36
 #: lib/edenflowers_web/features/admin/expenses_live.ex:172
-#: lib/edenflowers_web/features/admin/overview_live.ex:389
 #, elixir-autogen, elixir-format
 msgid "Bank payments without a receipt"
 msgstr ""
@@ -5621,10 +5621,10 @@ msgstr ""
 msgid "The payment wasn't updated."
 msgstr ""
 
+#: lib/edenflowers_web/features/admin/attention_card.ex:79
 #: lib/edenflowers_web/features/admin/expense_detail_live.ex:188
 #: lib/edenflowers_web/features/admin/expenses_live.ex:205
 #: lib/edenflowers_web/features/admin/expenses_live.ex:280
-#: lib/edenflowers_web/features/admin/overview_live.ex:480
 #, elixir-autogen, elixir-format
 msgid "Unknown payee"
 msgstr ""
@@ -5740,7 +5740,7 @@ msgstr ""
 msgid "Nothing missing for payments over three days old."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:753
+#: lib/edenflowers_web/features/admin/sales_card.ex:164
 #, elixir-autogen, elixir-format
 msgid "Expenses paid"
 msgstr ""
@@ -5790,7 +5790,7 @@ msgstr ""
 msgid "Not on the route"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1091
+#: lib/edenflowers_web/features/admin/overview_live.ex:602
 #: lib/edenflowers_web/features/admin/route_drawer.ex:172
 #, elixir-autogen, elixir-format
 msgid "Plan route"
@@ -5831,7 +5831,7 @@ msgstr ""
 msgid "Start delivery run"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:301
+#: lib/edenflowers_web/features/admin/overview_live.ex:279
 #, elixir-autogen, elixir-format
 msgid "The delivery run couldn't be started. Plan the route again."
 msgstr ""
@@ -5846,17 +5846,17 @@ msgstr ""
 msgid "Directions"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:968
+#: lib/edenflowers_web/features/admin/overview_live.ex:549
 #, elixir-autogen, elixir-format
 msgid "End run"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:966
+#: lib/edenflowers_web/features/admin/overview_live.ex:547
 #, elixir-autogen, elixir-format
 msgid "End the delivery run? Its orders stay as they are, still due today."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:276
+#: lib/edenflowers_web/features/admin/overview_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "The delivery run couldn't be ended. Try again."
 msgstr ""
@@ -5954,13 +5954,13 @@ msgid "Next: %{name}"
 msgstr ""
 
 #. Short for today's highest temperature, before e.g. "3°" in the Overview's weather. One letter.
-#: lib/edenflowers_web/features/admin/overview_live.ex:1259
+#: lib/edenflowers_web/features/admin/overview_live.ex:770
 #, elixir-autogen, elixir-format
 msgid "H"
 msgstr ""
 
 #. Short for today's lowest temperature, before e.g. "-1°" in the Overview's weather. One letter.
-#: lib/edenflowers_web/features/admin/overview_live.ex:1261
+#: lib/edenflowers_web/features/admin/overview_live.ex:772
 #, elixir-autogen, elixir-format
 msgid "L"
 msgstr ""
@@ -6077,19 +6077,19 @@ msgstr ""
 msgid "The same month a year before"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:642
+#: lib/edenflowers_web/features/admin/overview_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "%{count} seat"
 msgid_plural "%{count} seats"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:625
+#: lib/edenflowers_web/features/admin/overview_live.ex:478
 #, elixir-autogen, elixir-format
 msgid "Recent bookings"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1398
+#: lib/edenflowers_web/features/admin/overview_live.ex:909
 #, elixir-autogen, elixir-format
 msgid "Undo ready for order %{order_order_reference}"
 msgstr ""
@@ -6156,7 +6156,7 @@ msgstr ""
 msgid "This invoice has no email to send it to."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:387
+#: lib/edenflowers_web/features/admin/attention_card.ex:34
 #, elixir-autogen, elixir-format
 msgid "Unpaid expenses"
 msgstr ""
@@ -6262,14 +6262,14 @@ msgstr ""
 msgid "VAT rate"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1344
+#: lib/edenflowers_web/features/admin/overview_live.ex:855
 #, elixir-autogen, elixir-format
 msgid "%{count} subscription delivery(ies) not yet ordered"
 msgid_plural "%{count} subscription delivery(ies) not yet ordered"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1103
+#: lib/edenflowers_web/features/admin/overview_live.ex:614
 #, elixir-autogen, elixir-format
 msgid "Subscriptions, not yet ordered"
 msgstr ""
@@ -6330,7 +6330,7 @@ msgstr ""
 msgid "You've closed %{dates}, but this subscription delivers then. Deliver anyway, or move that delivery to another day below."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/overview_live.ex:1107
+#: lib/edenflowers_web/features/admin/overview_live.ex:618
 #, elixir-autogen, elixir-format
 msgid "Each becomes an order %{count} day(s) before."
 msgid_plural "Each becomes an order %{count} day(s) before."
@@ -6392,4 +6392,14 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:119
 #, elixir-autogen, elixir-format
 msgid "Any product, or a new one made for a business at its agreed price, which the store never shows."
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/sales_card.ex:140
+#, elixir-autogen, elixir-format
+msgid "Last week"
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/sales_card.ex:145
+#, elixir-autogen, elixir-format
+msgid "Week before"
 msgstr ""
