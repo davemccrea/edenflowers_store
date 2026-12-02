@@ -837,7 +837,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
 
     warning =
       with %Date{} = date <- form[:fulfillment_date].value,
-           reason when not is_nil(reason) and (reason != :past or socket.assigns.mode == :new) <-
+           reason when reason != :past or socket.assigns.mode == :new <-
              Availability.unavailable_reason(socket.assigns.shop_calendar, date, Edenflowers.ShopTime.now()) do
         date_warning(reason)
       else
@@ -847,6 +847,7 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
     assign(socket, :date_warning, warning)
   end
 
+  defp date_warning(nil), do: nil
   defp date_warning(:past), do: ~t"This date has passed. The order is saved as already fulfilled."
   defp date_warning(:weekday_disabled), do: ~t"This weekday is normally closed. Booking it anyway."
   defp date_warning(:date_disabled), do: ~t"You've closed this date in the calendar. Booking it anyway."
