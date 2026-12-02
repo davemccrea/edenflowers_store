@@ -2,6 +2,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
   use EdenflowersWeb.ConnCase, async: false
   import Phoenix.LiveViewTest
   import Swoosh.TestAssertions
+  import Generator
   alias Edenflowers.Payments
   alias Edenflowers.Payments.Invoice
 
@@ -28,6 +29,28 @@ defmodule EdenflowersWeb.Admin.InvoiceLiveTest do
     refute has_element?(view, "#editor-stale-notice")
     refute has_element?(view, "#invoice-credit-form")
     assert has_element?(view, "#invoice-payment", "14,02")
+  end
+
+  test "the new invoice page starts a draft for one customer's invoiceable orders", %{conn: conn, admin: admin} do
+    customer = generate(admin_user(admin: false, name: "Ada Byron", email: "ada@example.com"))
+    terms = [user_id: customer.id, origin: :custom, payment_terms: :invoice, payment_intent_id: nil]
+    first = placed_order(terms)
+    second = placed_order(terms)
+    next_month = placed_order([fulfillment_date: ~D[2026-07-01]] ++ terms)
+    other = placed_order(origin: :custom, payment_terms: :invoice, payment_intent_id: nil, customer_name: "Grace")
+
+    {:ok, view, _} = live(conn, ~p"/admin/invoices/new")
+    render_click(view, "open_invoice_orders")
+    assert has_element?(view, "#invoice-orders-form", "Order #{other.order_reference}")
+    refute has_element?(view, ~s|input[value="#{next_month.id}"][checked]|)
+
+    assert {:error, {:live_redirect, %{to: "/admin/invoices/" <> invoice_id}}} =
+             view
+             |> form("#invoice-orders-form")
+             |> render_submit(%{"customer" => customer.id})
+
+    {:ok, invoice} = Payments.get_invoice(invoice_id, actor: admin, load: :orders)
+    assert invoice.orders |> Enum.map(& &1.id) |> Enum.sort() == Enum.sort([first.id, second.id])
   end
 
   test "invoice payment input survives a broadcast until explicitly reloaded", %{conn: conn, admin: admin} do

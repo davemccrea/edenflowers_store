@@ -907,21 +907,6 @@ defmodule EdenflowersWeb.Admin.OrderDetailLive do
 
   defp same_month?(%{fulfillment_date: a}, %{fulfillment_date: b}), do: {a.year, a.month} == {b.year, b.month}
 
-  attr :order, Order, required: true
-  attr :locale, :string, required: true
-
-  defp invoice_candidate(assigns) do
-    ~H"""
-    <span class="flex flex-1 items-center justify-between gap-3">
-      <span>
-        <span class="tabular-nums">{Format.date(@order.fulfillment_date, @locale)}</span>
-        <span class="text-base-content/75">{~t"Order #{@order.order_reference}"}</span>
-      </span>
-      <span class="tabular-nums">{Format.currency(@order.balance, @locale)}</span>
-    </span>
-    """
-  end
-
   defp redeems_card?(%{data: %Order{promotion_id: card_id}}, %Order{pass_it_on_card: %{id: card_id}}), do: true
   defp redeems_card?(_payload, _order), do: false
 

@@ -583,6 +583,22 @@ defmodule EdenflowersWeb.Admin.Components do
     """
   end
 
+  attr :order, :map, required: true, doc: "needs `fulfillment_date`, `order_reference` and `balance`"
+  attr :locale, :string, required: true
+
+  @doc "An order offered for an invoice: its date, number and the Balance it would bill."
+  def invoice_candidate(assigns) do
+    ~H"""
+    <span class="flex flex-1 items-center justify-between gap-3">
+      <span>
+        <span class="tabular-nums">{Edenflowers.Format.date(@order.fulfillment_date, @locale)}</span>
+        <span class="text-base-content/75">{~t"Order #{@order.order_reference}"}</span>
+      </span>
+      <span class="tabular-nums">{Edenflowers.Format.currency(@order.balance, @locale)}</span>
+    </span>
+    """
+  end
+
   attr :order, :map,
     required: true,
     doc: "needs `payment_status`, `settled?`, `to_collect?`, `amount_paid` and `balance`"

@@ -23,6 +23,7 @@ defmodule Edenflowers.Orders do
       define :get_storefront_cart, action: :for_storefront, args: [:visitor_id], not_found_error?: false
       define :get_order_for_admin, action: :admin_show, get_by: [:id]
       define :list_orders_invoiceable_with, action: :invoiceable_with, args: [:order_id]
+      define :list_invoiceable_orders, action: :invoiceable
       define :search_orders, action: :search, args: [:term]
       define :get_last_order_with_customer_phone, action: :last_with_customer_phone, args: [:customer_id]
       define :list_my_orders, action: :mine

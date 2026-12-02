@@ -526,16 +526,10 @@ defmodule Edenflowers.Orders.Order do
 
     calculate :invoiceable?,
               :boolean,
-              fn records, _context ->
-                Enum.map(records, fn record ->
-                  record.state == :placed and record.origin in [:custom, :subscription] and
-                    record.payment_terms == :invoice and
-                    Decimal.equal?(record.amount_held, 0) and Decimal.positive?(record.balance) and
-                    not record.invoiced?
-                end)
-              end do
-      load [:state, :origin, :payment_terms, :amount_held, :balance, :invoiced?]
-
+              expr(
+                state == :placed and origin in [:custom, :subscription] and payment_terms == :invoice and
+                  amount_held == 0 and balance > 0 and not invoiced?
+              ) do
       description "Whether Jennie can invoice it: a Custom Order or invoice subscription's Occurrence on invoice " <>
                     "terms with nothing paid, a Balance " <>
                     "to collect and no invoice already covering it. A cancelled one is invoiced for its " <>

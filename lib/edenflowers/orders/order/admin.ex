@@ -327,6 +327,11 @@ defmodule Edenflowers.Orders.Order.Admin do
       prepare Edenflowers.Orders.Order.Preparations.InvoiceableWith
     end
 
+    read :invoiceable do
+      description "Every order Jennie may invoice, soonest first, for starting an invoice from the invoices page."
+      prepare Edenflowers.Orders.Order.Preparations.InvoiceableWith
+    end
+
     read :admin_show do
       description "A placed order with everything the admin order page shows, including what Jennie may still do " <>
                     "with it."

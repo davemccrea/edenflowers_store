@@ -7,6 +7,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
   alias Edenflowers.Events
   alias Edenflowers.Format
   alias Edenflowers.Locales
+  alias Edenflowers.Orders
   alias Edenflowers.Payments
   alias Edenflowers.Payments.Invoice
   alias Edenflowers.Payments.InvoiceFinancials
@@ -48,6 +49,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
        customer_search_empty?: false,
        customer_term: "",
        customers: %{},
+       invoice_orders: nil,
        email_form: nil,
        email_kind: nil,
        preview: nil,
@@ -118,6 +120,16 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
           </:subtitle>
           <:actions>
             <.button
+              :if={is_nil(@invoice)}
+              type="button"
+              phx-click="open_invoice_orders"
+              aria-haspopup="dialog"
+              variant="secondary"
+              size="sm"
+            >
+              <.icon name="hero-shopping-bag" class="h-4 w-4" /> {~t"Invoice orders"}
+            </.button>
+            <.button
               :if={@editable && @invoice}
               type="button"
               phx-click="destroy_draft"
@@ -177,6 +189,50 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
           </:actions>
         </.admin_page_header>
         <p :if={@error} id="invoice-error" role="alert" class="text-error mb-5 whitespace-pre-line">{@error}</p>
+        <.admin_drawer
+          :if={is_nil(@invoice)}
+          id="invoice-orders-drawer"
+          title={~t"Invoice orders"}
+          on_close={JS.push("close_invoice_orders")}
+        >
+          <form
+            :if={@invoice_orders}
+            id="invoice-orders-form"
+            phx-submit="create_invoice_for_orders"
+            class="flex min-h-0 flex-1 flex-col"
+          >
+            <.drawer_body>
+              <p :if={@invoice_orders == []} class="text-base-content/75 text-sm">
+                {~t"No orders on invoice terms are waiting to be invoiced."}
+              </p>
+              <fieldset :for={{customer, orders} <- @invoice_orders} class="space-y-2">
+                <legend class="text-base-content mb-2 text-sm font-semibold">
+                  {hd(orders).customer_name || hd(orders).customer_email}
+                </legend>
+                <label :for={order <- orders} class="flex items-center gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    class="checkbox checkbox-sm"
+                    name={"orders[#{customer}][]"}
+                    value={order.id}
+                    checked={same_month?(order, hd(orders))}
+                  />
+                  <.invoice_candidate order={order} locale={@locale} />
+                </label>
+                <.button
+                  type="submit"
+                  name="customer"
+                  value={customer}
+                  variant="primary"
+                  size="sm"
+                  aria-label={~t"Create invoice for #{name = hd(orders).customer_name || hd(orders).customer_email}"}
+                >
+                  {~t"Create invoice"}
+                </.button>
+              </fieldset>
+            </.drawer_body>
+          </form>
+        </.admin_drawer>
         <.email_drawer
           :if={!@editable}
           stale={@stale}
@@ -835,6 +891,39 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
       {:error, form} -> {:noreply, assign(socket, credit_form: form)}
     end
   end
+
+  def handle_event("open_invoice_orders", _params, socket) do
+    orders = Orders.list_invoiceable_orders!(actor: socket.assigns.current_user)
+
+    # Only one customer's orders can share an invoice; an order without an account bills alone.
+    groups =
+      orders
+      |> Enum.group_by(&(&1.user_id || &1.id))
+      |> Enum.sort_by(fn {_customer, [order | _]} -> order.customer_name || order.customer_email end)
+
+    {:noreply,
+     socket
+     |> assign(:invoice_orders, groups)
+     |> push_event("js-exec", %{to: "#invoice-orders-drawer", attr: "phx-show"})}
+  end
+
+  def handle_event("close_invoice_orders", _params, socket), do: {:noreply, assign(socket, :invoice_orders, nil)}
+
+  def handle_event("create_invoice_for_orders", %{"customer" => customer} = params, socket) do
+    # A browser sends no unticked boxes, so a customer with none ticked sends nothing.
+    case get_in(params, ["orders", customer]) do
+      nil ->
+        {:noreply, socket}
+
+      order_ids ->
+        case Payments.create_invoice_for_orders(order_ids, actor: socket.assigns.current_user) do
+          {:ok, invoice} -> {:noreply, push_navigate(socket, to: ~p"/admin/invoices/#{invoice.id}")}
+          {:error, _} -> {:noreply, put_flash(socket, :error, ~t"These orders can't be invoiced now.")}
+        end
+    end
+  end
+
+  defp same_month?(%{fulfillment_date: a}, %{fulfillment_date: b}), do: {a.year, a.month} == {b.year, b.month}
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{} = notification, socket),
