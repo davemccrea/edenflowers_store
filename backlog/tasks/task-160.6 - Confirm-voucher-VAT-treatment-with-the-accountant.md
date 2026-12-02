@@ -1,10 +1,10 @@
 ---
 id: TASK-160.6
 title: Confirm voucher VAT treatment with the accountant
-status: ready-for-human
+status: done
 assignee: []
 created_date: '2026-11-01 17:32'
-updated_date: '2026-11-13 11:12'
+updated_date: '2026-12-02 11:40'
 labels: []
 dependencies: []
 parent_task_id: TASK-160
@@ -29,5 +29,18 @@ The first vouchers expire in November 2027, so 3 and 4 need no code before the a
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The accountant's answer is recorded on TASK-160
+- [x] #1 The accountant's answer is recorded on TASK-160
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @claude
+created: 2026-12-02 11:40
+
+---
+
+Answer recorded on TASK-160.
+
+---
+<!-- COMMENTS:END -->
