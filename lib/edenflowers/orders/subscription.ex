@@ -51,6 +51,12 @@ defmodule Edenflowers.Orders.Subscription do
   """
   def next_date(date, interval_weeks), do: Date.add(date, interval_weeks * 7)
 
+  @doc "Whether `date` is one of the subscription's scheduled deliveries from its next date on."
+  def on_schedule?(subscription, date) do
+    days = Date.diff(date, subscription.next_fulfillment_date)
+    days >= 0 and rem(days, subscription.interval_weeks * 7) == 0
+  end
+
   @doc """
   The calendar a checkout `order` books against. A cart starting a subscription
   can't take a date Jennie opens outside the calendar's weekdays, such as a

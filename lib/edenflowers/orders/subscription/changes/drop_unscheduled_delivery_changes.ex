@@ -9,17 +9,15 @@ defmodule Edenflowers.Orders.Subscription.Changes.DropUnscheduledDeliveryChanges
   require Ash.Query
 
   alias Edenflowers.Orders.DeliveryChange
+  alias Edenflowers.Orders.Subscription
 
   @impl true
   def change(changeset, _opts, _context) do
     Ash.Changeset.after_action(changeset, fn _changeset, subscription ->
-      period = subscription.interval_weeks * 7
-      next = subscription.next_fulfillment_date
-
       DeliveryChange
       |> Ash.Query.filter(subscription_id == ^subscription.id)
       |> Ash.read!(authorize?: false)
-      |> Enum.reject(&(Date.diff(&1.date, next) >= 0 and rem(Date.diff(&1.date, next), period) == 0))
+      |> Enum.reject(&Subscription.on_schedule?(subscription, &1.date))
       |> Ash.bulk_destroy!(:destroy, %{}, authorize?: false)
 
       {:ok, subscription}

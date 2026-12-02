@@ -10,6 +10,7 @@ defmodule Edenflowers.Orders.Subscription.Validations.DeliveryChangeOpen do
   use Ash.Resource.Validation
   use GettextSigils, backend: EdenflowersWeb.Gettext
 
+  alias Edenflowers.Orders.Subscription
   alias Edenflowers.ShopTime
 
   @max_move_days 6
@@ -44,10 +45,7 @@ defmodule Edenflowers.Orders.Subscription.Validations.DeliveryChangeOpen do
 
   defp scheduled?(%{state: :cancelled}, _date), do: false
 
-  defp scheduled?(subscription, %Date{} = date) do
-    days = Date.diff(date, subscription.next_fulfillment_date)
-    days >= 0 and rem(days, subscription.interval_weeks * 7) == 0
-  end
+  defp scheduled?(subscription, %Date{} = date), do: Subscription.on_schedule?(subscription, date)
 
   defp scheduled?(_subscription, _date), do: false
 end
