@@ -58,6 +58,41 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLiveTest do
     refute_enqueued(worker: SendSubscriptionSetupEmail)
   end
 
+  test "set up in the past, it lists the past dates ticked and records the ones Jennie keeps", %{conn: conn} = ctx do
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
+    today = Edenflowers.ShopTime.today()
+    [first, kept] = [Date.add(today, -28), Date.add(today, -1)]
+    first_date = %{next_fulfillment_date: Date.to_iso8601(first), interval_weeks: "1"}
+
+    view |> form("#subscription-form", form: first_date) |> render_change()
+
+    for days <- [-28, -21, -14, -7] do
+      assert has_element?(view, "#past-deliveries input[type=checkbox][value='#{Date.add(today, days)}'][checked]")
+    end
+
+    refute has_element?(view, "#past-deliveries input[type=checkbox][value='#{kept}']")
+
+    late = Date.add(today, -20)
+
+    past_deliveries = %{
+      "0" => %{date: Date.to_iso8601(first)},
+      "1" => %{date: Date.to_iso8601(Date.add(today, -21)), delivered_on: Date.to_iso8601(late)},
+      "2" => %{date: ""},
+      "3" => %{date: Date.to_iso8601(Date.add(today, -7))}
+    }
+
+    fill(view, ctx, Map.put(first_date, :past_deliveries, past_deliveries))
+
+    assert [subscription] = Ash.read!(Subscription, authorize?: false, load: :orders)
+    assert subscription.next_fulfillment_date == today
+
+    assert subscription.orders |> Enum.map(&{&1.subscription_date, &1.fulfillment_date}) |> Enum.sort() == [
+             {first, first},
+             {Date.add(today, -21), late},
+             {Date.add(today, -7), Date.add(today, -7)}
+           ]
+  end
+
   test "the set-up email is ticked, previewed and sent as Jennie rewrote it", %{conn: conn} = ctx do
     {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/new")
 

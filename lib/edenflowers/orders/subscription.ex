@@ -73,6 +73,16 @@ defmodule Edenflowers.Orders.Subscription do
   def calendar_for(_order, shop_calendar), do: shop_calendar
 
   @doc """
+  The scheduled dates from `first`, every `interval_weeks`, that fall before
+  `today`: the deliveries a subscription Jennie sets up in the past already had.
+  """
+  def past_dates(%Date{} = first, interval_weeks, %Date{} = today) when interval_weeks > 0 do
+    first
+    |> Stream.iterate(&Date.add(&1, interval_weeks * 7))
+    |> Enum.take_while(&Date.before?(&1, today))
+  end
+
+  @doc """
   What each Occurrence costs before any Gift voucher: the bouquet's price
   before any promotion, which applies to the first order only, plus the fee.
   `price_per_order` prices a started subscription with it; checkout and the
@@ -639,7 +649,10 @@ defmodule Edenflowers.Orders.Subscription do
 
     create :create_invoiced do
       description "Jennie sets up a Subscription for a business to pay by invoice: its bouquet a hidden " <>
-                    "subscribable product's size, or one she makes here from a name, price and VAT rate, her own fee, and the first delivery on any date from today, on any weekday. " <>
+                    "subscribable product's size, or one she makes here from a name, price and VAT rate, her own fee, and the first delivery on any date, on any weekday. " <>
+                    "A first delivery in the past records one that already ran: each past date in " <>
+                    "`past_deliveries` becomes an order placed as delivered on its day, to invoice, and the schedule " <>
+                    "carries on from today. " <>
                     "Emails the customer that it is set up only when `email_customer?`."
 
       accept [
@@ -683,8 +696,14 @@ defmodule Edenflowers.Orders.Subscription do
       validate present(:next_fulfillment_date)
       validate present(:fulfillment_fee_override)
 
-      validate compare(:next_fulfillment_date, greater_than_or_equal_to: &Edenflowers.ShopTime.today/0),
-        message: "can't be in the past"
+      argument :past_deliveries, {:array, :map},
+        default: [],
+        constraints: [
+          items: [fields: [date: [type: :date, allow_nil?: false], delivered_on: [type: :date]]]
+        ],
+        description:
+          "The scheduled dates before today that went out, when the first delivery is in the past, each " <>
+            "with the day it was delivered on when that wasn't the scheduled date."
 
       validate attribute_in(:interval_weeks, @intervals)
       validate attribute_in(:locale, Edenflowers.Locales.all())
@@ -697,6 +716,7 @@ defmodule Edenflowers.Orders.Subscription do
       change Changes.CreateBouquet
       change Changes.DeliveryDayFromNextDate
       change Changes.UpsertCustomer
+      change Changes.RecordPastDeliveries
 
       change {Edenflowers.Payments.Changes.QueueEmail, trigger: :send_setup_email},
         where: [argument_equals(:email_customer?, true)]

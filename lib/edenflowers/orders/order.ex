@@ -1088,6 +1088,7 @@ defmodule Edenflowers.Orders.Order do
       transition(:place_paid_by_voucher, from: :payment, to: :placed)
       transition(:place_unpaid_occurrence, from: :payment, to: :placed)
       transition(:place_invoiced_occurrence, from: :payment, to: :placed)
+      transition(:place_past_occurrence, from: :payment, to: :placed)
 
       transition(:return_to_contact_details, from: [:gift_options, :delivery, :payment], to: :contact_details)
       transition(:return_to_gift_options, from: [:delivery, :payment], to: :gift_options)
@@ -1125,6 +1126,7 @@ defmodule Edenflowers.Orders.Order do
                      :create_occurrence,
                      :place_unpaid_occurrence,
                      :place_invoiced_occurrence,
+                     :place_past_occurrence,
                      :start_subscription,
                      :mark_payment_cancelled,
                      :send_receipt_email,
@@ -1293,6 +1295,7 @@ defmodule Edenflowers.Orders.Order do
       :place_paid_by_voucher,
       :place_unpaid_occurrence,
       :place_invoiced_occurrence,
+      :place_past_occurrence,
       :place_custom,
       :edit,
       :update_florist_note,

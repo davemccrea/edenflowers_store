@@ -136,6 +136,7 @@ defmodule EdenflowersWeb.Admin.OrderLog do
 
   defp title(%{version_action_name: :create_occurrence}), do: ~t"Created for its subscription"
   defp title(%{version_action_name: :place_invoiced_occurrence}), do: ~t"Placed, to be invoiced"
+  defp title(%{version_action_name: :place_past_occurrence}), do: ~t"Recorded as delivered, to be invoiced"
   defp title(%{version_action_name: :place_unpaid_occurrence}), do: ~t"Placed, but the saved card was refused"
   defp title(%{version_action_name: :update_florist_note}), do: ~t"Florist note changed"
 

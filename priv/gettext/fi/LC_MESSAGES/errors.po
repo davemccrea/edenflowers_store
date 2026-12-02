@@ -159,8 +159,11 @@ msgid "cannot be before the invoice date"
 msgstr "ei voi olla ennen laskun päivämäärää"
 
 ## Field refusals from subscription, order and invoice actions
-msgid "can't be in the past"
-msgstr "ei voi olla menneisyydessä"
+msgid "must be scheduled dates before today"
+msgstr "on oltava aikataulun mukaisia päiviä ennen tätä päivää"
+
+msgid "can't be delivered after today"
+msgstr "ei voi olla toimitettu tämän päivän jälkeen"
 
 msgid "can't be paused"
 msgstr "ei voi keskeyttää"

@@ -53,6 +53,9 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
      |> assign(:customer_search_empty?, false)
      |> assign(:customer_term, "")
      |> assign(:delivery_quote, nil)
+     |> assign(:locale, locale)
+     |> assign(:past_dates, [])
+     |> assign(:past_deliveries, [])
      |> assign_form(form)}
   end
 
@@ -196,10 +199,42 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                 field={@form[:next_fulfillment_date]}
                 type="date"
                 label={~t"First delivery"}
-                min={Date.to_iso8601(ShopTime.today())}
                 class="input w-full"
               />
             </div>
+            <fieldset :if={@past_dates != []} id="past-deliveries" class="mt-4 space-y-2">
+              <legend class="text-base-content mb-1 text-sm font-semibold">{~t"Deliveries already made"}</legend>
+              <p class="text-base-content/75 text-sm">
+                {~t"Each ticked date is saved as a delivered order, to invoice. Untick any that didn't go out, and change the day one went out on if it wasn't the scheduled one."}
+              </p>
+              <div
+                :for={{date, index} <- Enum.with_index(@past_dates)}
+                class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
+              >
+                <label class="min-w-48 flex items-center gap-3">
+                  <input type="hidden" name={"#{@form[:past_deliveries].name}[#{index}][date]"} value="" />
+                  <input
+                    type="checkbox"
+                    class="checkbox checkbox-sm"
+                    name={"#{@form[:past_deliveries].name}[#{index}][date]"}
+                    value={Date.to_iso8601(date)}
+                    checked={delivered_on(@past_deliveries, date) != nil}
+                  />
+                  {Format.weekday_date(date, @locale)}
+                </label>
+                <label class="flex items-center gap-2">
+                  {~t"Delivered on"}
+                  <input
+                    type="date"
+                    class="input input-sm"
+                    name={"#{@form[:past_deliveries].name}[#{index}][delivered_on]"}
+                    value={delivered_on(@past_deliveries, date) || Date.to_iso8601(date)}
+                    max={Date.to_iso8601(ShopTime.today())}
+                  />
+                </label>
+              </div>
+              <.error :for={{message, _opts} <- @form[:past_deliveries].errors}>{message}</.error>
+            </fieldset>
             <div class="mt-4"></div>
           </.form_section>
 
@@ -227,6 +262,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
 
   def handle_event("validate", %{"form" => params}, socket) do
     params = CustomerSearch.prefill(params, socket.assigns.form[:customer_id].value, socket.assigns.current_user)
+    {params, socket} = tick_past_deliveries(params, socket)
     option_before = socket.assigns.form[:fulfillment_option_id].value
     socket = assign_form(socket, AshPhoenix.Form.validate(socket.assigns.form, params))
 
@@ -239,6 +275,8 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
     do: {:noreply, quote_delivery(socket, address)}
 
   def handle_event("save", %{"form" => params}, socket) do
+    {params, socket} = tick_past_deliveries(params, socket)
+
     case AshPhoenix.Form.submit(socket.assigns.form, params: params) do
       {:ok, subscription} ->
         {:noreply,
@@ -256,6 +294,37 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
     case DeliveryQuote.result(result, socket.assigns.delivery_quote) do
       :cancelled -> {:noreply, socket}
       quote -> {:noreply, put_delivery_quote(socket, quote)}
+    end
+  end
+
+  # A first delivery in the past lists its scheduled dates before today, all
+  # ticked and delivered on the day whenever the list changes, so Jennie only
+  # unticks the ones that didn't go out and redates the ones that went late.
+  # An unticked row sends an empty date.
+  defp tick_past_deliveries(params, socket) do
+    past_dates = past_dates(params["next_fulfillment_date"], params["interval_weeks"])
+
+    past_deliveries =
+      if past_dates == socket.assigns.past_dates do
+        params |> Map.get("past_deliveries", %{}) |> Map.values() |> Enum.filter(&(&1["date"] not in [nil, ""]))
+      else
+        Enum.map(past_dates, &%{"date" => Date.to_iso8601(&1), "delivered_on" => Date.to_iso8601(&1)})
+      end
+
+    {Map.put(params, "past_deliveries", past_deliveries),
+     assign(socket, past_dates: past_dates, past_deliveries: past_deliveries)}
+  end
+
+  defp delivered_on(past_deliveries, date) do
+    Enum.find_value(past_deliveries, &(&1["date"] == Date.to_iso8601(date) && (&1["delivered_on"] || "")))
+  end
+
+  defp past_dates(first, interval_weeks) do
+    with {:ok, first} <- Date.from_iso8601(to_string(first)),
+         {weeks, ""} when weeks > 0 <- Integer.parse(to_string(interval_weeks)) do
+      Subscription.past_dates(first, weeks, ShopTime.today())
+    else
+      _ -> []
     end
   end
 

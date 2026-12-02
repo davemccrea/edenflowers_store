@@ -102,7 +102,7 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
       :ok
     else
       with {:ok, subscription} <- Ash.load(subscription, :user, actor: system_actor()),
-           {:ok, order} <- create_occurrence(subscription, date),
+           {:ok, order} <- create_order(subscription, date, subscription.next_moved_to || date),
            do: pay(order, subscription)
     end
   end
@@ -115,7 +115,11 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
     )
   end
 
-  defp create_occurrence(subscription, date) do
+  @doc """
+  Creates the Occurrence for `subscription` on its scheduled `date`, delivered
+  on `fulfillment_date`, waiting at payment. Expects its `:user` loaded.
+  """
+  def create_order(subscription, date, fulfillment_date) do
     Orders.create_occurrence(
       %{
         subscription_id: subscription.id,
@@ -131,7 +135,7 @@ defmodule Edenflowers.Orders.Subscription.Changes.CreateOccurrence do
         delivery_address: subscription.delivery_address,
         delivery_instructions: subscription.delivery_instructions,
         fulfillment_option_id: subscription.fulfillment_option_id,
-        fulfillment_date: subscription.next_moved_to || date,
+        fulfillment_date: fulfillment_date,
         gift_voucher_id: subscription.gift_voucher_id,
         fulfillment_fee_override: subscription.fulfillment_fee_override,
         payment_terms: if(subscription.payment_method == :invoice, do: :invoice)

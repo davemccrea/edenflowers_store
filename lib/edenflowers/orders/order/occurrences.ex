@@ -89,6 +89,20 @@ defmodule Edenflowers.Orders.Order.Occurrences do
       require_atomic? false
     end
 
+    # Nothing is charged and nobody is told: the delivery already went out.
+    update :place_past_occurrence do
+      description "Places an Occurrence Jennie records for a date before she set its invoice Subscription up: " <>
+                    "already delivered, on invoice terms and uncharged, without emailing anyone or notifying " <>
+                    "the shop."
+
+      change transition_state(:placed)
+      change set_attribute(:ordered_at, &DateTime.utc_now/0)
+      change atomic_set(:order_reference, expr(fragment("nextval('reference_seq')::text")))
+      change set_attribute(:fulfillment_status, :fulfilled)
+      change Changes.SnapshotVatBreakdown
+      require_atomic? false
+    end
+
     update :start_subscription do
       description "Run by its job after a paid subscription cart is placed: starts its Subscription from the " <>
                     "order's delivery details and saved card, and links the order to it as the first delivery."

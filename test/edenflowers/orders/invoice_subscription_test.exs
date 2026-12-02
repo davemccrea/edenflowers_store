@@ -178,6 +178,48 @@ defmodule Edenflowers.Orders.InvoiceSubscriptionTest do
     assert subscription.next_fulfillment_date == Date.add(date, 7)
   end
 
+  test "set up in the past, it records the deliveries Jennie ticks as delivered and carries on from today", ctx do
+    today = ShopTime.today()
+    first = Date.add(today, -21)
+    skipped = Date.add(today, -14)
+    ticked = [first, Date.add(today, -7)]
+    # The last one went out a day late.
+    delivered = [first, Date.add(today, -6)]
+
+    past_deliveries = [%{date: first}, %{"date" => Date.add(today, -7), "delivered_on" => Date.add(today, -6)}]
+    {:ok, subscription} = create(ctx, %{next_fulfillment_date: first, past_deliveries: past_deliveries})
+
+    assert subscription.next_fulfillment_date == today
+
+    orders =
+      Order
+      |> Ash.Query.filter(subscription_id == ^subscription.id)
+      |> Ash.Query.sort(:subscription_date)
+      |> Ash.read!(authorize?: false, load: [:grand_total, :invoiceable?])
+
+    assert Enum.map(orders, & &1.subscription_date) == ticked
+    assert Enum.map(orders, & &1.fulfillment_date) == delivered
+    refute skipped in Enum.map(orders, & &1.subscription_date)
+
+    for order <- orders do
+      assert order.state == :placed
+      assert order.fulfillment_status == :fulfilled
+      assert order.invoiceable?
+      assert Decimal.equal?(order.grand_total, "85.00")
+    end
+
+    assert_no_email_sent()
+  end
+
+  test "a past delivery must be one of its scheduled dates before today", ctx do
+    first = Date.add(ShopTime.today(), -14)
+
+    assert {:error, error} =
+             create(ctx, %{next_fulfillment_date: first, past_deliveries: [%{date: Date.add(first, 1)}]})
+
+    assert Exception.message(error) =~ "scheduled dates before today"
+  end
+
   test "a retried job leaves a placed Occurrence alone and keeps the subscription active", ctx do
     {:ok, subscription} = create(ctx)
     order = occur(subscription)

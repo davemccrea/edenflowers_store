@@ -159,8 +159,11 @@ msgid "cannot be before the invoice date"
 msgstr "får inte vara före fakturadatumet"
 
 ## Field refusals from subscription, order and invoice actions
-msgid "can't be in the past"
-msgstr "får inte ligga bakåt i tiden"
+msgid "must be scheduled dates before today"
+msgstr "måste vara planerade datum före i dag"
+
+msgid "can't be delivered after today"
+msgstr "kan inte vara levererad efter i dag"
 
 msgid "can't be paused"
 msgstr "kan inte pausas"

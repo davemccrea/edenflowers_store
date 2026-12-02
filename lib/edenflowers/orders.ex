@@ -78,6 +78,7 @@ defmodule Edenflowers.Orders do
       define :get_occurrence, action: :read, get_by_identity: :unique_occurrence
       define :place_unpaid_occurrence, action: :place_unpaid_occurrence
       define :place_invoiced_occurrence, action: :place_invoiced_occurrence
+      define :place_past_occurrence, action: :place_past_occurrence
 
       # Admin
       define :mark_order_ready, action: :mark_ready

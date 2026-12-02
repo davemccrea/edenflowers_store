@@ -169,7 +169,10 @@ msgid "cannot be before the invoice date"
 msgstr ""
 
 ## Field refusals from subscription, order and invoice actions
-msgid "can't be in the past"
+msgid "must be scheduled dates before today"
+msgstr ""
+
+msgid "can't be delivered after today"
 msgstr ""
 
 msgid "can't be paused"
