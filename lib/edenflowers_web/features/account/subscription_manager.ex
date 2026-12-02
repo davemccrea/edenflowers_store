@@ -516,7 +516,7 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
             </p>
 
             <div
-              :if={@subscription.state != :cancelled}
+              :if={@subscription.cancellable?}
               id={"subscription-#{@id}-actions"}
               role="group"
               aria-label={~t"Deliveries"}
@@ -524,14 +524,14 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
             >
               <%!-- One id for both, so the button is patched in place and keeps focus. --%>
               <.button
-                :if={@subscription.changeable?}
+                :if={@subscription.changeable? and (@subscription.pausable? or @subscription.resumable?)}
                 id={"subscription-#{@id}-pause"}
                 type="button"
-                variant={if @subscription.state == :paused, do: "primary", else: "secondary"}
-                phx-click={if @subscription.state == :active, do: "pause_subscription", else: "resume_subscription"}
+                variant={if @subscription.resumable?, do: "primary", else: "secondary"}
+                phx-click={if @subscription.pausable?, do: "pause_subscription", else: "resume_subscription"}
                 phx-target={@target}
               >
-                {if @subscription.state == :active, do: ~t"Pause", else: ~t"Resume"}
+                {if @subscription.pausable?, do: ~t"Pause", else: ~t"Resume"}
               </.button>
               <.button
                 id={"cancel-subscription-#{@id}-open"}
@@ -548,7 +548,7 @@ defmodule EdenflowersWeb.Account.SubscriptionManager do
             <.notice notice={@notice} row={:status} />
 
             <.cancel_confirmation
-              :if={@subscription.state != :cancelled}
+              :if={@subscription.cancellable?}
               subscription={@subscription}
               locale={@locale}
               target={@target}

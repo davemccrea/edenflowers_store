@@ -1,10 +1,10 @@
 ---
 id: TASK-194
 title: Offer a customer only the subscription actions the subscription allows
-status: needs-triage
+status: done
 assignee: []
 created_date: '2026-11-12 06:22'
-updated_date: '2026-11-12 06:38'
+updated_date: '2026-12-02 10:05'
 labels:
   - spec
   - developers
@@ -46,9 +46,15 @@ Load `pausable?`, `resumable?` and `cancellable?` in the `:mine` read and have t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The account page shows pause, resume and cancel from pausable?, resumable? and cancellable?, and no longer gates them on state
-- [ ] #2 For each subscription state, the account page offers the same buttons as before
+- [x] #1 The account page shows pause, resume and cancel from pausable?, resumable? and cancellable?, and no longer gates them on state
+- [x] #2 For each subscription state, the account page offers the same buttons as before
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Grilled with David on 2026-12-02: change only the three buttons. The other state checks choose wording and rows, which is presentation. The Pause/Resume button still needs changeable? for the Change deadline.
+<!-- SECTION:NOTES:END -->
 
 ## Comments
 
@@ -62,3 +68,9 @@ Not dispatched (Ponytail review of the plan, 2026-11-12): pausable?, resumable? 
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+The `:mine` read loads `pausable?`, `resumable?` and `cancellable?`. The account page's Pause/Resume button now reads `pausable?`/`resumable?` (as well as `changeable?`), and the Deliveries actions and cancel confirmation read `cancellable?`, the same calculations the actions validate against. Checked against all four states (`active`, `payment_failed`, `paused`, `cancelled`): every button shows exactly as before.
+<!-- SECTION:FINAL_SUMMARY:END -->
