@@ -8,7 +8,7 @@ defmodule Edenflowers.Fulfillment.DeliveryError do
   @doc """
   Single source of truth for user-facing delivery-related error messages.
   Used by the address input component (blur-time errors), the
-  `CalculateFulfillmentCost` change (submit-time errors), and the
+  `PriceFulfillment` change (submit-time errors), and the
   `Validations.DeliveryAddress` validation (missing address).
   """
   @spec message(atom()) :: String.t()

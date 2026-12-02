@@ -724,31 +724,37 @@ defmodule EdenflowersWeb.Admin.OrderFormLive do
   # An order already priced by distance can be quoted again without geocoding.
   defp stored_quote(:edit, %{fulfillment_method: :delivery, distance: distance} = order)
        when is_integer(distance) do
-    case Fulfillment.get_option_by_id(order.fulfillment_option_id, authorize?: false) do
-      {:ok, option} ->
-        case Fee.calculate(option, distance) do
-          %{error: nil} = fee ->
-            %{
-              status: :ok,
-              address: order.delivery_address,
-              option_id: option.id,
-              geocoded_address: order.geocoded_address,
-              geocoded_address_sv: order.geocoded_address_sv,
-              fee: fee.fulfillment_fee,
-              free_delivery_fee: fee.free_delivery_fee,
-              distance: distance
-            }
+    case stored_fees(order) do
+      %{error: nil} = fee ->
+        %{
+          status: :ok,
+          address: order.delivery_address,
+          option_id: order.fulfillment_option_id,
+          geocoded_address: order.geocoded_address,
+          geocoded_address_sv: order.geocoded_address_sv,
+          fee: fee.fulfillment_fee,
+          free_delivery_fee: fee.free_delivery_fee,
+          distance: distance
+        }
 
-          _out_of_range ->
-            nil
-        end
-
-      _ ->
+      _unpriced ->
         nil
     end
   end
 
   defp stored_quote(_mode, _order), do: nil
+
+  # Saving keeps the order's quoted fees. With Jennie's own fee stored in their place, show
+  # what the distance costs today, as removing her fee would reprice it.
+  defp stored_fees(%{fulfillment_fee_override: nil} = order),
+    do: %{error: nil, fulfillment_fee: order.quoted_fulfillment_fee, free_delivery_fee: order.quoted_free_delivery_fee}
+
+  defp stored_fees(order) do
+    case Fulfillment.get_option_by_id(order.fulfillment_option_id, authorize?: false) do
+      {:ok, option} -> Fee.calculate(option, order.distance)
+      _ -> nil
+    end
+  end
 
   defp charge(%{status: :ok} = quote, free_delivery?) do
     %{quote | fee: Orders.charged_fulfillment_fee!(quote.fee, quote.free_delivery_fee, free_delivery?)}

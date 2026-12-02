@@ -667,6 +667,35 @@ defmodule EdenflowersWeb.Admin.CustomOrderLiveTest do
       assert has_element?(view, "#delivery-quote", "your own fee replaces this")
     end
 
+    test "an edited delivery shows the fee saving keeps, or today's price under Jennie's own fee", ctx do
+      delivery = delivery_option(ctx)
+
+      delivered = fn extra ->
+        placed_order(
+          [
+            fulfillment_option_id: delivery.id,
+            fulfillment_option_name: "Delivery",
+            fulfillment_method: :delivery,
+            delivery_address: "Kyrkvägen 5",
+            geocoded_address: "Kyrkvägen 5, Vasa",
+            distance: 8_000,
+            quoted_free_delivery_fee: "13.00"
+          ] ++ extra
+        )
+      end
+
+      kept = delivered.(quoted_fulfillment_fee: "13.00")
+      overridden = delivered.(quoted_fulfillment_fee: "20.00", fulfillment_fee_override: "20.00")
+      Ash.Seed.update!(delivery, %{base_price: Decimal.new("6.00")})
+
+      {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{kept.id}/edit")
+      assert has_element?(view, "#delivery-quote", "13,00")
+
+      {:ok, view, _html} = live(ctx.conn, ~p"/admin/orders/#{overridden.id}/edit")
+      assert has_element?(view, "#delivery-quote", "14,00")
+      assert has_element?(view, "#delivery-quote", "your own fee replaces this")
+    end
+
     test "says when an address can't be delivered to", ctx do
       delivery = delivery_option(ctx)
       stub_geocoding(50_000)

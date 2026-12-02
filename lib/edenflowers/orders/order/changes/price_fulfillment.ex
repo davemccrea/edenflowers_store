@@ -1,12 +1,18 @@
 defmodule Edenflowers.Orders.Order.Changes.PriceFulfillment do
   @moduledoc """
-  Prices fulfillment on an order Jennie places or edits, as checkout would,
-  unless she has set her own fee in `fulfillment_fee_override`. With her own
-  fee she can deliver outside the delivery range, so an address that can't be
-  priced only blocks the order when there is no override.
+  Prices an order's fulfillment from its `FulfillmentOption`, setting
+  `quoted_fulfillment_fee`, `quoted_free_delivery_fee` and, for delivery, the
+  geocoded fields. Those attributes are in no action's `accept` list, so this
+  change is the only way to set them: the client can't choose its own fee.
 
-  An edit that leaves the method, address and override alone keeps the fee the
-  order already has, even if the option's prices have changed since.
+  On an order Jennie places or edits, her own fee in `fulfillment_fee_override`
+  wins. With it she can deliver outside the delivery range, so an address that
+  can't be priced only blocks the order when there is no override. An edit that
+  leaves the method, address and override alone keeps the fee the order
+  already has, even if the option's prices have changed since.
+
+  `always_reprice?: true` prices at today's prices on every run, as checkout's
+  `submit_delivery` does. An address it has already located isn't geocoded again.
   """
   use Ash.Resource.Change
   use GettextSigils, backend: EdenflowersWeb.Gettext, sigils: [domain: "admin"]
@@ -21,8 +27,8 @@ defmodule Edenflowers.Orders.Order.Changes.PriceFulfillment do
   @priced_by [:fulfillment_option_id, :delivery_address, :fulfillment_fee_override]
 
   @impl true
-  def change(changeset, _opts, _context) do
-    if reprices?(changeset) do
+  def change(changeset, opts, _context) do
+    if opts[:always_reprice?] || reprices?(changeset) do
       Ash.Changeset.before_action(changeset, &apply_fee/1)
     else
       changeset
@@ -106,9 +112,14 @@ defmodule Edenflowers.Orders.Order.Changes.PriceFulfillment do
          fee(changeset, %{fulfillment_fee: nil, free_delivery_fee: nil})
        )}
     else
-      {:error, :delivery_address,
-       ~t"#{reason = DeliveryError.message(reason)}. Enter your own delivery fee to deliver anyway."}
+      {:error, :delivery_address, unpriced_message(changeset, reason)}
     end
+  end
+
+  defp unpriced_message(changeset, reason) do
+    if :fulfillment_fee_override in changeset.action.accept,
+      do: ~t"#{reason = DeliveryError.message(reason)}. Enter your own delivery fee to deliver anyway.",
+      else: DeliveryError.message(reason)
   end
 
   # Jennie's own fee wins over the calculated one, for every cart.

@@ -1005,6 +1005,57 @@ defmodule Edenflowers.Orders.OrderTest do
       assert Enum.any?(errors, &(&1.field == :fulfillment_date))
     end
 
+    test "save_step_3 charges today's price again without geocoding an address it already located",
+         %{delivery_dynamic: option} do
+      Mox.verify_on_exit!()
+
+      Mox.expect(Edenflowers.External.HereAPI.Mock, :geocode, 1, fn _query ->
+        {:ok, {%{fi: "Kyrkvägen 5, Vasa", sv: "Kyrkvägen 5, Vasa"}, "63.09,21.61", "here:1"}}
+      end)
+
+      Mox.expect(Edenflowers.External.HereAPI.Mock, :route_distance, 1, fn _position -> {:ok, 8_000} end)
+
+      submit = fn order ->
+        order
+        |> Ash.Changeset.for_update(:submit_delivery, %{
+          fulfillment_option_id: option.id,
+          delivery_address: "Kyrkvägen 5",
+          fulfillment_date: Date.add(Edenflowers.ShopTime.today(), 1),
+          contact_phone_number: "045 1234567"
+        })
+        |> Ash.update!(authorize?: false)
+      end
+
+      order = submit.(generate(order(state: :delivery)))
+      assert order.quoted_fulfillment_fee == Decimal.new("21.00")
+
+      Ash.Seed.update!(option, %{base_price: Decimal.new("6.00")})
+      order = order |> Ash.Changeset.for_update(:return_to_delivery) |> Ash.update!(authorize?: false) |> submit.()
+
+      assert order.quoted_fulfillment_fee == Decimal.new("22.00")
+      assert order.distance == 8_000
+    end
+
+    test "save_step_3 tells the customer why an address can't be delivered to", %{delivery_dynamic: option} do
+      Mox.stub(Edenflowers.External.HereAPI.Mock, :geocode, fn _query ->
+        {:ok, {%{fi: "Far away 1", sv: "Far away 1"}, "64.0,22.0", "here:2"}}
+      end)
+
+      Mox.stub(Edenflowers.External.HereAPI.Mock, :route_distance, fn _position -> {:ok, 50_000} end)
+
+      assert {:error, %Ash.Error.Invalid{errors: errors}} =
+               generate(order(state: :delivery))
+               |> Ash.Changeset.for_update(:submit_delivery, %{
+                 fulfillment_option_id: option.id,
+                 delivery_address: "Far away 1",
+                 fulfillment_date: Date.add(Edenflowers.ShopTime.today(), 1),
+                 contact_phone_number: "045 1234567"
+               })
+               |> Ash.update(authorize?: false)
+
+      assert [%{message: "Outside delivery range"}] = Enum.filter(errors, &(&1.field == :delivery_address))
+    end
+
     test "save_step_3 reports an unknown option instead of raising" do
       order = generate(order(state: :delivery))
 

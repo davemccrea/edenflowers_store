@@ -5,7 +5,7 @@ defmodule EdenflowersWeb.Checkout.AddressInput do
   Geocoding runs on blur so the order summary can price the address, but
   the result is *not* trusted by the server. On submit, `submit_delivery`
   re-derives `geocoded_address`, `position`, `here_id`, `distance`, and
-  `fulfillment_fee` server-side via `CalculateFulfillmentCost`, so a
+  `fulfillment_fee` server-side via `PriceFulfillment`, so a
   client cannot inject those values.
 
   Error display is component-owned. `{:required, _}` is raised the

@@ -351,7 +351,7 @@ defmodule Edenflowers.Orders.Order.Checkout do
       validate present(:contact_phone_number)
       change {Changes.NormalizePhoneNumber, argument: :contact_phone_number}
       change Changes.SetContactPhoneNumber
-      change Changes.CalculateFulfillmentCost
+      change {Changes.PriceFulfillment, always_reprice?: true}
       change transition_state(:payment)
       require_atomic? false
     end

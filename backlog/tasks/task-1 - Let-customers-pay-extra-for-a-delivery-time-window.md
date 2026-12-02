@@ -43,7 +43,7 @@ Add to `CONTEXT.md` when this is picked up.
 2. **Windows live as an embedded list on `FulfillmentOption`** (`windows: [%{id, label, from, to, surcharge}]`), with a stable id per window and labels translated through the existing `translations` block. Set via seeds or the console, like option prices today. Pickup options have none.
    Rejected: a hardcoded module (windows depend on the option; labels need translating) and a `DeliveryWindow` resource with an admin editor (Jennie doesn't edit prices herself either).
 
-3. **The surcharge folds into `fulfillment_fee`.** `CalculateFulfillmentCost` and `PriceFulfillment` add it to the distance fee, so VAT (the option's `tax_rate`), `fulfillment_fee_override`, Balance and payments are unchanged. The receipt's single delivery line carries the window, e.g. "Delivery, 9–12".
+3. **The surcharge folds into `fulfillment_fee`.** `PriceFulfillment` adds it to the distance fee, so VAT (the option's `tax_rate`), `fulfillment_fee_override`, Balance and payments are unchanged. The receipt's single delivery line carries the window, e.g. "Delivery, 9–12".
    The order snapshots the window's label, start and end (like `fulfillment_option_name`) so later edits to the option don't rewrite past orders. The surcharge amount is not snapshotted.
 
 4. **Choosing a window is optional.** Checkout's delivery step defaults to "Any time during the day (included)". Window fields stay nil otherwise, so existing orders need no backfill.
