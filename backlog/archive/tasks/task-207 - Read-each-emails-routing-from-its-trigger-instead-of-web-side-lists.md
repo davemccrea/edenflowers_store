@@ -1,12 +1,12 @@
 ---
 id: TASK-207
 title: Read each email's routing from its trigger instead of web-side lists
-status: needs-triage
+status: done
 assignee: []
 created_date: '2026-12-02 12:06'
+updated_date: '2026-12-02 20:09'
 labels:
-  - spec
-  - developers
+  - wontfix
 dependencies: []
 priority: low
 type: refactor
@@ -40,3 +40,16 @@ Found in the architecture review of 2 December 2026.
 - [ ] #1 OrderLog, the order page, EmailDrawer and Email.Preview read email kinds from one catalogue
 - [ ] #2 A test fails when a trigger has no catalogue entry
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @claude
+created: 2026-12-02 20:09
+
+---
+
+Won't fix. A catalogue derived from the triggers is a large refactor that only pays off if more emails are coming, and the policy and paper-trail lists stay in order.ex anyway. timeline_test.exs already catches the drift that matters most.
+
+---
+<!-- COMMENTS:END -->

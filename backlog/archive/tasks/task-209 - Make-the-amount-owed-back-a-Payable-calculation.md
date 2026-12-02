@@ -1,12 +1,12 @@
 ---
 id: TASK-209
 title: Make the amount owed back a Payable calculation
-status: needs-triage
+status: done
 assignee: []
 created_date: '2026-12-02 12:06'
+updated_date: '2026-12-02 20:09'
 labels:
-  - spec
-  - developers
+  - wontfix
 dependencies: []
 priority: low
 type: refactor
@@ -32,3 +32,16 @@ Found in the architecture review of 2 December 2026.
 - [ ] #1 Payable exposes amount_owed_back and the refund drawer reads it
 - [ ] #2 amount_owed_back is tested through Ash for an order and a booking
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @claude
+created: 2026-12-02 20:09
+
+---
+
+Won't fix. The amount owed back is a one-line negation of balance, which is already a Payable calculation, and to_refund? makes the decision in the domain. The other drawer defaults are UI choices.
+
+---
+<!-- COMMENTS:END -->

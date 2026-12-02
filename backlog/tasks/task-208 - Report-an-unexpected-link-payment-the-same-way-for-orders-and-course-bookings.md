@@ -1,12 +1,16 @@
 ---
 id: TASK-208
-title: Report an unexpected link payment the same way for orders and course bookings
-status: needs-triage
+title: >-
+  Report a booking's unexpected link payment as cancelled or overpaid, as for
+  orders
+status: ready-for-agent
 assignee: []
 created_date: '2026-12-02 12:06'
+updated_date: '2026-12-02 20:09'
 labels:
   - spec
   - admin
+  - quick
 dependencies: []
 priority: low
 type: bug
@@ -16,26 +20,27 @@ ordinal: 369000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-When a Payment Link payment arrives for a cancelled or overpaid order or course booking, Jennie gets the same accurate report so she can refund it.
+When a Payment Link payment arrives for a cancelled or overpaid course booking, ErrorTracker tells Jennie it was cancelled or is overpaid and should be refunded, as it already does for orders.
 
-**Why:** the two paths have drifted. A cancelled or overpaid booking is reported as "likely changed while payment was in flight", which sends Jennie looking for the wrong cause.
+**Why:** the booking's `record_link_payment` (`course_registration/payment.ex:122`) uses `ReportAmountMismatch`, which logs "it likely changed while payment was in flight". For a link payment that sends Jennie looking for the wrong cause. Orders use `Order.Changes.ReportUnexpectedPayment` (`order/payment_link.ex:80`), which reports a cancelled order or an overpaid one.
 
-## Problem
+## Change
 
-- Orders: `Order.Changes.ReportUnexpectedPayment` (`order/payment_link.ex:80`) reports cancelled or overpaid.
-- Bookings: `Payments.Changes.ReportAmountMismatch` (`course_registration/payment.ex:122`).
-- The `reconcile_payment` trigger is duplicated in `order/payment_link.ex:17-33` and `course_registration/payment.ex:19-35`; only worker names differ.
-- The Payable moduledoc lists ~14 things each resource must supply, and nothing enforces them.
+- Move `Order.Changes.ReportUnexpectedPayment` to `Payments.Changes.ReportUnexpectedPayment`. Have it read the Payable `cancelled?` calculation (both resources have it) instead of `fulfillment_status`, and name the record with `Ash.Resource.Info.short_name/1`.
+- Use it in `Order`'s `record_link_payment` and in `CourseRegistration`'s `record_link_payment`.
+- Checkout (`order/checkout.ex:402`) and booking placement (`course_registration/payment.ex:86`) keep `ReportAmountMismatch`: there "changed while payment was in flight" is the right explanation.
 
-## Direction
+## Not doing
 
-Reporting money that already arrived is shared Payable behaviour (ADR 0002 keeps only how money is *taken* per resource): one rule over `balance` and `cancelled?`, plus the shared trigger. A Spark verifier for the supplier contract is optional.
+Sharing the duplicated `reconcile_payment` trigger, and a Spark verifier for the Payable contract (the architecture review's suggestions). Neither changes what Jennie sees.
 
 Found in the architecture review of 2 December 2026.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A link payment for a cancelled booking is reported as cancelled, as for an order
-- [ ] #2 payable_test covers unexpected-payment reporting for both orders and bookings
+- [ ] #1 A link payment on a cancelled booking logs that it was cancelled and should be refunded
+- [ ] #2 A link payment that overpays a booking logs the amount overpaid
+- [ ] #3 Orders log the same messages as before
+- [ ] #4 A test covers the booking cases
 <!-- AC:END -->
