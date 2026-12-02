@@ -1,12 +1,12 @@
 ---
 id: TASK-205
 title: Share one rule block between place_custom and edit
-status: needs-triage
+status: done
 assignee: []
 created_date: '2026-12-02 12:06'
+updated_date: '2026-12-02 14:08'
 labels:
-  - spec
-  - developers
+  - wontfix
 dependencies: []
 priority: medium
 type: refactor
@@ -38,3 +38,16 @@ Found in the architecture review of 2 December 2026.
 - [ ] #2 No "Change both" comment remains in order/admin.ex
 - [ ] #3 custom_order_test.exs passes unchanged
 <!-- AC:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+author: @claude
+created: 2026-12-02 14:08
+
+---
+
+Won't fix. Ash runs global changes/validations after all action-level changes, so a where: action_is block would move these rules after the line items, stock, KeepInvoicedAmounts and emails. Sharing them through a Spark DSL macro would keep the order, but then neither action reads top to bottom any more, which goes against CLAUDE.md's 'readability over DRY'. The two blocks are identical today, sit in one file and carry 'Change both' comments, so the risk of drift is small.
+
+---
+<!-- COMMENTS:END -->
