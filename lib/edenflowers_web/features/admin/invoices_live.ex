@@ -38,7 +38,7 @@ defmodule EdenflowersWeb.Admin.InvoicesLive do
           resource={Invoice}
           action={:admin_list}
           actor={@current_user}
-          query_opts={[load: [:status, :buyer, :overdue?, :payable?, :partly_paid?, :amount_unpaid]]}
+          query_opts={[load: [:status, :buyer, :overdue?, :payable?, :partly_paid?, :ledger_open?, :amount_unpaid]]}
           search={[label: ~t"Search", placeholder: ~t"Search customer or reference…", fn: &search_invoices/3]}
           url_state={@url_state}
           sort_mode="exclusive"
@@ -91,8 +91,8 @@ defmodule EdenflowersWeb.Admin.InvoicesLive do
             </p>
           </:col>
           <:col :let={invoice} field="amount_unpaid" label={~t"Balance"} class="text-right tabular-nums max-sm:hidden">
-            <.blank :if={invoice.status in [:draft, :cancelled]} />
-            <span :if={invoice.status not in [:draft, :cancelled]}>{Format.currency(invoice.amount_unpaid, @locale)}</span>
+            <.blank :if={!invoice.ledger_open?} />
+            <span :if={invoice.ledger_open?}>{Format.currency(invoice.amount_unpaid, @locale)}</span>
           </:col>
         </Cinder.collection>
       </.admin_page>

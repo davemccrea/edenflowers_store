@@ -286,7 +286,16 @@ defmodule Edenflowers.Payments.Invoice do
       load [:status]
 
       description "Whether it can take a Payment: open, with something left to pay. An Undo also works on a " <>
-                    "paid invoice, which reopens it."
+                    "paid invoice, which reopens it (ledger_open?)."
+    end
+
+    calculate :ledger_open?,
+              :boolean,
+              fn records, _context -> Enum.map(records, &(&1.status in [:open, :paid])) end do
+      load [:status]
+
+      description "Whether its Payments can still change: issued and not cancelled by a Credit note. A " <>
+                    "receipt also needs it payable?; an Undo works on a paid invoice too, and reopens it."
     end
 
     calculate :partly_paid?,

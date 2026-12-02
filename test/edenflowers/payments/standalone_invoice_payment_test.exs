@@ -86,6 +86,17 @@ defmodule Edenflowers.Payments.StandaloneInvoicePaymentTest do
     assert Enum.empty?(Ash.load!(ctx.invoice, :payments, authorize?: false).payments)
   end
 
+  # Cancelling needs nothing paid, so this payment is seeded past that check.
+  test "a credited invoice keeps its payments: none can be undone", ctx do
+    {:ok, _credit} = Payments.cancel_invoice(%{invoice_id: ctx.invoice.id}, actor: ctx.admin)
+    receipt = generate(payment(invoice_id: ctx.invoice.id, method: :zervant, amount: Decimal.new("10")))
+    credited = Ash.load!(ctx.invoice, [:ledger_open?, payments: [:undoable?]], authorize?: false)
+
+    refute credited.ledger_open?
+    assert [%{undoable?: true}] = credited.payments
+    assert {:error, _} = Payments.undo_invoice_payment(credited, receipt.id, actor: ctx.admin)
+  end
+
   test "a payment committed first prevents a credit from stale invoice state", ctx do
     assert {:ok, _} = Payments.record_invoice_payment(ctx.invoice, "0.01", actor: ctx.admin)
     assert {:error, _} = Payments.cancel_invoice(%{invoice_id: ctx.invoice.id}, actor: ctx.admin)

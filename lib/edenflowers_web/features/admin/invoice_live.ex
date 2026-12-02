@@ -28,6 +28,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
     :amount_unpaid,
     :sendable?,
     :payable?,
+    :ledger_open?,
     :cancellable?,
     :paper_trail_versions,
     :orders,
@@ -506,7 +507,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   locale={@locale}
                 >
                   <.button
-                    :if={@invoice.status != :cancelled && payment.undoable?}
+                    :if={@invoice.ledger_open? && payment.undoable?}
                     type="button"
                     phx-click="undo_payment"
                     phx-value-id={payment.id}
@@ -518,7 +519,7 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                   >{~t"Undo"}</.button>
                 </.money_row>
                 <.money_row
-                  :if={@invoice.status in [:open, :paid]}
+                  :if={@invoice.ledger_open?}
                   strong
                   label={~t"Balance due"}
                   amount={@invoice.amount_unpaid}

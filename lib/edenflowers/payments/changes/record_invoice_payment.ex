@@ -13,7 +13,7 @@ defmodule Edenflowers.Payments.Changes.RecordInvoicePayment do
 
     changeset
     |> Ash.Changeset.before_action(fn changeset ->
-      invoice = Invoice.get_locked(changeset.data.id, [:status, :payable?, :amount_unpaid])
+      invoice = Invoice.get_locked(changeset.data.id, [:payable?, :ledger_open?, :amount_unpaid])
 
       cond do
         not takes?(invoice, reversal?) ->
@@ -47,9 +47,8 @@ defmodule Edenflowers.Payments.Changes.RecordInvoicePayment do
     end)
   end
 
-  # An Undo can reopen a paid invoice; a new receipt needs something left to pay.
   defp takes?(nil, _reversal?), do: false
-  defp takes?(invoice, true), do: invoice.status in [:open, :paid]
+  defp takes?(invoice, true), do: invoice.ledger_open?
   defp takes?(invoice, false), do: invoice.payable?
 
   # Checked under the invoice lock, so two receipts entered at once can't both fit.

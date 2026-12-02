@@ -8,7 +8,7 @@ defmodule Edenflowers.Payments.Validations.InvoicePayment do
   def validate(changeset, _opts, _context) do
     case Ash.Changeset.get_attribute(changeset, :invoice_id) do
       nil -> :ok
-      id -> validate_invoice(Invoice.get_locked(id, [:status]), changeset)
+      id -> validate_invoice(Invoice.get_locked(id, [:ledger_open?]), changeset)
     end
   end
 
@@ -20,7 +20,7 @@ defmodule Edenflowers.Payments.Validations.InvoicePayment do
           Ash.Changeset.get_attribute(changeset, :course_registration_id) ->
         {:error, field: :invoice_id, message: "Invoice payments belong only to the invoice"}
 
-      invoice.status in [:draft, :cancelled] ->
+      not invoice.ledger_open? ->
         {:error, field: :invoice_id, message: "Only issued, uncredited invoices can receive payments"}
 
       Ash.Changeset.get_attribute(changeset, :method) != :zervant ->
