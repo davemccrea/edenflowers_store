@@ -48,13 +48,12 @@
 }
 
 // Show the buyer beside document facts supplied as (label, value) pairs.
-// Address a company by name, with the person who ordered beneath it.
+// Address a company by name alone, without the person who ordered.
 #let buyer-and-facts(buyer, facts, t) = {
   let lines(address) = if address != none { address.split("\n").join(linebreak()) }
   let buyer-lines = if buyer.company_name != none {
     (
       text(weight: "semibold", buyer.company_name),
-      buyer.name,
       lines(buyer.address),
       [#t("business-id") #buyer.business_id],
     )

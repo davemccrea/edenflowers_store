@@ -429,7 +429,6 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
                 <p :if={@invoice.business_customer && @invoice.business_id} class="text-base-content/90 mt-1">
                   {~t"Y-tunnus"} {@invoice.business_id}
                 </p>
-                <div :if={@invoice.buyer_email} class="mt-2"><.email_link email={@invoice.buyer_email} /></div>
               </section>
               <dl
                 id="invoice-details"
@@ -534,6 +533,9 @@ defmodule EdenflowersWeb.Admin.InvoiceLive do
               </p>
               <p :if={@invoice.sent_at} class="text-base-content/75 mt-1 text-sm">
                 {~t"Last sent"}: {Format.datetime(@invoice.sent_at, @locale)}
+              </p>
+              <p :if={@invoice.buyer_email} class="text-base-content/75 mt-1 text-sm">
+                {~t"Sent to"}: <.email_link email={@invoice.buyer_email} />
               </p>
               <.form
                 :if={@invoice.payable?}
