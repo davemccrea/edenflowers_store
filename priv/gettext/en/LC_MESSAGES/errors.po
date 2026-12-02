@@ -175,6 +175,9 @@ msgstr ""
 msgid "can't be delivered after today"
 msgstr ""
 
+msgid "can't be more than a year ago"
+msgstr ""
+
 msgid "can't be paused"
 msgstr ""
 

@@ -482,7 +482,7 @@ msgid "Confirm fulfillment"
 msgstr ""
 
 #: lib/edenflowers_web/features/admin/course_booking_form_live.ex:116
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:241
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:242
 #, elixir-autogen, elixir-format
 msgid "Confirmation"
 msgstr "Confirmation"
@@ -6214,7 +6214,7 @@ msgstr ""
 msgid "Create subscription"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:245
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Email the customer that it is set up"
 msgstr ""
@@ -6241,7 +6241,7 @@ msgstr ""
 msgid "Schedule"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:284
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "Subscription created."
 msgstr ""
@@ -6424,17 +6424,17 @@ msgstr ""
 msgid "This date has passed. The order is saved as already fulfilled."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:226
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:227
 #, elixir-autogen, elixir-format
 msgid "Delivered on"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:206
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:207
 #, elixir-autogen, elixir-format
 msgid "Deliveries already made"
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:208
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:209
 #, elixir-autogen, elixir-format
 msgid "Each ticked date is saved as a delivered order, to invoice. Untick any that didn't go out, and change the day one went out on if it wasn't the scheduled one."
 msgstr ""

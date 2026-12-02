@@ -482,7 +482,7 @@ msgid "Confirm fulfillment"
 msgstr "Bekräfta leverans"
 
 #: lib/edenflowers_web/features/admin/course_booking_form_live.ex:116
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:241
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:242
 #, elixir-autogen, elixir-format
 msgid "Confirmation"
 msgstr "Bekräftelse"
@@ -6233,7 +6233,7 @@ msgstr "Bukett"
 msgid "Create subscription"
 msgstr "Skapa prenumeration"
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:245
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Email the customer that it is set up"
 msgstr "Maila kunden att den är klar"
@@ -6260,7 +6260,7 @@ msgstr "Betalas mot faktura"
 msgid "Schedule"
 msgstr "Schema"
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:284
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:285
 #, elixir-autogen, elixir-format
 msgid "Subscription created."
 msgstr "Prenumerationen skapad."
@@ -6443,17 +6443,17 @@ msgstr "Skapa faktura för %{name}"
 msgid "This date has passed. The order is saved as already fulfilled."
 msgstr "Datumet har passerat. Beställningen sparas som klar."
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:226
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:227
 #, elixir-autogen, elixir-format
 msgid "Delivered on"
 msgstr "Levererad den"
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:206
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:207
 #, elixir-autogen, elixir-format
 msgid "Deliveries already made"
 msgstr "Redan gjorda leveranser"
 
-#: lib/edenflowers_web/features/admin/subscription_form_live.ex:208
+#: lib/edenflowers_web/features/admin/subscription_form_live.ex:209
 #, elixir-autogen, elixir-format
 msgid "Each ticked date is saved as a delivered order, to invoice. Untick any that didn't go out, and change the day one went out on if it wasn't the scheduled one."
 msgstr "Varje ikryssat datum sparas som en levererad beställning att fakturera. Kryssa ur de som inte blev av och ändra dagen om en leverans gick ut en annan dag än planerat."

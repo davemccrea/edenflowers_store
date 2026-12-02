@@ -200,6 +200,7 @@ defmodule Edenflowers.Orders.InvoiceSubscriptionTest do
     assert Enum.map(orders, & &1.subscription_date) == ticked
     assert Enum.map(orders, & &1.fulfillment_date) == delivered
     refute skipped in Enum.map(orders, & &1.subscription_date)
+    assert Enum.map(orders, &ShopTime.today(&1.ordered_at)) == delivered
 
     for order <- orders do
       assert order.state == :placed
@@ -218,6 +219,21 @@ defmodule Edenflowers.Orders.InvoiceSubscriptionTest do
              create(ctx, %{next_fulfillment_date: first, past_deliveries: [%{date: Date.add(first, 1)}]})
 
     assert Exception.message(error) =~ "scheduled dates before today"
+  end
+
+  test "a past delivery can't have gone out after today", ctx do
+    first = Date.add(ShopTime.today(), -7)
+    past_deliveries = [%{date: first, delivered_on: Date.add(ShopTime.today(), 1)}]
+
+    assert {:error, error} = create(ctx, %{next_fulfillment_date: first, past_deliveries: past_deliveries})
+    assert Exception.message(error) =~ "can't be delivered after today"
+  end
+
+  test "the first delivery can't be more than a year ago", ctx do
+    first = Date.add(Subscription.earliest_first_date(), -1)
+
+    assert {:error, error} = create(ctx, %{next_fulfillment_date: first})
+    assert Exception.message(error) =~ "can't be more than a year ago"
   end
 
   test "a retried job leaves a placed Occurrence alone and keeps the subscription active", ctx do

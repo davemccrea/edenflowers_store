@@ -199,6 +199,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                 field={@form[:next_fulfillment_date]}
                 type="date"
                 label={~t"First delivery"}
+                min={Date.to_iso8601(Subscription.earliest_first_date())}
                 class="input w-full"
               />
             </div>
@@ -218,7 +219,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                     class="checkbox checkbox-sm"
                     name={"#{@form[:past_deliveries].name}[#{index}][date]"}
                     value={Date.to_iso8601(date)}
-                    checked={delivered_on(@past_deliveries, date) != nil}
+                    checked={past_delivery(@past_deliveries, date) != nil}
                   />
                   {Format.weekday_date(date, @locale)}
                 </label>
@@ -228,7 +229,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
                     type="date"
                     class="input input-sm"
                     name={"#{@form[:past_deliveries].name}[#{index}][delivered_on]"}
-                    value={delivered_on(@past_deliveries, date) || Date.to_iso8601(date)}
+                    value={delivered_on(@past_deliveries, date)}
                     max={Date.to_iso8601(ShopTime.today())}
                   />
                 </label>
@@ -315,12 +316,21 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLive do
      assign(socket, past_dates: past_dates, past_deliveries: past_deliveries)}
   end
 
+  defp past_delivery(past_deliveries, date) do
+    Enum.find(past_deliveries, &(&1["date"] == Date.to_iso8601(date)))
+  end
+
   defp delivered_on(past_deliveries, date) do
-    Enum.find_value(past_deliveries, &(&1["date"] == Date.to_iso8601(date) && (&1["delivered_on"] || "")))
+    case past_delivery(past_deliveries, date) do
+      %{"delivered_on" => delivered_on} -> delivered_on
+      _ -> Date.to_iso8601(date)
+    end
   end
 
   defp past_dates(first, interval_weeks) do
+    # A year typed digit by digit passes through 0002 and the like: list nothing that far back.
     with {:ok, first} <- Date.from_iso8601(to_string(first)),
+         false <- Date.before?(first, Subscription.earliest_first_date()),
          {weeks, ""} when weeks > 0 <- Integer.parse(to_string(interval_weeks)) do
       Subscription.past_dates(first, weeks, ShopTime.today())
     else

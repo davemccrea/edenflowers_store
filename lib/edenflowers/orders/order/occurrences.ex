@@ -93,10 +93,19 @@ defmodule Edenflowers.Orders.Order.Occurrences do
     update :place_past_occurrence do
       description "Places an Occurrence Jennie records for a date before she set its invoice Subscription up: " <>
                     "already delivered, on invoice terms and uncharged, without emailing anyone or notifying " <>
-                    "the shop."
+                    "the shop. Its order time is noon on the day it went out, so sales count it on that day."
 
       change transition_state(:placed)
-      change set_attribute(:ordered_at, &DateTime.utc_now/0)
+
+      change fn changeset, _context ->
+        ordered_at =
+          changeset.data.fulfillment_date
+          |> DateTime.new!(~T[12:00:00], Edenflowers.ShopTime.timezone())
+          |> DateTime.shift_zone!("Etc/UTC")
+
+        Ash.Changeset.force_change_attribute(changeset, :ordered_at, ordered_at)
+      end
+
       change atomic_set(:order_reference, expr(fragment("nextval('reference_seq')::text")))
       change set_attribute(:fulfillment_status, :fulfilled)
       change Changes.SnapshotVatBreakdown

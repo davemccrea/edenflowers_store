@@ -72,6 +72,9 @@ defmodule Edenflowers.Orders.Subscription do
 
   def calendar_for(_order, shop_calendar), do: shop_calendar
 
+  @doc "The earliest first delivery Jennie can set an invoice Subscription up from: a year ago."
+  def earliest_first_date, do: Date.shift(Edenflowers.ShopTime.today(), year: -1)
+
   @doc """
   The scheduled dates from `first`, every `interval_weeks`, that fall before
   `today`: the deliveries a subscription Jennie sets up in the past already had.
@@ -649,7 +652,7 @@ defmodule Edenflowers.Orders.Subscription do
 
     create :create_invoiced do
       description "Jennie sets up a Subscription for a business to pay by invoice: its bouquet a hidden " <>
-                    "subscribable product's size, or one she makes here from a name, price and VAT rate, her own fee, and the first delivery on any date, on any weekday. " <>
+                    "subscribable product's size, or one she makes here from a name, price and VAT rate, her own fee, and the first delivery on any date from a year ago, on any weekday. " <>
                     "A first delivery in the past records one that already ran: each past date in " <>
                     "`past_deliveries` becomes an order placed as delivered on its day, to invoice, and the schedule " <>
                     "carries on from today. " <>
@@ -695,6 +698,9 @@ defmodule Edenflowers.Orders.Subscription do
       validate present(:customer_email), where: [argument_equals(:customer_id, nil)]
       validate present(:next_fulfillment_date)
       validate present(:fulfillment_fee_override)
+
+      validate compare(:next_fulfillment_date, greater_than_or_equal_to: &__MODULE__.earliest_first_date/0),
+        message: "can't be more than a year ago"
 
       argument :past_deliveries, {:array, :map},
         default: [],

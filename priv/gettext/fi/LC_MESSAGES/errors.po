@@ -165,6 +165,9 @@ msgstr "on oltava aikataulun mukaisia päiviä ennen tätä päivää"
 msgid "can't be delivered after today"
 msgstr "ei voi olla toimitettu tämän päivän jälkeen"
 
+msgid "can't be more than a year ago"
+msgstr "ei voi olla yli vuoden takaa"
+
 msgid "can't be paused"
 msgstr "ei voi keskeyttää"
 
