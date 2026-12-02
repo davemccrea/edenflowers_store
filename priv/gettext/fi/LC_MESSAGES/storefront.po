@@ -1879,7 +1879,7 @@ msgstr "Tai lähettäkää sähköpostia suoraan osoitteeseen"
 msgid "Order"
 msgstr "Tilaus"
 
-#: lib/edenflowers_web/features/checkout/pickup_calendar_controller.ex:38
+#: lib/edenflowers_web/features/checkout/pickup_calendar_controller.ex:40
 #, elixir-autogen, elixir-format
 msgid "Order %{order_order_reference}"
 msgstr "Tilaus %{order_order_reference}"
@@ -1981,7 +1981,7 @@ msgstr "Keskeytä tai peru milloin tahansa."
 
 #: lib/edenflowers_web/features/account/subscription_manager.ex:419
 #: lib/edenflowers_web/features/account/subscription_manager.ex:781
-#: lib/edenflowers_web/features/checkout/order_live.ex:316
+#: lib/edenflowers_web/features/checkout/order_live.ex:295
 #, elixir-autogen, elixir-format
 msgid "Paused"
 msgstr "Keskeytetty"
@@ -2054,7 +2054,7 @@ msgid "Payment"
 msgstr "Maksu"
 
 #: lib/edenflowers_web/features/account/subscription_manager.ex:392
-#: lib/edenflowers_web/features/checkout/order_live.ex:319
+#: lib/edenflowers_web/features/checkout/order_live.ex:298
 #, elixir-autogen, elixir-format
 msgid "Payment failed"
 msgstr "Maksu epäonnistui"
@@ -2118,7 +2118,7 @@ msgstr "Kuva:"
 msgid "Photos"
 msgstr "Kuvat"
 
-#: lib/edenflowers_web/features/checkout/pickup_calendar_controller.ex:36
+#: lib/edenflowers_web/features/checkout/pickup_calendar_controller.ex:38
 #, elixir-autogen, elixir-format
 msgid "Pick up your flowers from Eden Flowers"
 msgstr "Hae kukkasi Eden Flowersista"
@@ -2772,7 +2772,7 @@ msgid "Thank you"
 msgstr "Kiitos"
 
 #: lib/edenflowers_web/features/checkout/order_live.ex:91
-#: lib/edenflowers_web/features/checkout/order_live.ex:267
+#: lib/edenflowers_web/features/checkout/order_live.ex:246
 #: lib/edenflowers_web/features/checkout/pay_live.ex:211
 #, elixir-autogen, elixir-format
 msgid "Thank you for your order"
@@ -4599,22 +4599,22 @@ msgstr "Toimitustiedot tallennettu."
 msgid "The one after: %{date}."
 msgstr "Sitä seuraava: %{date}."
 
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:35
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:36
 #, elixir-autogen, elixir-format
 msgid "Choose another day within 6 days of the delivery."
 msgstr "Valitse toinen päivä 6 päivän sisällä toimituksesta."
 
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:26
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:27
 #, elixir-autogen, elixir-format
 msgid "Isn't one of its coming deliveries."
 msgstr "Ei ole yksi sen tulevista toimituksista."
 
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:29
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:30
 #, elixir-autogen, elixir-format
 msgid "It's too late to change this delivery."
 msgstr "Tätä toimitusta ei voi enää muuttaa."
 
-#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:38
+#: lib/edenflowers/orders/subscription/validations/delivery_change_open.ex:39
 #, elixir-autogen, elixir-format
 msgid "That day is too soon."
 msgstr "Se päivä on liian pian."
