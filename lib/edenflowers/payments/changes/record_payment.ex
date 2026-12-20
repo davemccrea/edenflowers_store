@@ -12,7 +12,8 @@ defmodule Edenflowers.Payments.Changes.RecordPayment do
       argument when not given, as an undo of one is goodwill too.
     * `:stripe_app` - whether it's a Stripe app payment Jennie linked herself.
 
-  A refund carries the `:note` argument, Jennie's reason.
+  A refund carries the `:note` argument, Jennie's reason. A `:paid_at`
+  argument dates the payment, such as when a Stripe app payment was charged.
 
   Stripe ids come from the `:payment_intent_id` and `:stripe_refund_id`
   arguments, and the payment an undo takes back from `:reverses_payment_id`,
@@ -47,7 +48,10 @@ defmodule Edenflowers.Payments.Changes.RecordPayment do
         Payment
         |> Ash.Changeset.for_create(
           :record,
-          Map.merge(paid_with(changeset, method), %{
+          changeset
+          |> paid_with(method)
+          |> Map.merge(paid_at(changeset))
+          |> Map.merge(%{
             Edenflowers.Payments.parent_key(record) => record.id,
             amount: Ash.Changeset.get_argument(changeset, opts[:amount]),
             method: method,
@@ -74,6 +78,14 @@ defmodule Edenflowers.Payments.Changes.RecordPayment do
     do: Ash.load(order, [:payment_status | @payable_fields], authorize?: false, reuse_values?: false)
 
   def reload(registration), do: Ash.load(registration, @payable_fields, authorize?: false, reuse_values?: false)
+
+  # Without it, the payment is dated now.
+  defp paid_at(changeset) do
+    case Map.get(changeset.arguments, :paid_at) do
+      nil -> %{}
+      paid_at -> %{paid_at: paid_at}
+    end
+  end
 
   # A refund isn't something the customer paid with.
   defp paid_with(changeset, :stripe) do

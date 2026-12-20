@@ -115,9 +115,11 @@ defmodule Edenflowers.Payments.PayableTest do
     }
   end
 
-  defp expect_stripe_app_payment(id, cents) do
+  defp expect_stripe_app_payment(id, cents, created \\ DateTime.utc_now()) do
     StripeAPI.Mock
-    |> expect(:retrieve_payment_intent, fn %{payment_intent_id: ^id} -> {:ok, stripe_app_payment_intent(id, cents)} end)
+    |> expect(:retrieve_payment_intent, fn %{payment_intent_id: ^id} ->
+      {:ok, %{stripe_app_payment_intent(id, cents) | created: DateTime.to_unix(created)}}
+    end)
     |> stub(:retrieve_payment_method, fn "pm_tapped" ->
       {:ok, %{type: "card_present", card_present: %{brand: "visa", last4: "4242"}}}
     end)
@@ -458,7 +460,8 @@ defmodule Edenflowers.Payments.PayableTest do
         record = @parent |> build() |> with_email() |> with_receipt_details()
         key = to_string(parent_key(@parent))
         record_id = record.id
-        expect_stripe_app_payment("pi_app", 5000)
+        charged_at = DateTime.add(DateTime.utc_now(), -30, :day) |> DateTime.truncate(:second)
+        expect_stripe_app_payment("pi_app", 5000, charged_at)
 
         expect(StripeAPI.Mock, :update_payment_intent_metadata, fn "pi_app", %{^key => ^record_id} ->
           {:ok, %{id: "pi_app"}}
@@ -474,6 +477,7 @@ defmodule Edenflowers.Payments.PayableTest do
         assert payment.stripe_app
         assert payment.payment_intent_id == "pi_app"
         assert {payment.card_brand, payment.card_last4} == {"visa", "4242"}
+        assert payment.paid_at == charged_at
       end
 
       test "a Stripe app payment for more than is owed, or one already linked, isn't linked" do

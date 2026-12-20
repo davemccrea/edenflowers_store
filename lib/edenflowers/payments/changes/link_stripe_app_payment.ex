@@ -2,7 +2,7 @@ defmodule Edenflowers.Payments.Changes.LinkStripeAppPayment do
   @moduledoc """
   Sets up `link_stripe_payment` from the PaymentIntent Jennie picked: before
   the transaction, checks with Stripe that it's a Stripe app payment no
-  purchase has yet, and sets the `amount` and `paid_with` that
+  purchase has yet, and sets the `amount`, `paid_with` and `paid_at` that
   `RecordPayment` records. Once committed, writes the purchase into the
   PaymentIntent's metadata, so a refund made in Stripe finds it.
   """
@@ -36,6 +36,7 @@ defmodule Edenflowers.Payments.Changes.LinkStripeAppPayment do
       changeset
       |> Ash.Changeset.force_set_argument(:amount, StripeAPI.from_stripe_amount(payment_intent.amount_received))
       |> Ash.Changeset.force_set_argument(:paid_with, Payments.paid_with(payment_intent))
+      |> Ash.Changeset.force_set_argument(:paid_at, DateTime.from_unix!(payment_intent.created))
     else
       false ->
         Ash.Changeset.add_error(changeset,

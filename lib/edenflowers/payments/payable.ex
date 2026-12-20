@@ -141,8 +141,9 @@ defmodule Edenflowers.Payments.Payable do
 
     update :link_stripe_payment do
       description "Links a payment Jennie took in the Stripe app on her phone, which names no purchase, to this " <>
-                    "one: records it as a Stripe payment for what the customer paid, so it refunds through " <>
-                    "Stripe and shows its card, and names this purchase in the PaymentIntent's metadata. " <>
+                    "one: records it as a Stripe payment for what the customer paid, dated when the card was " <>
+                    "charged, so it refunds through Stripe and shows its card, and names this purchase in the " <>
+                    "PaymentIntent's metadata. " <>
                     "Refuses one already linked and more than is owed. Undo unlinks it again."
 
       argument :payment_intent_id, :string,
@@ -159,6 +160,7 @@ defmodule Edenflowers.Payments.Payable do
 
       argument :amount, :decimal, public?: false, description: "Set from Stripe: what the customer paid."
       argument :paid_with, :map, public?: false, default: %{}
+      argument :paid_at, :utc_datetime, public?: false, description: "Set from Stripe: when the card was charged."
 
       change Changes.LinkStripeAppPayment
       validate Validations.Recordable, before_action?: true
