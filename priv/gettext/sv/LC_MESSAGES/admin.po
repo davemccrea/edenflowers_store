@@ -6151,11 +6151,6 @@ msgstr "Koppla betalning"
 msgid "Link this Stripe payment? It can be unlinked afterwards."
 msgstr "Koppla den här Stripe-betalningen? Den kan kopplas loss i efterhand."
 
-#: lib/edenflowers_web/features/admin/drawers.ex:447
-#, elixir-autogen, elixir-format
-msgid "No unlinked Stripe app payments from the last 7 days."
-msgstr "Inga okopplade betalningar från Stripe-appen de senaste 7 dagarna."
-
 #: lib/edenflowers_web/features/admin/drawers.ex:496
 #, elixir-autogen, elixir-format
 msgid "Stripe app"
@@ -6486,3 +6481,8 @@ msgstr "Använd den här avgiften"
 #, elixir-autogen, elixir-format
 msgid "Leave blank when the customer receives it."
 msgstr "Lämna tomt om kunden själv tar emot den."
+
+#: lib/edenflowers_web/features/admin/drawers.ex:447
+#, elixir-autogen, elixir-format
+msgid "No unlinked Stripe app payments from the last 60 days."
+msgstr "Inga okopplade betalningar från Stripe-appen de senaste 60 dagarna."

@@ -82,7 +82,7 @@ defmodule Edenflowers.Payments do
 
   @metadata_keys ["order_id", "course_registration_id"]
   # How far back Jennie can link a payment she took in the Stripe app.
-  @stripe_app_days 7
+  @stripe_app_days 60
 
   @doc """
   Returns the PaymentIntent client secret for an order or course booking,

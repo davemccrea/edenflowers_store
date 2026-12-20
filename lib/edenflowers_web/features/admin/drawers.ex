@@ -444,7 +444,7 @@ defmodule EdenflowersWeb.Admin.Drawers do
         />
       </div>
       <p :if={@stripe_app? and @stripe_app_payments == []} id={"#{@id}-no-stripe-payments"} class="text-sm">
-        {~t"No unlinked Stripe app payments from the last 7 days."}
+        {~t"No unlinked Stripe app payments from the last 60 days."}
       </p>
       <p :if={@stripe_app? and is_nil(@stripe_app_payments)} id={"#{@id}-stripe-unreachable"} class="text-error text-sm">
         {~t"Could not reach Stripe. Try again in a moment."}

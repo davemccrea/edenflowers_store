@@ -6136,11 +6136,6 @@ msgstr ""
 msgid "Link this Stripe payment? It can be unlinked afterwards."
 msgstr ""
 
-#: lib/edenflowers_web/features/admin/drawers.ex:447
-#, elixir-autogen, elixir-format
-msgid "No unlinked Stripe app payments from the last 7 days."
-msgstr ""
-
 #: lib/edenflowers_web/features/admin/drawers.ex:496
 #, elixir-autogen, elixir-format
 msgid "Stripe app"
@@ -6470,4 +6465,9 @@ msgstr ""
 #: lib/edenflowers_web/features/admin/subscription_form_live.ex:213
 #, elixir-autogen, elixir-format
 msgid "Leave blank when the customer receives it."
+msgstr ""
+
+#: lib/edenflowers_web/features/admin/drawers.ex:447
+#, elixir-autogen, elixir-format
+msgid "No unlinked Stripe app payments from the last 60 days."
 msgstr ""
