@@ -86,7 +86,9 @@ defmodule EdenflowersWeb.Admin.SubscriptionFormLiveTest do
     assert [subscription] = Ash.read!(Subscription, authorize?: false, load: :orders)
     assert subscription.next_fulfillment_date == today
 
-    assert subscription.orders |> Enum.map(&{&1.subscription_date, &1.fulfillment_date}) |> Enum.sort() == [
+    assert subscription.orders
+           |> Enum.map(&{&1.subscription_date, &1.fulfillment_date})
+           |> Enum.sort_by(&elem(&1, 0), Date) == [
              {first, first},
              {Date.add(today, -21), late},
              {Date.add(today, -7), Date.add(today, -7)}

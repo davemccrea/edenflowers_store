@@ -50,7 +50,8 @@ defmodule EdenflowersWeb.Marketing.HomeLiveTest do
     send(view.pid, :refresh_notice_bar)
     assert has_element?(view, "#notice-bar", "for delivery today")
 
-    shop_calendar(enabled_dates: [])
+    # Key dates such as Valentine's Day open by rule, so close every date the bar looks ahead to.
+    shop_calendar(enabled_dates: [], disabled_dates: Enum.map(0..59, &Date.add(today, &1)))
     send(view.pid, :refresh_notice_bar)
     refute has_element?(view, "#notice-bar")
   end
