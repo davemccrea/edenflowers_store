@@ -526,8 +526,8 @@ defmodule Edenflowers.Orders.Subscription do
       pagination offset?: true, keyset?: true, countable: true, required?: false
 
       prepare build(
-                sort: [next_fulfillment_date: :asc],
-                load: [:next_delivery_date, :user, :paid_by_invoice?, product_variant: :product]
+                sort: [next_pending_delivery_date: :asc],
+                load: [:next_pending_delivery_date, :user, :paid_by_invoice?, product_variant: :product]
               )
     end
 
@@ -542,8 +542,8 @@ defmodule Edenflowers.Orders.Subscription do
       prepare Edenflowers.Preparations.RankByMatch
 
       prepare build(
-                sort: [next_fulfillment_date: :asc],
-                load: [:user, :next_delivery_date, :paid_by_invoice?, product_variant: :product]
+                sort: [next_pending_delivery_date: :asc],
+                load: [:user, :next_pending_delivery_date, :paid_by_invoice?, product_variant: :product]
               )
     end
 

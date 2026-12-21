@@ -76,14 +76,19 @@ defmodule EdenflowersWeb.Admin.SubscriptionsLive do
           <:col :let={subscription} field="interval_weeks" sort label={~t"Interval"} class="max-sm:hidden">
             {Fields.interval_label(subscription.interval_weeks)}
           </:col>
-          <:col :let={subscription} field="next_fulfillment_date" sort={[cycle: [:asc, :desc]]} label={~t"Next delivery"}>
-            <span :if={subscription.next_delivery_date} class="tabular-nums max-sm:hidden">
-              {Format.date(subscription.next_delivery_date, @locale)}
+          <:col
+            :let={subscription}
+            field="next_pending_delivery_date"
+            sort={[cycle: [:asc, :desc]]}
+            label={~t"Next delivery"}
+          >
+            <span :if={subscription.next_pending_delivery_date} class="tabular-nums max-sm:hidden">
+              {Format.date(subscription.next_pending_delivery_date, @locale)}
             </span>
-            <span :if={subscription.next_delivery_date} class="sm:hidden">
-              {Format.day_month(subscription.next_delivery_date, @locale)}
+            <span :if={subscription.next_pending_delivery_date} class="sm:hidden">
+              {Format.day_month(subscription.next_pending_delivery_date, @locale)}
             </span>
-            <.blank :if={!subscription.next_delivery_date} />
+            <.blank :if={!subscription.next_pending_delivery_date} />
           </:col>
           <:col
             :let={subscription}

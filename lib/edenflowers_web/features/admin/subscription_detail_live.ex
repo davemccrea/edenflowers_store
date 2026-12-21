@@ -140,11 +140,11 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
                   </span>
                 </.summary_fact>
                 <.summary_fact label={~t"Next delivery"}>
-                  <%!-- Only an active subscription makes orders; resuming works out a fresh date. --%>
-                  <span :if={@subscription.next_delivery_date} class="tabular-nums">
-                    {Format.weekday_day_month(@subscription.next_delivery_date, @locale)}
+                  <%!-- A placed order comes first; otherwise only an active subscription makes orders, and resuming works out a fresh date. --%>
+                  <span :if={@subscription.next_pending_delivery_date} class="tabular-nums">
+                    {Format.weekday_day_month(@subscription.next_pending_delivery_date, @locale)}
                   </span>
-                  <.blank :if={!@subscription.next_delivery_date} />
+                  <.blank :if={!@subscription.next_pending_delivery_date} />
                 </.summary_fact>
                 <.summary_fact label={~t"Method"}>
                   <.fulfillment_method
@@ -650,7 +650,7 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLive do
       load: [
         :user,
         :fulfillment_option,
-        :next_delivery_date,
+        :next_pending_delivery_date,
         :closed_delivery_dates,
         :coming_deliveries,
         :paid_by_invoice?,

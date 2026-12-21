@@ -418,8 +418,8 @@ defmodule EdenflowersWeb.Admin.SearchLive do
     [
       subscription_bouquet(subscription),
       Fields.interval_label(subscription.interval_weeks),
-      subscription.next_delivery_date &&
-        ~t"Next delivery #{date = Format.date(subscription.next_delivery_date, locale)}"
+      subscription.next_pending_delivery_date &&
+        ~t"Next delivery #{date = Format.date(subscription.next_pending_delivery_date, locale)}"
     ]
   end
 

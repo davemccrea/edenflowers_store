@@ -126,6 +126,29 @@ defmodule EdenflowersWeb.Admin.SubscriptionDetailLiveTest do
     assert has_element?(view, "#subscription-status", "Active")
   end
 
+  test "the next delivery is an order already placed, not the schedule's following date", %{
+    conn: conn,
+    customer: customer
+  } do
+    subscription = generate(subscription(user_id: customer.id))
+    placed_on = Date.add(Date.utc_today(), 2)
+
+    generate(
+      order(
+        state: :placed,
+        origin: :subscription,
+        user_id: customer.id,
+        subscription_id: subscription.id,
+        subscription_date: placed_on,
+        fulfillment_date: placed_on
+      )
+    )
+
+    {:ok, view, _html} = live(conn, ~p"/admin/subscriptions/#{subscription.id}")
+
+    assert has_element?(view, "#subscription-fulfillment", Edenflowers.Format.weekday_day_month(placed_on, "en"))
+  end
+
   test "related orders only change after reload and stay scoped to their subscription", %{
     conn: conn,
     customer: customer,
